@@ -1,0 +1,386 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Verified Neon World Clock user profile and Freemium/Pro subscription record stored at users/{uid}. Never stores plaintext passwords or raw payment card data.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication user UID matching the document ID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Verified email address matching request.auth.token.email."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User display name shown in Neon World Clock."
+        },
+        "emailVerified": {
+          "type": "boolean",
+          "description": "Verification status; must be true on verified profile persistence."
+        },
+        "plan": {
+          "type": "string",
+          "enum": ["free", "pro"],
+          "description": "Active subscription tier for the user."
+        },
+        "proActivatedAt": {
+          "type": ["integer", "null"],
+          "description": "Unix epoch timestamp in milliseconds when Pro plan was activated, or null."
+        },
+        "proExpiresAt": {
+          "type": ["integer", "null"],
+          "description": "Unix epoch timestamp in milliseconds when 30-day Pro access expires, or null."
+        },
+        "activationMethod": {
+          "type": "string",
+          "enum": ["none", "payment", "redeem", "admin"],
+          "description": "How the current Pro plan was activated."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["none", "payhere_sandbox", "payhere_live", "redeem", "admin"],
+          "description": "Payment gateway or activation provider identifier for the latest subscription."
+        },
+        "lastOrderId": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Last PayHere or activation order ID associated with a Pro upgrade, or null."
+        },
+        "isBanned": {
+          "type": "boolean",
+          "description": "Admin moderation flag; when true, user is immediately blocked from the app."
+        },
+        "celebrationShown": {
+          "type": "boolean",
+          "description": "Tracks whether the Neon Fire Pro Activation Celebration has played for the latest Pro activation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable Firestore server timestamp recorded when the profile was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp recorded when the profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "emailVerified",
+        "plan",
+        "proActivatedAt",
+        "proExpiresAt",
+        "activationMethod",
+        "isBanned",
+        "celebrationShown",
+        "createdAt"
+      ]
+    },
+    "WatchlistMovie": {
+      "title": "WatchlistMovie",
+      "description": "Movie saved in a verified user's My List / Watchlist subcollection at users/{uid}/watchlist/{movieId}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owning Firebase Authentication UID matching parent user document."
+        },
+        "movieId": {
+          "type": "integer",
+          "description": "Positive TMDB movie ID matching the document ID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Movie title from TMDB."
+        },
+        "posterPath": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "description": "Relative TMDB poster path or empty string."
+        },
+        "backdropPath": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "description": "Relative TMDB backdrop path or empty string."
+        },
+        "releaseDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20,
+          "description": "Movie release date string (YYYY-MM-DD) or empty string."
+        },
+        "voteAverage": {
+          "type": "number",
+          "description": "TMDB average rating between 0 and 10."
+        },
+        "overview": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1200,
+          "description": "Truncated movie synopsis."
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable Firestore server timestamp recorded when added to My List."
+        }
+      },
+      "required": [
+        "uid",
+        "movieId",
+        "title",
+        "posterPath",
+        "backdropPath",
+        "releaseDate",
+        "voteAverage",
+        "overview",
+        "addedAt"
+      ]
+    },
+    "ReceiptEmail": {
+      "title": "ReceiptEmail",
+      "description": "Immutable Pro activation receipt queued for Firebase Trigger Email extension at mail/{mailId}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user who received the receipt."
+        },
+        "to": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Recipient email address."
+        },
+        "transactionId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique transaction ID matching the document ID."
+        },
+        "planName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Activated plan name (Neon World Clock Pro (30 Days))."
+        },
+        "amountPaid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Formatted payment amount or redeem code note."
+        },
+        "activationMethod": {
+          "type": "string",
+          "enum": ["payment", "redeem", "admin"],
+          "description": "How Pro was activated."
+        },
+        "activationDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 60,
+          "description": "Formatted UTC/local activation timestamp."
+        },
+        "expiryDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 60,
+          "description": "Formatted expiry date (+30 days)."
+        },
+        "message": {
+          "type": "object",
+          "properties": {
+            "subject": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "html": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            }
+          },
+          "required": ["subject", "text", "html"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable Firestore server timestamp when the receipt was queued."
+        }
+      },
+      "required": [
+        "uid",
+        "to",
+        "transactionId",
+        "planName",
+        "amountPaid",
+        "activationMethod",
+        "activationDate",
+        "expiryDate",
+        "message",
+        "createdAt"
+      ]
+    },
+    "PaymentReceiptCode": {
+      "title": "PaymentReceiptCode",
+      "description": "30-minute rotating per-user unique payment receipt reference code recorded at paymentReceiptCodes/{codeId} to prevent duplicate receipt reuse.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 14,
+          "maxLength": 20,
+          "pattern": "^NWC-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{2}$",
+          "description": "Unique 30-minute rotating receipt reference code matching the document ID."
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the verified user who owns this payment receipt code."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Autofilled email address of the signed-in user."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30,
+          "description": "Optional phone number entered by the user, or empty string."
+        },
+        "countryName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Auto-detected country name."
+        },
+        "countryCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 4,
+          "description": "ISO country code."
+        },
+        "currencyCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 6,
+          "description": "Auto-detected local currency code."
+        },
+        "localTotalDisplay": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Calculated local currency total displayed to the user."
+        },
+        "windowIndex": {
+          "type": "integer",
+          "description": "30-minute rotation time window index (floor(epochMs / 1800000))."
+        },
+        "windowExpiresAt": {
+          "type": "integer",
+          "description": "Unix epoch timestamp in milliseconds when this 30-minute code window expires."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["generated", "submitted", "used", "expired"],
+          "description": "Lifecycle status for anti-reuse enforcement; used/expired are terminal states for owners."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable Firestore server timestamp when this code was first recorded."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp of the latest status update."
+        },
+        "submittedAt": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "Firestore server timestamp when the user launched WhatsApp payment submission, or null."
+        }
+      },
+      "required": [
+        "code",
+        "uid",
+        "email",
+        "phone",
+        "countryName",
+        "countryCode",
+        "currencyCode",
+        "localTotalDisplay",
+        "windowIndex",
+        "windowExpiresAt",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Verified user profile and subscription documents isolated to the owning user and verified bootstrapped admin."
+    },
+    "/users/{uid}/watchlist/{movieId}": {
+      "schema": {
+        "$ref": "#/entities/WatchlistMovie"
+      },
+      "description": "User's synced My List / Watchlist movies isolated strictly to the owning verified user."
+    },
+    "/mail/{mailId}": {
+      "schema": {
+        "$ref": "#/entities/ReceiptEmail"
+      },
+      "description": "Create-only immutable receipt email records for Firebase Trigger Email extension."
+    },
+    "/paymentReceiptCodes/{codeId}": {
+      "schema": {
+        "$ref": "#/entities/PaymentReceiptCode"
+      },
+      "description": "Unique 30-minute rotating payment receipt codes keyed by codeId to prevent duplicate receipt reuse."
+    }
+  }
+}
