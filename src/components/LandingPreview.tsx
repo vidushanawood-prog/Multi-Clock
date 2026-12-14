@@ -112,7 +112,7 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
   }, [drawerOpen]);
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#060a14] text-slate-100">
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#140206]/45 text-slate-100">
       {/* Deep Cosmic Atmosphere + Precision Telemetry Grid */}
       <div className="telemetry-grid-bg pointer-events-none absolute inset-0 opacity-65" aria-hidden="true" />
       <div
@@ -151,7 +151,7 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
             className="absolute inset-0 rounded-full"
             style={{
               background:
-                'radial-gradient(circle at center, rgba(6, 10, 20, 0.28) 0%, rgba(6, 10, 20, 0.72) 66%, #060a14 100%)',
+                'radial-gradient(circle at center, rgba(20, 2, 6, 0.22) 0%, rgba(20, 2, 6, 0.55) 66%, transparent 100%)',
             }}
           />
         </div>

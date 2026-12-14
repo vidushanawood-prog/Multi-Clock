@@ -137,6 +137,7 @@ import { UpgradeProModal } from './components/UpgradeProModal';
 import { ReceiptModal } from './components/ReceiptModal';
 import { NeonFireCelebration } from './components/NeonFireCelebration';
 import { BannedAccountScreen } from './components/BannedAccountScreen';
+import { LiveWallpaperBackground } from './components/LiveWallpaperBackground';
 
 type EntryStage = 'landing' | 'auth' | 'booting' | 'dashboard';
 
@@ -2997,6 +2998,7 @@ export default function App() {
 
   return (
     <>
+      <LiveWallpaperBackground />
       {entryStage === 'landing' ? (
         <LandingPreview
           now={now}

@@ -168,7 +168,7 @@ export const CinematicBootScreen: React.FC<CinematicBootScreenProps> = ({
       role="status"
       aria-live="polite"
       aria-label="Initializing Meridian Command Center"
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#050914] px-4 text-slate-100 transition-all duration-500 ease-out ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#140206]/65 px-4 text-slate-100 transition-all duration-500 ease-out ${
         exiting ? 'scale-105 opacity-0' : 'scale-100 opacity-100'
       }`}
     >

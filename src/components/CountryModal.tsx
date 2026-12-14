@@ -362,7 +362,7 @@ export const CountryModal: React.FC<CountryModalProps> = ({
 
   return (
     <div
-      className="relative flex min-h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden bg-[#050a18] text-slate-100"
+      className="relative flex min-h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden bg-[#140206]/55 text-slate-100"
       aria-labelledby="country-page-title"
     >
       {/* DEDICATED FULL-SCREEN COUNTRY PAGE HEADER */}

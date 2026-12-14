@@ -324,7 +324,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#060a14] text-slate-100">
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#140206]/45 text-slate-100">
       <div className="telemetry-grid-bg pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
       <div
         aria-hidden="true"
