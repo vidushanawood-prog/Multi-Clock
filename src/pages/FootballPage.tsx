@@ -134,13 +134,13 @@ export const FootballPage: React.FC<FootballPageProps> = ({
   return (
     <div className="space-y-6 pb-8">
       {/* Nation Search & Quick Team Selector Bar */}
-      <section className="rounded-3xl border border-slate-200/90 bg-white/85 p-5 shadow-xs backdrop-blur-xl dark:border-white/[0.09] dark:bg-[#081226]/90">
+      <section className="rounded-3xl border border-slate-200/90 bg-white/85 p-5 shadow-xs backdrop-blur-xl dark:border-red-400/20 dark:bg-[#19050a]/85">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-base font-bold text-slate-950 sm:text-lg dark:text-white">
               Global National Football Directory
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-rose-200/70">
               Select any of the {countries.length} nations to inspect its national squad, star
               players, and live player portraits.
             </p>
@@ -148,7 +148,7 @@ export const FootballPage: React.FC<FootballPageProps> = ({
 
           <div className="relative w-full sm:w-80">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-rose-300/60"
               aria-hidden="true"
             />
             <input
@@ -161,7 +161,7 @@ export const FootballPage: React.FC<FootballPageProps> = ({
               }}
               placeholder="Switch nation (Brazil, Japan, Sri Lanka...)"
               aria-label="Search national football team"
-              className="h-11 w-full rounded-2xl border border-slate-200 bg-white pr-9 pl-10 text-xs text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-white/12 dark:bg-slate-950/75 dark:text-white dark:placeholder:text-slate-500"
+              className="h-11 w-full rounded-2xl border border-slate-200 bg-white pr-9 pl-10 text-xs text-slate-900 placeholder:text-slate-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/20 dark:border-red-400/20 dark:bg-[#120206]/80 dark:text-white dark:placeholder:text-rose-200/45"
             />
             {(searchQuery || showCountryPicker) && (
               <button
@@ -180,9 +180,9 @@ export const FootballPage: React.FC<FootballPageProps> = ({
         </div>
 
         {showCountryPicker && (
-          <div className="mt-3 max-h-60 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-lg dark:border-white/12 dark:bg-slate-950">
+          <div className="mt-3 max-h-60 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-lg dark:border-red-400/20 dark:bg-[#140206]">
             {filteredCountries.length === 0 ? (
-              <p className="py-4 text-center text-xs text-slate-400">
+              <p className="py-4 text-center text-xs text-slate-400 dark:text-rose-200/60">
                 No nations matched &ldquo;{searchQuery}&rdquo;.
               </p>
             ) : (
@@ -200,8 +200,8 @@ export const FootballPage: React.FC<FootballPageProps> = ({
                       }}
                       className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs transition-colors ${
                         active
-                          ? 'bg-sky-500/18 font-semibold text-sky-900 dark:text-sky-200'
-                          : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/[0.07]'
+                          ? 'bg-red-500/20 font-semibold text-red-900 dark:text-red-200'
+                          : 'text-slate-700 hover:bg-slate-100 dark:text-rose-100 dark:hover:bg-white/[0.07]'
                       }`}
                     >
                       <img
@@ -213,7 +213,7 @@ export const FootballPage: React.FC<FootballPageProps> = ({
                         className="h-3.5 w-5 shrink-0 rounded-[2px] object-cover ring-1 ring-black/10 dark:ring-white/15"
                       />
                       <span className="truncate font-medium">{c.name}</span>
-                      <span className="ml-auto shrink-0 text-[10px] text-slate-400">
+                      <span className="ml-auto shrink-0 text-[10px] text-slate-400 dark:text-rose-200/55">
                         {c.continent}
                       </span>
                     </button>
@@ -236,7 +236,7 @@ export const FootballPage: React.FC<FootballPageProps> = ({
                 className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                   isSelected
                     ? 'border-amber-400/60 bg-amber-500/15 text-amber-900 dark:text-amber-200'
-                    : 'border-slate-200/80 bg-slate-50/80 text-slate-700 hover:border-sky-400/40 hover:bg-white dark:border-white/[0.08] dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-slate-900'
+                    : 'border-slate-200/80 bg-slate-50/80 text-slate-700 hover:border-red-400/40 hover:bg-white dark:border-red-400/15 dark:bg-[#24060d]/70 dark:text-rose-100 dark:hover:bg-[#2d0710]'
                 }`}
               >
                 <img
@@ -255,7 +255,7 @@ export const FootballPage: React.FC<FootballPageProps> = ({
       </section>
 
       {/* Full-Width National Team Hero Card */}
-      <section className="rounded-3xl border border-amber-400/25 bg-[#081226]/95 p-6 text-slate-100 shadow-[0_20px_56px_-22px_rgba(245,158,11,0.22)] sm:p-7">
+      <section className="rounded-3xl border border-amber-400/30 bg-[#19050a]/85 p-6 text-rose-50 shadow-[0_20px_56px_-22px_rgba(239,68,68,0.28)] backdrop-blur-xl sm:p-7">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
           <div className="flex min-w-0 items-start gap-4 sm:items-center">
             <img
@@ -270,20 +270,20 @@ export const FootballPage: React.FC<FootballPageProps> = ({
               <p className="flex items-center gap-1.5 text-xs font-semibold text-amber-300">
                 <Trophy className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{footballProfile.confederation}</span>
-                <span aria-hidden="true" className="text-slate-600">
+                <span aria-hidden="true" className="text-rose-300/40">
                   ·
                 </span>
-                <span className="text-sky-300">{footballProfile.nickname}</span>
+                <span className="text-rose-300">{footballProfile.nickname}</span>
               </p>
               <h1 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 {footballProfile.teamName}
               </h1>
-              <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-300 sm:text-sm">
+              <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-rose-100/85 sm:text-sm">
                 <span className="inline-flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                  <MapPin className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
                   {footballProfile.homeStadium}
                 </span>
-                <span aria-hidden="true" className="text-slate-600">
+                <span aria-hidden="true" className="text-rose-300/40">
                   ·
                 </span>
                 <span>{selectedCountry.capital}</span>
@@ -304,7 +304,7 @@ export const FootballPage: React.FC<FootballPageProps> = ({
             <button
               type="button"
               onClick={() => onOpenCountryPage(selectedCountry)}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-sky-500 px-4 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-400 whitespace-nowrap"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-red-600 px-4 text-xs font-semibold text-white transition-colors hover:bg-red-500 whitespace-nowrap"
             >
               <Globe2 className="h-4 w-4" aria-hidden="true" />
               <span>Open {selectedCountry.name} Page</span>
@@ -313,9 +313,9 @@ export const FootballPage: React.FC<FootballPageProps> = ({
           </div>
         </div>
 
-        <div className="mt-5 rounded-2xl border border-white/[0.08] bg-slate-950/65 p-4 sm:p-5">
-          <p className="text-xs font-semibold text-sky-300">Heritage &amp; Iconic Highlight</p>
-          <p className="mt-1.5 text-sm leading-relaxed text-slate-200 sm:text-[15px]">
+        <div className="mt-5 rounded-2xl border border-red-400/15 bg-[#120206]/75 p-4 sm:p-5">
+          <p className="text-xs font-semibold text-rose-300">Heritage &amp; Iconic Highlight</p>
+          <p className="mt-1.5 text-sm leading-relaxed text-rose-100 sm:text-[15px]">
             {footballProfile.iconicMoment}
           </p>
         </div>
@@ -324,24 +324,24 @@ export const FootballPage: React.FC<FootballPageProps> = ({
       {/* Spacious Full-Width Squad & Player Portraits Grid */}
       <section
         aria-label={`${footballProfile.teamName} star players`}
-        className="rounded-3xl border border-slate-200/90 bg-white/85 p-5 sm:p-6 dark:border-white/[0.09] dark:bg-[#081226]/90"
+        className="rounded-3xl border border-slate-200/90 bg-white/85 p-5 backdrop-blur-xl sm:p-6 dark:border-red-400/20 dark:bg-[#19050a]/85"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-4 dark:border-white/[0.08]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-4 dark:border-red-400/15">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-500/15 text-red-600 dark:text-red-400">
               <Users className="h-4.5 w-4.5" aria-hidden="true" />
             </span>
             <div>
               <h2 className="text-base font-bold text-slate-950 sm:text-lg dark:text-white">
                 National Squad &amp; Key Players
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-rose-200/70">
                 Click any player card to hear their profile read aloud on demand
               </p>
             </div>
           </div>
 
-          <span className="tabular-clock text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span className="tabular-clock text-xs font-semibold text-slate-500 dark:text-rose-200/70">
             {footballProfile.keyPlayers.length} featured players
           </span>
         </div>
@@ -360,9 +360,9 @@ export const FootballPage: React.FC<FootballPageProps> = ({
                     `${player.name} wears number ${player.number} for ${footballProfile.teamName}, playing as ${player.position} with ${player.club}.`
                   )
                 }
-                className="group cursor-pointer overflow-hidden rounded-3xl border border-slate-200/85 bg-slate-50/85 transition-all hover:border-sky-400/50 dark:border-white/[0.08] dark:bg-slate-950/70 dark:hover:border-sky-400/40"
+                className="group cursor-pointer overflow-hidden rounded-3xl border border-slate-200/85 bg-slate-50/85 transition-all hover:border-red-400/50 dark:border-red-400/15 dark:bg-[#24060d]/70 dark:hover:border-red-400/45"
               >
-                <div className="relative h-56 w-full overflow-hidden bg-gradient-to-br from-[#0e2040] via-[#0a152b] to-[#060c1a] sm:h-60">
+                <div className="relative h-56 w-full overflow-hidden bg-gradient-to-br from-[#2b060f] via-[#1b0409] to-[#0e0104] sm:h-60">
                   {portraitValid && portraitUrl ? (
                     <img
                       src={portraitUrl}
@@ -373,17 +373,17 @@ export const FootballPage: React.FC<FootballPageProps> = ({
                       className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center text-sky-300">
-                      <Shield className="h-8 w-8 text-sky-400/40" aria-hidden="true" />
+                    <div className="flex h-full w-full flex-col items-center justify-center text-red-300">
+                      <Shield className="h-8 w-8 text-red-400/40" aria-hidden="true" />
                       <span className="mt-2 text-3xl font-bold tracking-tight">
                         {getInitials(player.name)}
                       </span>
-                      <span className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                      <span className="mt-1 text-xs font-semibold uppercase tracking-wider text-rose-200/65">
                         {selectedCountry.iso} National XI
                       </span>
                     </div>
                   )}
-                  <span className="tabular-clock absolute top-3 right-3 rounded-xl bg-[#050a18]/90 px-2.5 py-1 text-xs font-bold text-amber-300 ring-1 ring-amber-400/40">
+                  <span className="tabular-clock absolute top-3 right-3 rounded-xl bg-[#140206]/90 px-2.5 py-1 text-xs font-bold text-amber-300 ring-1 ring-amber-400/40">
                     #{player.number}
                   </span>
                 </div>
@@ -392,10 +392,10 @@ export const FootballPage: React.FC<FootballPageProps> = ({
                   <h3 className="truncate text-base font-bold text-slate-950 dark:text-white">
                     {player.name}
                   </h3>
-                  <p className="mt-1 truncate text-xs font-semibold text-sky-600 dark:text-cyan-300">
+                  <p className="mt-1 truncate text-xs font-semibold text-red-600 dark:text-rose-300">
                     {player.position}
                   </p>
-                  <p className="mt-1 truncate text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 truncate text-xs text-slate-500 dark:text-rose-200/70">
                     {player.club}
                   </p>
                 </div>

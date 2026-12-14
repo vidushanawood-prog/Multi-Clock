@@ -620,7 +620,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
   return (
     <div className="space-y-6">
       {/* 1. Broadcast Header Strip */}
-      <section className="flex flex-col justify-between gap-4 rounded-3xl border border-sky-400/25 bg-[#071022]/90 p-5 sm:flex-row sm:items-center sm:p-6">
+      <section className="flex flex-col justify-between gap-4 rounded-3xl border border-red-400/25 bg-[#19050a]/88 p-5 sm:flex-row sm:items-center sm:p-6">
         <div className="flex min-w-0 items-center gap-4">
           <img
             src={`https://flagcdn.com/w80/${selectedCountry.iso}.png`}
@@ -634,13 +634,13 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                 <span className="h-2 w-2 animate-pulse rounded-full bg-rose-400" aria-hidden="true" />
                 LIVE TV
               </span>
-              <span className="truncate text-xs font-semibold text-cyan-300">
+              <span className="truncate text-xs font-semibold text-rose-200">
                 {selectedCountry.name} · {selectedCountry.capital}
               </span>
-              <span aria-hidden="true" className="text-slate-600">
+              <span aria-hidden="true" className="text-rose-300/45">
                 ·
               </span>
-              <span className="tabular-clock text-xs font-medium text-slate-300">
+              <span className="tabular-clock text-xs font-medium text-rose-100/85">
                 {localClock.hours}:{localClock.minutes}
                 {!is24Hour && localClock.dayPeriod ? ` ${localClock.dayPeriod}` : ''}
               </span>
@@ -648,7 +648,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
             <h1 className="mt-1 truncate text-xl font-bold tracking-tight text-white sm:text-2xl">
               {channel.channelName}
             </h1>
-            <p className="mt-0.5 truncate text-xs text-slate-400 sm:text-sm">
+            <p className="mt-0.5 truncate text-xs text-rose-200/75 sm:text-sm">
               {channel.network} · {channel.category} · {channel.language}
             </p>
           </div>
@@ -658,17 +658,17 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
           <button
             type="button"
             onClick={() => onOpenCountryPage(selectedCountry)}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-white/14 bg-white/[0.06] px-3.5 text-xs font-semibold text-slate-100 transition-colors hover:border-sky-400/40 hover:bg-white/[0.12] hover:text-white whitespace-nowrap"
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-red-400/20 bg-white/[0.06] px-3.5 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/45 hover:bg-white/[0.12] hover:text-white whitespace-nowrap"
           >
             <span>Open {selectedCountry.name} Page</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
           </button>
 
           <a
             href={channel.officialUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-sky-500 px-3.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-400 whitespace-nowrap"
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-red-600 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-red-500 whitespace-nowrap"
           >
             <span>Official Broadcast</span>
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -680,7 +680,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
       <section
         aria-label={`Live TV stream for ${selectedCountry.name}`}
         ref={playerFrameRef}
-        className="overflow-hidden rounded-3xl border border-sky-400/35 bg-[#040814] shadow-[0_24px_64px_-22px_rgba(14,165,233,0.45)]"
+        className="overflow-hidden rounded-3xl border border-red-400/35 bg-[#120206] shadow-[0_24px_64px_-22px_rgba(239,68,68,0.45)]"
       >
         <div className="relative aspect-video w-full bg-black">
           {isEmbedChannel ? (
@@ -707,14 +707,14 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
 
                   {/* Connecting Overlay until Embedded Player Loads */}
                   {!embedLoaded && !embedError && (
-                    <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-[#040814]/85 px-4 text-center">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-sky-400/35 bg-sky-500/15 text-sky-300">
+                    <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-[#140206]/85 px-4 text-center">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-red-400/35 bg-red-500/18 text-red-300">
                         <Radio className="h-7 w-7 animate-pulse" aria-hidden="true" />
                       </div>
                       <p className="mt-3 text-sm font-semibold text-white">
                         Loading {channel.channelName} Live Broadcast…
                       </p>
-                      <p className="mt-1 text-xs text-slate-400">
+                      <p className="mt-1 text-xs text-rose-200/75">
                         {embedSource === 'portal'
                           ? 'Loading official itn.lk/live broadcast portal inside Neon World Clock'
                           : 'Connecting to official ITN Sri Lanka live player'}
@@ -724,7 +724,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
 
                   {/* Subtle Non-Intrusive Recovery Bar if Browser Security/Network Delays Embed */}
                   {embedError && !embedLoaded && (
-                    <div className="absolute inset-x-3 bottom-3 z-10 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-400/40 bg-[#050a18]/95 px-4 py-3 text-xs text-slate-200 shadow-xl backdrop-blur-md">
+                    <div className="absolute inset-x-3 bottom-3 z-10 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-400/40 bg-[#140206]/95 px-4 py-3 text-xs text-rose-100 shadow-xl backdrop-blur-md">
                       <div className="flex items-center gap-2">
                         <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
                         <span>
@@ -736,7 +736,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                           <button
                             type="button"
                             onClick={() => handleSwitchEmbedSource()}
-                            className="rounded-lg border border-cyan-400/40 bg-cyan-500/18 px-3 py-1.5 font-semibold text-cyan-100 hover:bg-cyan-500/30"
+                            className="rounded-lg border border-red-400/40 bg-red-500/20 px-3 py-1.5 font-semibold text-rose-100 hover:bg-red-500/30"
                           >
                             {embedSource === 'primary' ? 'Try ITN.lk Portal View' : 'Try Direct Player'}
                           </button>
@@ -744,7 +744,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                         <button
                           type="button"
                           onClick={() => setShowEmbedFallback(true)}
-                          className="rounded-lg bg-sky-500 px-3 py-1.5 font-bold text-slate-950 hover:bg-sky-400"
+                          className="rounded-lg bg-red-600 px-3 py-1.5 font-bold text-white hover:bg-red-500"
                         >
                           Fallback Options
                         </button>
@@ -754,7 +754,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                 </>
               ) : (
                 /* Graceful In-App Fallback View (Never Blank, Never Switches to Foreign Channel) */
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#071126] via-[#050b19] to-[#040814] p-6 text-center">
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#24060d] via-[#19050a] to-[#120206] p-6 text-center">
                   <div className="flex items-center gap-3">
                     <img
                       src={`https://flagcdn.com/w80/${selectedCountry.iso}.png`}
@@ -762,7 +762,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                       referrerPolicy="no-referrer"
                       className="h-9 w-13 rounded-lg object-cover ring-1 ring-white/20"
                     />
-                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-cyan-400/35 bg-cyan-500/15 text-cyan-300">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-red-400/35 bg-red-500/18 text-red-300">
                       <Tv className="h-5 w-5" aria-hidden="true" />
                     </span>
                   </div>
@@ -770,10 +770,10 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                   <h2 className="mt-4 text-lg font-bold text-white sm:text-xl">
                     {channel.channelName}
                   </h2>
-                  <p className="mt-1.5 max-w-lg text-xs leading-relaxed text-slate-300 sm:text-sm">
+                  <p className="mt-1.5 max-w-lg text-xs leading-relaxed text-rose-100/80 sm:text-sm">
                     If your browser or network blocks embedded third-party broadcast frames, switch
                     to the alternate in-app view or launch the official{' '}
-                    <span className="font-semibold text-cyan-300">itn.lk/live</span> broadcast page
+                    <span className="font-semibold text-rose-200">itn.lk/live</span> broadcast page
                     directly.
                   </p>
 
@@ -781,7 +781,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                     <button
                       type="button"
                       onClick={() => handleSwitchEmbedSource('primary')}
-                      className="inline-flex h-10 items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-500/18 px-4 text-xs font-semibold text-cyan-100 transition-colors hover:bg-cyan-500/30 hover:text-white"
+                      className="inline-flex h-10 items-center gap-2 rounded-xl border border-red-400/40 bg-red-500/20 px-4 text-xs font-semibold text-rose-100 transition-colors hover:bg-red-500/30 hover:text-white"
                     >
                       <RefreshCw className="h-4 w-4" aria-hidden="true" />
                       <span>Retry Direct Player</span>
@@ -791,9 +791,9 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                       <button
                         type="button"
                         onClick={() => handleSwitchEmbedSource('portal')}
-                        className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.07] px-4 text-xs font-semibold text-slate-100 transition-colors hover:bg-white/[0.14]"
+                        className="inline-flex h-10 items-center gap-2 rounded-xl border border-red-400/20 bg-white/[0.07] px-4 text-xs font-semibold text-rose-100 transition-colors hover:bg-white/[0.14]"
                       >
-                        <Layers className="h-4 w-4 text-sky-400" aria-hidden="true" />
+                        <Layers className="h-4 w-4 text-red-400" aria-hidden="true" />
                         <span>Open ITN.lk In-App Frame</span>
                       </button>
                     )}
@@ -802,7 +802,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                       href={channel.officialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-10 items-center gap-2 rounded-xl bg-sky-500 px-4 text-xs font-bold text-slate-950 transition-colors hover:bg-sky-400"
+                      className="inline-flex h-10 items-center gap-2 rounded-xl bg-red-600 px-4 text-xs font-bold text-white transition-colors hover:bg-red-500"
                     >
                       <span>Open itn.lk/live</span>
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -823,19 +823,19 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
 
               {/* Top-Left Live HUD Overlay */}
               <div className="pointer-events-none absolute top-3 left-3 right-3 flex items-start justify-between gap-2 sm:top-4 sm:left-4 sm:right-4">
-                <div className="inline-flex max-w-[75%] items-center gap-2 rounded-xl border border-white/15 bg-[#050a18]/80 px-3 py-1.5 text-xs text-white backdrop-blur-md">
+                <div className="inline-flex max-w-[75%] items-center gap-2 rounded-xl border border-red-400/25 bg-[#140206]/85 px-3 py-1.5 text-xs text-white backdrop-blur-md">
                   <span
                     className={`h-2 w-2 shrink-0 rounded-full ${
                       status === 'playing'
                         ? 'animate-pulse bg-rose-500'
                         : status === 'connecting'
                           ? 'animate-pulse bg-amber-400'
-                          : 'bg-slate-400'
+                          : 'bg-rose-300/50'
                     }`}
                     aria-hidden="true"
                   />
                   <span className="truncate font-semibold">{channel.channelName}</span>
-                  <span className="hidden text-[11px] text-cyan-300 sm:inline">
+                  <span className="hidden text-[11px] text-rose-200 sm:inline">
                     {streamMode === 'backup' ? '· Backup International Feed' : '· Live HLS'}
                   </span>
                 </div>
@@ -844,7 +844,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                   <button
                     type="button"
                     onClick={handleToggleMute}
-                    className="pointer-events-auto inline-flex items-center gap-1.5 rounded-xl border border-amber-400/50 bg-amber-500/90 px-3 py-1.5 text-xs font-bold text-slate-950 shadow-lg transition-colors hover:bg-amber-400"
+                    className="pointer-events-auto inline-flex items-center gap-1.5 rounded-xl border border-amber-400/50 bg-amber-500/90 px-3 py-1.5 text-xs font-bold text-[#140206] shadow-lg transition-colors hover:bg-amber-400"
                   >
                     <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Tap to Unmute</span>
@@ -854,14 +854,14 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
 
               {/* Connecting / Buffering State */}
               {status === 'connecting' && (
-                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-[#040814]/70 px-4 text-center">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-sky-400/35 bg-sky-500/15 text-sky-300">
+                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-[#140206]/75 px-4 text-center">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-red-400/35 bg-red-500/18 text-red-300">
                     <Radio className="h-7 w-7 animate-pulse" aria-hidden="true" />
                   </div>
                   <p className="mt-3 text-sm font-semibold text-white">
                     Connecting to {channel.channelName}…
                   </p>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-rose-200/75">
                     {streamMode === 'backup'
                       ? 'Switching to globally available international HLS backup feed'
                       : 'Establishing secure HTTPS live broadcast stream'}
@@ -871,7 +871,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
 
               {/* Clean Fallback Overlay if Stream is Geo-Restricted / Offline */}
               {status === 'error' && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#071126] via-[#050b19] to-[#040814] p-6 text-center">
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#24060d] via-[#19050a] to-[#120206] p-6 text-center">
                   <div className="flex items-center gap-3">
                     <img
                       src={`https://flagcdn.com/w80/${selectedCountry.iso}.png`}
@@ -879,7 +879,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                       referrerPolicy="no-referrer"
                       className="h-9 w-13 rounded-lg object-cover ring-1 ring-white/20"
                     />
-                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-rose-400/35 bg-rose-500/15 text-rose-300">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-rose-400/35 bg-rose-500/18 text-rose-300">
                       <Tv className="h-5 w-5" aria-hidden="true" />
                     </span>
                   </div>
@@ -887,7 +887,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                   <h2 className="mt-4 text-lg font-bold text-white sm:text-xl">
                     {channel.channelName}
                   </h2>
-                  <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-300 sm:text-sm">
+                  <p className="mt-1.5 max-w-md text-xs leading-relaxed text-rose-100/80 sm:text-sm">
                     {errorReason ||
                       'This public stream is temporarily offline or geo-restricted on your current network.'}
                   </p>
@@ -896,7 +896,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                     <button
                       type="button"
                       onClick={handleRetryPrimary}
-                      className="inline-flex h-10 items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-500/18 px-4 text-xs font-semibold text-cyan-100 transition-colors hover:bg-cyan-500/30 hover:text-white"
+                      className="inline-flex h-10 items-center gap-2 rounded-xl border border-red-400/40 bg-red-500/20 px-4 text-xs font-semibold text-rose-100 transition-colors hover:bg-red-500/30 hover:text-white"
                     >
                       <RefreshCw className="h-4 w-4" aria-hidden="true" />
                       <span>Retry Live Stream</span>
@@ -906,7 +906,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                       href={channel.officialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-10 items-center gap-2 rounded-xl bg-sky-500 px-4 text-xs font-bold text-slate-950 transition-colors hover:bg-sky-400"
+                      className="inline-flex h-10 items-center gap-2 rounded-xl bg-red-600 px-4 text-xs font-bold text-white transition-colors hover:bg-red-500"
                     >
                       <span>Watch on Official Broadcaster</span>
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -920,16 +920,16 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
 
         {/* Player Controls Bar */}
         {isEmbedChannel ? (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#071022]/95 px-4 py-3 sm:px-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-red-400/15 bg-[#19050a]/92 px-4 py-3 sm:px-5">
             <div className="flex min-w-0 items-center gap-2.5 text-xs">
               <span className="inline-flex items-center gap-1.5 font-semibold text-white">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-rose-500" aria-hidden="true" />
                 <span className="truncate">{channel.channelName}</span>
               </span>
-              <span aria-hidden="true" className="text-slate-600">
+              <span aria-hidden="true" className="text-rose-300/45">
                 ·
               </span>
-              <span className="truncate text-cyan-300">
+              <span className="truncate text-rose-200">
                 {showEmbedFallback
                   ? 'Fallback View'
                   : embedSource === 'portal'
@@ -944,7 +944,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                   type="button"
                   onClick={() => handleSwitchEmbedSource()}
                   title="Switch between ITN Direct Stream Player and itn.lk/live portal view"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-cyan-400/35 bg-cyan-500/12 px-3 text-xs font-semibold text-cyan-200 transition-colors hover:bg-cyan-500/22 hover:text-white"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-red-400/35 bg-red-500/15 px-3 text-xs font-semibold text-rose-100 transition-colors hover:bg-red-500/25 hover:text-white"
                 >
                   <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
@@ -957,7 +957,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                 type="button"
                 onClick={handleRetryPrimary}
                 aria-label="Reload ITN Sri Lanka player"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/14 bg-white/[0.05] px-3 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/[0.11] hover:text-white"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-red-400/20 bg-white/[0.06] px-3 text-xs font-semibold text-rose-100 transition-colors hover:bg-white/[0.12] hover:text-white"
               >
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">Reload</span>
@@ -966,7 +966,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
               <button
                 type="button"
                 onClick={() => setShowEmbedFallback((v) => !v)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/14 bg-white/[0.05] px-3 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/[0.11] hover:text-white"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-red-400/20 bg-white/[0.06] px-3 text-xs font-semibold text-rose-100 transition-colors hover:bg-white/[0.12] hover:text-white"
               >
                 <Signal className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
                 <span>{showEmbedFallback ? 'Back to Player' : 'Fallback'}</span>
@@ -976,12 +976,12 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                 type="button"
                 onClick={handleToggleFullscreen}
                 aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/14 bg-white/[0.05] px-3 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/[0.11] hover:text-white"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-red-400/20 bg-white/[0.06] px-3 text-xs font-semibold text-rose-100 transition-colors hover:bg-white/[0.12] hover:text-white"
               >
                 {isFullscreen ? (
-                  <Minimize className="h-4 w-4 text-sky-400" aria-hidden="true" />
+                  <Minimize className="h-4 w-4 text-red-400" aria-hidden="true" />
                 ) : (
-                  <Maximize className="h-4 w-4 text-sky-400" aria-hidden="true" />
+                  <Maximize className="h-4 w-4 text-red-400" aria-hidden="true" />
                 )}
                 <span className="hidden sm:inline">
                   {isFullscreen ? 'Exit Full' : 'Fullscreen'}
@@ -990,13 +990,13 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
             </div>
           </div>
         ) : (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#071022]/95 px-4 py-3 sm:px-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-red-400/15 bg-[#19050a]/92 px-4 py-3 sm:px-5">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleTogglePlay}
                 aria-label={status === 'playing' ? 'Pause broadcast' : 'Play broadcast'}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-sky-500 px-3.5 text-xs font-bold text-slate-950 transition-colors hover:bg-sky-400"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-red-600 px-3.5 text-xs font-bold text-white transition-colors hover:bg-red-500"
               >
                 {status === 'playing' ? (
                   <>
@@ -1018,7 +1018,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                 className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors ${
                   isMuted
                     ? 'border-amber-400/45 bg-amber-500/18 text-amber-200 hover:bg-amber-500/28'
-                    : 'border-white/14 bg-white/[0.06] text-slate-200 hover:bg-white/[0.12] hover:text-white'
+                    : 'border-red-400/20 bg-white/[0.06] text-rose-100 hover:bg-white/[0.12] hover:text-white'
                 }`}
               >
                 {isMuted ? (
@@ -1028,7 +1028,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                   </>
                 ) : (
                   <>
-                    <Volume2 className="h-4 w-4 text-sky-400" aria-hidden="true" />
+                    <Volume2 className="h-4 w-4 text-red-400" aria-hidden="true" />
                     <span className="hidden sm:inline">Mute</span>
                   </>
                 )}
@@ -1043,7 +1043,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                   value={isMuted ? 0 : volume}
                   onChange={(e) => handleVolumeChange(Number(e.target.value))}
                   aria-label="Broadcast volume"
-                  className="h-1.5 w-24 cursor-pointer accent-sky-400"
+                  className="h-1.5 w-24 cursor-pointer accent-red-500"
                 />
               </div>
             </div>
@@ -1053,9 +1053,9 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                 type="button"
                 onClick={handleToggleBackupFeed}
                 title="Switch between primary and backup international HLS feed"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/14 bg-white/[0.05] px-3 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-400/40 hover:bg-white/[0.11] hover:text-white"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-red-400/20 bg-white/[0.06] px-3 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/45 hover:bg-white/[0.12] hover:text-white"
               >
-                <Signal className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
+                <Signal className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
                 <span>{streamMode === 'primary' ? 'Backup Feed' : 'Primary Feed'}</span>
               </button>
 
@@ -1063,7 +1063,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                 type="button"
                 onClick={handleRetryPrimary}
                 aria-label="Reload live stream"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/14 bg-white/[0.05] px-3 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/[0.11] hover:text-white"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-red-400/20 bg-white/[0.06] px-3 text-xs font-semibold text-rose-100 transition-colors hover:bg-white/[0.12] hover:text-white"
               >
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">Reload</span>
@@ -1073,12 +1073,12 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                 type="button"
                 onClick={handleToggleFullscreen}
                 aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/14 bg-white/[0.05] px-3 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/[0.11] hover:text-white"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-red-400/20 bg-white/[0.06] px-3 text-xs font-semibold text-rose-100 transition-colors hover:bg-white/[0.12] hover:text-white"
               >
                 {isFullscreen ? (
-                  <Minimize className="h-4 w-4 text-sky-400" aria-hidden="true" />
+                  <Minimize className="h-4 w-4 text-red-400" aria-hidden="true" />
                 ) : (
-                  <Maximize className="h-4 w-4 text-sky-400" aria-hidden="true" />
+                  <Maximize className="h-4 w-4 text-red-400" aria-hidden="true" />
                 )}
                 <span className="hidden sm:inline">
                   {isFullscreen ? 'Exit Full' : 'Fullscreen'}
@@ -1090,8 +1090,8 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
       </section>
 
       {/* 3. Broadcast Description & Clean Audio Status */}
-      <section className="flex flex-col justify-between gap-3 rounded-2xl border border-white/[0.08] bg-slate-900/60 px-5 py-4 sm:flex-row sm:items-center">
-        <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
+      <section className="flex flex-col justify-between gap-3 rounded-2xl border border-red-400/20 bg-[#19050a]/82 px-5 py-4 sm:flex-row sm:items-center">
+        <p className="text-xs leading-relaxed text-rose-100/85 sm:text-sm">
           {channel.description}
         </p>
         <span className="shrink-0 text-[11px] font-medium text-emerald-300">
@@ -1102,18 +1102,18 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
       {/* 3B. Selected Country Live TV Channel List (Free = First 5 per category, Pro = All channels) */}
       <section
         aria-label={`${selectedCountry.name} Live TV channels`}
-        className="space-y-4 rounded-3xl border border-sky-400/20 bg-[#071022]/90 p-5 sm:p-6"
+        className="space-y-4 rounded-3xl border border-red-400/20 bg-[#19050a]/85 p-5 sm:p-6"
       >
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <h2 className="flex flex-wrap items-center gap-2 text-sm font-bold text-white sm:text-base">
-              <Tv className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+              <Tv className="h-4 w-4 text-red-400" aria-hidden="true" />
               <span>{selectedCountry.name} Live TV Channels</span>
-              <span className="tabular-nums text-xs font-medium text-slate-400">
+              <span className="tabular-nums text-xs font-medium text-rose-200/70">
                 ({countryChannels.length})
               </span>
             </h2>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="mt-0.5 text-xs text-rose-200/75">
               {isProUser
                 ? `Pro Plan: All ${countryChannels.length} ${selectedCountry.name} channels unlocked`
                 : `Free Plan: First ${FREE_LIMITS.LIVE_TV} channels unlocked per category · Upgrade to Neon Pro for all ${selectedCountry.name} channels`}
@@ -1122,7 +1122,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
 
           <div className="relative w-full sm:w-72">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-rose-300/65"
               aria-hidden="true"
             />
             <input
@@ -1131,14 +1131,14 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
               onChange={(e) => setChannelSearchQuery(e.target.value)}
               placeholder={`Filter ${selectedCountry.name} TV channels…`}
               aria-label={`Search ${selectedCountry.name} TV channels`}
-              className="h-9 w-full rounded-xl border border-white/12 bg-slate-950/85 pr-8 pl-9 text-xs text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
+              className="h-9 w-full rounded-xl border border-red-400/20 bg-[#140206]/85 pr-8 pl-9 text-xs text-white placeholder:text-rose-200/45 focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-400/20"
             />
             {channelSearchQuery && (
               <button
                 type="button"
                 onClick={() => setChannelSearchQuery('')}
                 aria-label="Clear channel filter"
-                className="absolute top-1/2 right-2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 hover:bg-white/10 hover:text-white"
+                className="absolute top-1/2 right-2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-rose-200/70 hover:bg-white/10 hover:text-white"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -1157,8 +1157,8 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                   onClick={() => setChannelCategoryFilter(cat)}
                   className={`rounded-xl px-3 py-1.5 text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-sky-500 text-slate-950'
-                      : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:border-sky-400/40 hover:text-white'
+                      ? 'bg-red-600 text-white'
+                      : 'border border-red-400/20 bg-white/[0.05] text-rose-100/85 hover:border-red-400/45 hover:text-white'
                   }`}
                 >
                   {cat}
@@ -1169,7 +1169,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
         )}
 
         {loadingCountryChannels && countryChannels.length <= 1 && (
-          <p className="text-xs text-cyan-300/80">
+          <p className="text-xs text-rose-200/80">
             Loading additional {selectedCountry.name} public TV broadcasts…
           </p>
         )}
@@ -1186,14 +1186,14 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                 onClick={() => handleSelectCountryChannel(item)}
                 className={`flex items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5 text-left transition-all ${
                   active
-                    ? 'border-sky-400/65 bg-sky-500/18 text-white shadow-[0_0_24px_-10px_rgba(56,189,248,0.65)]'
+                    ? 'border-red-400/65 bg-red-600/22 text-white shadow-[0_0_24px_-10px_rgba(239,68,68,0.65)]'
                     : locked
-                      ? 'border-white/[0.06] bg-slate-950/45 text-slate-400 hover:border-fuchsia-400/45 hover:bg-slate-900/80'
-                      : 'border-white/[0.08] bg-slate-950/65 text-slate-200 hover:border-sky-400/40 hover:bg-slate-900/90 hover:text-white'
+                      ? 'border-red-400/10 bg-[#140206]/55 text-rose-200/60 hover:border-rose-400/45 hover:bg-[#24060d]/80'
+                      : 'border-red-400/15 bg-[#120206]/70 text-rose-100 hover:border-red-400/45 hover:bg-[#24060d]/85 hover:text-white'
                 }`}
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-slate-900">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-red-400/20 bg-[#24060d]">
                     {item.logo ? (
                       <img
                         src={item.logo}
@@ -1204,14 +1204,14 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                       />
                     ) : (
                       <Tv
-                        className={`h-4 w-4 ${active ? 'text-sky-300' : isNews ? 'text-cyan-400' : 'text-slate-400'}`}
+                        className={`h-4 w-4 ${active ? 'text-red-300' : isNews ? 'text-rose-300' : 'text-rose-200/70'}`}
                         aria-hidden="true"
                       />
                     )}
                   </div>
                   <div className="min-w-0">
                     <p className="truncate text-xs font-bold text-white">{item.channelName}</p>
-                    <p className="truncate text-[11px] text-slate-400">
+                    <p className="truncate text-[11px] text-rose-200/70">
                       {item.category}
                       {isNews ? ' · News' : ''}
                     </p>
@@ -1219,12 +1219,12 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                 </div>
 
                 {locked ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-fuchsia-400/45 bg-fuchsia-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-fuchsia-200">
-                    <Lock className="h-2.5 w-2.5 text-cyan-300" aria-hidden="true" />
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-rose-400/45 bg-rose-500/18 px-2 py-0.5 text-[10px] font-bold uppercase text-rose-200">
+                    <Lock className="h-2.5 w-2.5 text-red-300" aria-hidden="true" />
                     Pro
                   </span>
                 ) : (
-                  <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
+                  <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-rose-300">
                     {active ? 'Watching' : 'Play'}
                   </span>
                 )}
@@ -1238,10 +1238,10 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
       <section aria-label="Featured live TV channels" className="space-y-3">
         <div className="flex items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 text-sm font-bold text-white sm:text-base">
-            <Tv className="h-4 w-4 text-sky-400" aria-hidden="true" />
+            <Tv className="h-4 w-4 text-red-400" aria-hidden="true" />
             <span>Featured Global Broadcasts</span>
           </h2>
-          <span className="text-xs text-slate-400">One-tap country switch</span>
+          <span className="text-xs text-rose-200/75">One-tap country switch</span>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
@@ -1256,10 +1256,10 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                 onClick={() => handleSelectChannelCountry(c)}
                 className={`flex items-center gap-2.5 rounded-2xl border p-3 text-left transition-all ${
                   active
-                    ? 'border-sky-400/60 bg-sky-500/18 text-white shadow-[0_0_24px_-10px_rgba(56,189,248,0.6)]'
+                    ? 'border-red-400/65 bg-red-600/22 text-white shadow-[0_0_24px_-10px_rgba(239,68,68,0.65)]'
                     : locked
-                      ? 'border-white/[0.06] bg-slate-900/45 text-slate-400 hover:border-fuchsia-400/45 hover:bg-slate-900/80'
-                      : 'border-white/[0.08] bg-slate-900/60 text-slate-200 hover:border-sky-400/35 hover:bg-slate-900/90 hover:text-white'
+                      ? 'border-red-400/10 bg-[#19050a]/60 text-rose-200/60 hover:border-rose-400/45 hover:bg-[#24060d]/85'
+                      : 'border-red-400/15 bg-[#19050a]/78 text-rose-100 hover:border-red-400/45 hover:bg-[#24060d]/90 hover:text-white'
                 }`}
               >
                 <img
@@ -1270,11 +1270,11 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                 />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs font-bold">{c.name}</p>
-                  <p className="truncate text-[11px] text-slate-400">{ch.channelName}</p>
+                  <p className="truncate text-[11px] text-rose-200/70">{ch.channelName}</p>
                 </div>
                 {locked && (
-                  <span className="inline-flex shrink-0 items-center gap-0.5 rounded-md border border-fuchsia-400/40 bg-fuchsia-500/15 px-1.5 py-0.5 text-[9px] font-bold uppercase text-fuchsia-200">
-                    <Lock className="h-2.5 w-2.5 text-cyan-300" aria-hidden="true" />
+                  <span className="inline-flex shrink-0 items-center gap-0.5 rounded-md border border-rose-400/45 bg-rose-500/18 px-1.5 py-0.5 text-[9px] font-bold uppercase text-rose-200">
+                    <Lock className="h-2.5 w-2.5 text-red-300" aria-hidden="true" />
                     Pro
                   </span>
                 )}
@@ -1287,21 +1287,21 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
       {/* 5. Quick Country Switcher Across All 215 Nations */}
       <section
         aria-label="Search all countries live TV"
-        className="rounded-3xl border border-white/[0.09] bg-slate-900/60 p-5 sm:p-6"
+        className="rounded-3xl border border-red-400/20 bg-[#19050a]/85 p-5 sm:p-6"
       >
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-sm font-bold text-white sm:text-base">
               Browse All {countries.length} Countries Live TV
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-rose-200/75">
               Search any country, capital, or channel network to tune in immediately
             </p>
           </div>
 
           <div className="relative w-full sm:w-80">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-rose-300/65"
               aria-hidden="true"
             />
             <input
@@ -1310,14 +1310,14 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search country or channel (NHK, Sky, DW...)"
               aria-label="Search countries for Live TV"
-              className="h-10 w-full rounded-xl border border-white/12 bg-slate-950/85 pr-9 pl-10 text-xs text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
+              className="h-10 w-full rounded-xl border border-red-400/20 bg-[#140206]/85 pr-9 pl-10 text-xs text-white placeholder:text-rose-200/45 focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-400/20"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear TV search"
-                className="absolute top-1/2 right-2.5 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 hover:bg-white/10 hover:text-white"
+                className="absolute top-1/2 right-2.5 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-rose-200/70 hover:bg-white/10 hover:text-white"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -1337,10 +1337,10 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                 onClick={() => handleSelectChannelCountry(c)}
                 className={`flex items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5 text-left transition-colors ${
                   active
-                    ? 'border-sky-400/55 bg-sky-500/16 text-white'
+                    ? 'border-red-400/65 bg-red-600/22 text-white'
                     : locked
-                      ? 'border-white/[0.06] bg-slate-950/45 text-slate-400 hover:border-fuchsia-400/45 hover:bg-slate-900/80'
-                      : 'border-white/[0.07] bg-slate-950/60 text-slate-200 hover:border-sky-400/35 hover:bg-slate-900/90'
+                      ? 'border-red-400/10 bg-[#140206]/55 text-rose-200/60 hover:border-rose-400/45 hover:bg-[#24060d]/85'
+                      : 'border-red-400/15 bg-[#120206]/70 text-rose-100 hover:border-red-400/45 hover:bg-[#24060d]/90'
                 }`}
               >
                 <div className="flex min-w-0 items-center gap-3">
@@ -1353,16 +1353,16 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
                   />
                   <div className="min-w-0">
                     <p className="truncate text-xs font-bold text-white">{c.name}</p>
-                    <p className="truncate text-[11px] text-slate-400">{ch.channelName}</p>
+                    <p className="truncate text-[11px] text-rose-200/70">{ch.channelName}</p>
                   </div>
                 </div>
                 {locked ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-fuchsia-400/40 bg-fuchsia-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-fuchsia-200">
-                    <Lock className="h-2.5 w-2.5 text-cyan-300" aria-hidden="true" />
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-rose-400/45 bg-rose-500/18 px-1.5 py-0.5 text-[10px] font-bold uppercase text-rose-200">
+                    <Lock className="h-2.5 w-2.5 text-red-300" aria-hidden="true" />
                     Pro
                   </span>
                 ) : (
-                  <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
+                  <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-rose-300">
                     {active ? 'Watching' : 'Tune'}
                   </span>
                 )}
@@ -1372,7 +1372,7 @@ export const LiveTvPage: React.FC<LiveTvPageProps> = ({
         </div>
 
         {!searchQuery && countries.length > 24 && (
-          <p className="mt-3 text-center text-xs text-slate-400">
+          <p className="mt-3 text-center text-xs text-rose-200/75">
             Showing 24 of {countries.length} countries — type above to filter any nation instantly.
           </p>
         )}

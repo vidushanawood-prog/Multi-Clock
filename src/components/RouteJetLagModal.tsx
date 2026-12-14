@@ -217,17 +217,17 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
 
   const renderCountryButton = (slot: Exclude<SelectorSlot, null>, label: string, selected: Country) => (
     <div className="space-y-1.5">
-      <span className="block text-xs font-medium text-slate-600 dark:text-slate-300">{label}</span>
+      <span className="block text-xs font-medium text-slate-600 dark:text-rose-200">{label}</span>
       <button
         type="button"
         onClick={() => {
           setOpenPicker((cur) => (cur === slot ? null : slot));
           setPickerSearch('');
         }}
-        className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
+        className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
           openPicker === slot
-            ? 'border-sky-500 bg-sky-50/50 dark:border-sky-400 dark:bg-sky-950/30'
-            : 'border-slate-200 bg-slate-50/80 hover:border-slate-300 dark:border-white/10 dark:bg-slate-950/60 dark:hover:border-white/20'
+            ? 'border-red-500 bg-red-50/50 dark:border-red-400 dark:bg-red-950/40'
+            : 'border-slate-200 bg-slate-50/80 hover:border-slate-300 dark:border-red-500/20 dark:bg-[#120307]/85 dark:hover:border-red-400/40'
         }`}
       >
         <span className="flex min-w-0 items-center gap-2.5">
@@ -243,12 +243,12 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
             <span className="block truncate font-semibold text-slate-900 dark:text-white">
               {selected.name}
             </span>
-            <span className="block truncate text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="block truncate text-[11px] text-slate-500 dark:text-rose-200/70">
               {selected.capital} · {selected.timezone}
             </span>
           </span>
         </span>
-        <span className="shrink-0 text-xs font-medium text-sky-600 dark:text-sky-400">Select</span>
+        <span className="shrink-0 text-xs font-medium text-red-600 dark:text-red-400">Select</span>
       </button>
     </div>
   );
@@ -261,16 +261,16 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
       aria-labelledby="route-modal-title"
     >
       <div
-        className="fixed inset-0 bg-slate-950/65 backdrop-blur-sm"
+        className="fixed inset-0 bg-[#0d0104]/75 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white/95 shadow-2xl backdrop-blur-2xl dark:border-white/12 dark:bg-slate-900/95">
+      <div className="relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-rose-200/80 bg-white/95 shadow-2xl backdrop-blur-2xl dark:border-red-500/25 dark:bg-[#19050a]/95">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-200/80 px-6 py-4 dark:border-white/[0.08]">
+        <div className="flex items-center justify-between border-b border-slate-200/80 px-6 py-4 dark:border-red-500/20">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-500/15 text-red-600 dark:text-red-400">
               <Plane className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
@@ -280,7 +280,7 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
               >
                 Multi-Stop Route &amp; Jet Lag Calculator
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-rose-200/70">
                 Compute local arrival times across stops, total travel duration, and circadian shift.
               </p>
             </div>
@@ -289,7 +289,7 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close route calculator"
-            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.08] dark:hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-rose-200/70 dark:hover:bg-red-500/15 dark:hover:text-white"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -306,13 +306,13 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
           {/* Optional Layover Toggle + Selector */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+              <span className="text-xs font-medium text-slate-600 dark:text-rose-200">
                 Intermediate Stop / Layover
               </span>
               <button
                 type="button"
                 onClick={() => setHasLayover((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/[0.08]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-red-400/20 dark:text-rose-100 dark:hover:bg-red-500/15"
               >
                 {hasLayover ? (
                   <>
@@ -321,7 +321,7 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
                   </>
                 ) : (
                   <>
-                    <Plus className="h-3.5 w-3.5 text-sky-500" aria-hidden="true" />
+                    <Plus className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
                     Add Layover Stop
                   </>
                 )}
@@ -333,21 +333,21 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
 
           {/* Inline Searchable Country Dropdown (when any picker is open) */}
           {openPicker && (
-            <div className="overflow-hidden rounded-2xl border border-sky-300/80 bg-white shadow-lg dark:border-sky-400/30 dark:bg-slate-950">
-              <div className="flex items-center gap-2 border-b border-slate-200/80 px-3.5 py-2.5 dark:border-white/[0.08]">
-                <Search className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            <div className="overflow-hidden rounded-2xl border border-red-300/80 bg-white shadow-lg dark:border-red-400/35 dark:bg-[#140206]">
+              <div className="flex items-center gap-2 border-b border-slate-200/80 px-3.5 py-2.5 dark:border-red-500/18">
+                <Search className="h-4 w-4 text-rose-300/70" aria-hidden="true" />
                 <input
                   type="text"
                   value={pickerSearch}
                   onChange={(e) => setPickerSearch(e.target.value)}
                   placeholder={`Search ${openPicker} country or capital...`}
                   autoFocus
-                  className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none dark:text-white"
+                  className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none dark:text-white dark:placeholder:text-rose-200/40"
                 />
                 <button
                   type="button"
                   onClick={() => setOpenPicker(null)}
-                  className="text-xs font-medium text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                  className="text-xs font-medium text-rose-200/70 hover:text-white"
                 >
                   Done
                 </button>
@@ -358,7 +358,7 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
                     key={c.iso}
                     type="button"
                     onClick={() => handlePickCountry(c)}
-                    className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm text-slate-700 transition-colors hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/[0.06]"
+                    className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm text-slate-700 transition-colors hover:bg-slate-100 dark:text-rose-100 dark:hover:bg-red-500/15"
                   >
                     <span className="flex min-w-0 items-center gap-2.5">
                       <img
@@ -370,9 +370,9 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
                         className="h-3.5 w-5 shrink-0 rounded-[2px] object-cover"
                       />
                       <span className="truncate font-medium">{c.name}</span>
-                      <span className="truncate text-xs text-slate-400">{c.capital}</span>
+                      <span className="truncate text-xs text-rose-200/60">{c.capital}</span>
                     </span>
-                    <span className="tabular-clock shrink-0 text-xs text-slate-400">
+                    <span className="tabular-clock shrink-0 text-xs text-rose-200/60">
                       {c.timezone}
                     </span>
                   </button>
@@ -382,11 +382,11 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
           )}
 
           {/* Departure Date & Local Time + Flight Durations */}
-          <div className="grid grid-cols-1 gap-3 border-t border-slate-200/80 pt-4 sm:grid-cols-2 dark:border-white/[0.08]">
+          <div className="grid grid-cols-1 gap-3 border-t border-slate-200/80 pt-4 sm:grid-cols-2 dark:border-red-500/18">
             <div className="space-y-1.5">
               <label
                 htmlFor="route-dep-date"
-                className="block text-xs font-medium text-slate-600 dark:text-slate-300"
+                className="block text-xs font-medium text-slate-600 dark:text-rose-200"
               >
                 Departure Date ({origin.capital})
               </label>
@@ -395,14 +395,14 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
                 type="date"
                 value={depDate}
                 onChange={(e) => e.target.value && setDepDate(e.target.value)}
-                className="tabular-clock w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none dark:border-white/10 dark:bg-slate-950/60 dark:text-white dark:[color-scheme:dark]"
+                className="tabular-clock w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-900 focus:border-red-500 focus:outline-none dark:border-red-500/20 dark:bg-[#120307]/85 dark:text-white dark:[color-scheme:dark]"
               />
             </div>
 
             <div className="space-y-1.5">
               <label
                 htmlFor="route-dep-time"
-                className="block text-xs font-medium text-slate-600 dark:text-slate-300"
+                className="block text-xs font-medium text-slate-600 dark:text-rose-200"
               >
                 Departure Time ({origin.capital} local)
               </label>
@@ -411,7 +411,7 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
                 type="time"
                 value={depTime}
                 onChange={(e) => e.target.value && setDepTime(e.target.value)}
-                className="tabular-clock w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none dark:border-white/10 dark:bg-slate-950/60 dark:text-white dark:[color-scheme:dark]"
+                className="tabular-clock w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-900 focus:border-red-500 focus:outline-none dark:border-red-500/20 dark:bg-[#120307]/85 dark:text-white dark:[color-scheme:dark]"
               />
             </div>
           </div>
@@ -421,7 +421,7 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
             className={`grid grid-cols-1 gap-3 ${hasLayover ? 'sm:grid-cols-3' : 'sm:grid-cols-1'}`}
           >
             <div className="space-y-1.5">
-              <span className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+              <span className="block text-xs font-medium text-slate-600 dark:text-rose-200">
                 {hasLayover ? 'Flight 1 Duration' : 'Direct Flight Duration'}
               </span>
               <div className="flex items-center gap-2">
@@ -432,9 +432,9 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
                   value={leg1Hours}
                   onChange={(e) => setLeg1Hours(Math.max(0, Math.min(24, Number(e.target.value) || 0)))}
                   aria-label="Flight 1 hours"
-                  className="tabular-clock w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-900 dark:border-white/10 dark:bg-slate-950/60 dark:text-white"
+                  className="tabular-clock w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-900 dark:border-red-500/20 dark:bg-[#120307]/85 dark:text-white"
                 />
-                <span className="text-xs text-slate-400">h</span>
+                <span className="text-xs text-rose-200/70">h</span>
                 <input
                   type="number"
                   min={0}
@@ -442,16 +442,16 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
                   value={leg1Mins}
                   onChange={(e) => setLeg1Mins(Math.max(0, Math.min(59, Number(e.target.value) || 0)))}
                   aria-label="Flight 1 minutes"
-                  className="tabular-clock w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-900 dark:border-white/10 dark:bg-slate-950/60 dark:text-white"
+                  className="tabular-clock w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-900 dark:border-red-500/20 dark:bg-[#120307]/85 dark:text-white"
                 />
-                <span className="text-xs text-slate-400">m</span>
+                <span className="text-xs text-rose-200/70">m</span>
               </div>
             </div>
 
             {hasLayover && (
               <>
                 <div className="space-y-1.5">
-                  <span className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+                  <span className="block text-xs font-medium text-slate-600 dark:text-rose-200">
                     Layover Duration
                   </span>
                   <div className="flex items-center gap-2">
@@ -464,9 +464,9 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
                         setLayoverHours(Math.max(0, Math.min(48, Number(e.target.value) || 0)))
                       }
                       aria-label="Layover hours"
-                      className="tabular-clock w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-900 dark:border-white/10 dark:bg-slate-950/60 dark:text-white"
+                      className="tabular-clock w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-900 dark:border-red-500/20 dark:bg-[#120307]/85 dark:text-white"
                     />
-                    <span className="text-xs text-slate-400">h</span>
+                    <span className="text-xs text-rose-200/70">h</span>
                     <input
                       type="number"
                       min={0}
@@ -476,14 +476,14 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
                         setLayoverMins(Math.max(0, Math.min(59, Number(e.target.value) || 0)))
                       }
                       aria-label="Layover minutes"
-                      className="tabular-clock w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-900 dark:border-white/10 dark:bg-slate-950/60 dark:text-white"
+                      className="tabular-clock w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-900 dark:border-red-500/20 dark:bg-[#120307]/85 dark:text-white"
                     />
-                    <span className="text-xs text-slate-400">m</span>
+                    <span className="text-xs text-rose-200/70">m</span>
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <span className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+                  <span className="block text-xs font-medium text-slate-600 dark:text-rose-200">
                     Flight 2 Duration
                   </span>
                   <div className="flex items-center gap-2">
@@ -496,9 +496,9 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
                         setLeg2Hours(Math.max(0, Math.min(24, Number(e.target.value) || 0)))
                       }
                       aria-label="Flight 2 hours"
-                      className="tabular-clock w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-900 dark:border-white/10 dark:bg-slate-950/60 dark:text-white"
+                      className="tabular-clock w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-900 dark:border-red-500/20 dark:bg-[#120307]/85 dark:text-white"
                     />
-                    <span className="text-xs text-slate-400">h</span>
+                    <span className="text-xs text-rose-200/70">h</span>
                     <input
                       type="number"
                       min={0}
@@ -508,9 +508,9 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
                         setLeg2Mins(Math.max(0, Math.min(59, Number(e.target.value) || 0)))
                       }
                       aria-label="Flight 2 minutes"
-                      className="tabular-clock w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-900 dark:border-white/10 dark:bg-slate-950/60 dark:text-white"
+                      className="tabular-clock w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-sm text-slate-900 dark:border-red-500/20 dark:bg-[#120307]/85 dark:text-white"
                     />
-                    <span className="text-xs text-slate-400">m</span>
+                    <span className="text-xs text-rose-200/70">m</span>
                   </div>
                 </div>
               </>
@@ -518,12 +518,12 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
           </div>
 
           {/* Computed Itinerary Timeline */}
-          <div className="border-t border-slate-200/80 pt-5 space-y-4 dark:border-white/[0.08]">
+          <div className="border-t border-slate-200/80 pt-5 space-y-4 dark:border-red-500/18">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                 Local Itinerary Breakdown
               </h3>
-              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-rose-200/70">
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Total Travel:</span>
                 <span className="tabular-clock font-semibold text-slate-900 dark:text-white">
@@ -532,14 +532,14 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
               </div>
             </div>
 
-            <div className="divide-y divide-slate-200/70 dark:divide-white/[0.07]">
+            <div className="divide-y divide-slate-200/70 dark:divide-red-500/12">
               {/* Origin Departure */}
               <div className="flex items-center justify-between gap-3 py-2.5 text-sm">
                 <div className="min-w-0">
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <p className="text-xs font-medium text-slate-500 dark:text-rose-200/70">
                     Depart · {origin.name} ({origin.capital})
                   </p>
-                  <p className="tabular-clock text-xs text-slate-400">
+                  <p className="tabular-clock text-xs text-rose-200/60">
                     {calculation.originClock.utcOffset} · {calculation.originClock.shortDate}
                   </p>
                 </div>
@@ -555,21 +555,21 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
               {hasLayover && (
                 <div className="flex flex-wrap items-center justify-between gap-3 py-2.5 text-sm">
                   <div className="min-w-0">
-                    <p className="text-xs font-medium text-sky-600 dark:text-sky-400">
+                    <p className="text-xs font-medium text-red-600 dark:text-red-400">
                       Layover · {layover.name} ({layover.capital})
                     </p>
-                    <p className="tabular-clock text-xs text-slate-400">
+                    <p className="tabular-clock text-xs text-rose-200/60">
                       {calculation.layoverArrClock.utcOffset} · {calculation.layoverArrClock.shortDate}
                     </p>
                   </div>
-                  <div className="tabular-clock flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  <div className="tabular-clock flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-rose-100">
                     <span>
                       {calculation.layoverArrClock.hours}:{calculation.layoverArrClock.minutes}
                       {!is24Hour && calculation.layoverArrClock.dayPeriod
                         ? ` ${calculation.layoverArrClock.dayPeriod}`
                         : ''}
                     </span>
-                    <ArrowRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5 text-rose-300/70" aria-hidden="true" />
                     <span>
                       {calculation.layoverDepClock.hours}:{calculation.layoverDepClock.minutes}
                       {!is24Hour && calculation.layoverDepClock.dayPeriod
@@ -586,7 +586,7 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
                   <p className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
                     Arrive · {destination.name} ({destination.capital})
                   </p>
-                  <p className="tabular-clock text-xs text-slate-400">
+                  <p className="tabular-clock text-xs text-rose-200/60">
                     {calculation.destClock.utcOffset} · {calculation.destClock.fullDate}
                   </p>
                 </div>
@@ -600,10 +600,10 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
             </div>
 
             {/* Jet Lag Severity & Recovery Guidance */}
-            <div className="border-t border-slate-200/80 pt-4 dark:border-white/[0.08]">
+            <div className="border-t border-slate-200/80 pt-4 dark:border-red-500/18">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+                  <Sparkles className="h-4 w-4 text-red-600 dark:text-red-400" aria-hidden="true" />
                   <span className="text-sm font-semibold text-slate-900 dark:text-white">
                     Jet Lag Impact:
                   </span>
@@ -615,7 +615,7 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
                   </span>
                 </div>
 
-                <span className="tabular-clock text-xs font-medium text-slate-600 dark:text-slate-300">
+                <span className="tabular-clock text-xs font-medium text-slate-600 dark:text-rose-200">
                   Net shift:{' '}
                   {calculation.direction === 'none'
                     ? '0h (Same zone)'
@@ -623,14 +623,14 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
                 </span>
               </div>
 
-              <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+              <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-[#2a0710]">
                 <div className={`h-full rounded-full transition-all ${severityStyles.bar}`} />
               </div>
 
-              <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-slate-600 dark:text-rose-100/85">
                 {calculation.tips.map((tip, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-sky-500" aria-hidden="true" />
+                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-red-500" aria-hidden="true" />
                     <span>{tip}</span>
                   </li>
                 ))}
@@ -640,11 +640,11 @@ export const RouteJetLagModal: React.FC<RouteJetLagModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end border-t border-slate-200/80 bg-slate-50/75 px-6 py-3.5 dark:border-white/[0.08] dark:bg-slate-950/55">
+        <div className="flex items-center justify-end border-t border-slate-200/80 bg-slate-50/75 px-6 py-3.5 dark:border-red-500/18 dark:bg-[#120307]/85">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl bg-slate-900 px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+            className="rounded-xl bg-slate-900 px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-red-600 dark:text-white dark:hover:bg-red-500"
           >
             Done
           </button>

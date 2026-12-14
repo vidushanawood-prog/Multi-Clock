@@ -120,7 +120,7 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            'radial-gradient(ellipse 68% 52% at 50% 10%, rgba(14, 165, 233, 0.2), transparent 65%), radial-gradient(ellipse 52% 45% at 85% 78%, rgba(99, 102, 241, 0.16), transparent 62%), radial-gradient(ellipse 46% 40% at 12% 85%, rgba(6, 182, 212, 0.14), transparent 60%)',
+            'radial-gradient(ellipse 68% 52% at 50% 10%, rgba(239, 68, 68, 0.24), transparent 65%), radial-gradient(ellipse 52% 45% at 85% 78%, rgba(190, 18, 60, 0.2), transparent 62%), radial-gradient(ellipse 46% 40% at 12% 85%, rgba(220, 38, 38, 0.16), transparent 60%)',
         }}
       />
 
@@ -131,18 +131,18 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
       >
         {/* Outer Orbital Rings */}
         <div className="relative flex h-[620px] w-[620px] items-center justify-center sm:h-[760px] sm:w-[760px]">
-          <div className="animate-orbit-slow absolute inset-4 rounded-full border border-sky-400/15" />
-          <div className="animate-orbit-reverse absolute inset-12 rounded-full border border-dashed border-cyan-300/15" />
+          <div className="animate-orbit-slow absolute inset-4 rounded-full border border-red-400/20" />
+          <div className="animate-orbit-reverse absolute inset-12 rounded-full border border-dashed border-rose-400/20" />
 
           {/* Blurred High-Resolution Earth Sphere */}
           <div
             className="animate-earth-drift relative h-[430px] w-[430px] rounded-full opacity-55 blur-[2.5px] sm:h-[540px] sm:w-[540px]"
             style={{
               backgroundImage:
-                'url(https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg), radial-gradient(circle at 32% 30%, #1d4ed8 0%, #0f172a 58%, #020617 100%)',
+                'url(https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg), radial-gradient(circle at 32% 30%, #991b1b 0%, #2a0610 58%, #140206 100%)',
               backgroundSize: '210% 100%, 100% 100%',
               boxShadow:
-                'inset -75px -40px 110px rgba(2, 6, 23, 0.92), inset 24px 18px 65px rgba(56, 189, 248, 0.32), 0 0 110px rgba(14, 165, 233, 0.26)',
+                'inset -75px -40px 110px rgba(20, 2, 6, 0.92), inset 24px 18px 65px rgba(244, 63, 94, 0.32), 0 0 110px rgba(220, 38, 38, 0.3)',
             }}
           />
 
@@ -158,26 +158,26 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
       </div>
 
       {/* Top Navigation Bar (Clean 3-Zone Contract) */}
-      <header className="relative z-20 border-b border-white/[0.07] bg-slate-950/55 backdrop-blur-xl">
+      <header className="relative z-20 border-b border-red-500/20 bg-[#140206]/65 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
           <div className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-500/20 text-sky-400 ring-1 ring-sky-400/35">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-red-500/20 text-red-400 ring-1 ring-red-400/45 shadow-[0_0_16px_rgba(239,68,68,0.35)]">
               <Globe2 className="h-4 w-4" aria-hidden="true" />
             </span>
             <span className="text-lg font-bold tracking-tight text-white">Meridian</span>
           </div>
 
-          <div className="hidden items-center gap-6 text-xs text-slate-400 md:flex whitespace-nowrap">
-            <span className="tabular-clock text-slate-200">
+          <div className="hidden items-center gap-6 text-xs text-rose-200/70 md:flex whitespace-nowrap">
+            <span className="tabular-clock text-rose-50">
               UTC {utcClock.hours}:{utcClock.minutes}:{utcClock.seconds}
             </span>
-            <span aria-hidden="true" className="text-slate-600">
+            <span aria-hidden="true" className="text-red-400/40">
               ·
             </span>
             <span className="tabular-clock">
               ISS {issPosition.latitude.toFixed(1)}°, {issPosition.longitude.toFixed(1)}°
             </span>
-            <span aria-hidden="true" className="text-slate-600">
+            <span aria-hidden="true" className="text-red-400/40">
               ·
             </span>
             <span>{openMarketCount} of {markets.length} exchanges open</span>
@@ -186,7 +186,7 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="shrink-0 whitespace-nowrap text-xs font-semibold text-sky-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-lg px-2.5 py-1.5"
+            className="shrink-0 whitespace-nowrap text-xs font-semibold text-red-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded-lg px-2.5 py-1.5"
           >
             Preview Features
           </button>
@@ -197,17 +197,17 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
       <main className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col justify-center px-4 py-12 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           {/* Live Global Telemetry Summary Strip (Clean unboxed metadata) */}
-          <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium tracking-wide text-sky-300/95 sm:text-sm">
+          <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium tracking-wide text-rose-300 sm:text-sm">
             <span>{COUNTRIES.length} Countries &amp; Regions</span>
-            <span aria-hidden="true" className="text-sky-500/50">
+            <span aria-hidden="true" className="text-red-500/60">
               •
             </span>
             <span>Live ISS Tracking</span>
-            <span aria-hidden="true" className="text-sky-500/50">
+            <span aria-hidden="true" className="text-red-500/60">
               •
             </span>
             <span>Global Markets</span>
-            <span aria-hidden="true" className="text-sky-500/50">
+            <span aria-hidden="true" className="text-red-500/60">
               •
             </span>
             <span>Real-Time Weather</span>
@@ -220,7 +220,7 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
             Global Time &amp; Orbital Telemetry Command Center
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-rose-100/85 sm:text-base">
             Monitor precision IANA atomic clocks across every recognized nation and UK constituent
             region, explore a photorealistic interactive 3D Earth, track the ISS in real time, and
             plan international schedules with live market, weather, and currency intelligence.
@@ -231,7 +231,7 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
             <button
               type="button"
               onClick={onLaunch}
-              className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-sky-400 via-cyan-400 to-sky-500 px-7 text-sm font-bold text-slate-950 shadow-[0_0_32px_-4px_rgba(56,189,248,0.75)] transition-all duration-200 hover:scale-[1.015] hover:shadow-[0_0_44px_-2px_rgba(34,211,238,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 whitespace-nowrap"
+              className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-red-600 via-rose-500 to-red-500 px-7 text-sm font-bold text-white shadow-[0_0_32px_-4px_rgba(239,68,68,0.8)] transition-all duration-200 hover:scale-[1.015] hover:shadow-[0_0_44px_-2px_rgba(244,63,94,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#140206] whitespace-nowrap"
             >
               <span>Launch Command Center</span>
               <ArrowRight
@@ -243,9 +243,9 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-white/15 bg-slate-900/65 px-6 text-sm font-semibold text-slate-100 backdrop-blur-xl transition-colors hover:border-sky-400/40 hover:bg-slate-900/90 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 whitespace-nowrap"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-red-500/30 bg-[#19050a]/75 px-6 text-sm font-semibold text-rose-50 backdrop-blur-xl transition-colors hover:border-red-400/55 hover:bg-[#24060e]/90 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 whitespace-nowrap"
             >
-              <Layers className="h-4 w-4 text-sky-400" aria-hidden="true" />
+              <Layers className="h-4 w-4 text-red-400" aria-hidden="true" />
               <span>Preview Features</span>
             </button>
 
@@ -253,9 +253,9 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
               <button
                 type="button"
                 onClick={onOpenPresentation}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-fuchsia-400/35 bg-fuchsia-500/12 px-6 text-sm font-semibold text-fuchsia-100 backdrop-blur-xl transition-colors hover:border-fuchsia-300/60 hover:bg-fuchsia-500/22 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 whitespace-nowrap"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-rose-400/40 bg-rose-500/15 px-6 text-sm font-semibold text-rose-100 backdrop-blur-xl transition-colors hover:border-rose-300/65 hover:bg-rose-500/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 whitespace-nowrap"
               >
-                <Presentation className="h-4 w-4 text-fuchsia-300" aria-hidden="true" />
+                <Presentation className="h-4 w-4 text-rose-300" aria-hidden="true" />
                 <span>Presentation Deck</span>
               </button>
             )}
@@ -265,7 +265,7 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
         {/* Live Telemetry Snapshot Row (4 Real-Time Global Clocks) */}
         <section
           aria-label="Live global time preview"
-          className="mx-auto mt-14 w-full max-w-4xl border-t border-white/[0.08] pt-8"
+          className="mx-auto mt-14 w-full max-w-4xl border-t border-red-500/20 pt-8"
         >
           <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
             {PREVIEW_HUBS.map((hub) => {
@@ -273,7 +273,7 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
               return (
                 <div
                   key={hub.iso}
-                  className="rounded-2xl border border-white/[0.09] bg-slate-950/60 p-4 backdrop-blur-xl"
+                  className="rounded-2xl border border-red-500/25 bg-[#19050a]/75 p-4 backdrop-blur-xl"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-2">
@@ -285,28 +285,28 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
                         referrerPolicy="no-referrer"
                         className="h-3.5 w-5 shrink-0 rounded-[2px] object-cover ring-1 ring-white/15"
                       />
-                      <span className="truncate text-xs font-semibold text-slate-200">
+                      <span className="truncate text-xs font-semibold text-rose-50">
                         {hub.label}
                       </span>
                     </div>
                     {clock.isDaytime ? (
                       <Sun className="h-3.5 w-3.5 shrink-0 text-amber-300" aria-label="Daytime" />
                     ) : (
-                      <Moon className="h-3.5 w-3.5 shrink-0 text-indigo-300" aria-label="Nighttime" />
+                      <Moon className="h-3.5 w-3.5 shrink-0 text-rose-300" aria-label="Nighttime" />
                     )}
                   </div>
                   <div className="tabular-clock mt-2.5 flex items-baseline gap-1 text-lg font-bold text-white sm:text-xl">
                     <span>
                       {clock.hours}:{clock.minutes}
                     </span>
-                    <span className="text-xs font-medium text-slate-400">:{clock.seconds}</span>
+                    <span className="text-xs font-medium text-rose-200/70">:{clock.seconds}</span>
                     {clock.dayPeriod && (
-                      <span className="ml-0.5 text-[11px] font-semibold text-sky-400">
+                      <span className="ml-0.5 text-[11px] font-semibold text-red-400">
                         {clock.dayPeriod}
                       </span>
                     )}
                   </div>
-                  <p className="tabular-clock mt-1 text-[11px] text-slate-400">
+                  <p className="tabular-clock mt-1 text-[11px] text-rose-200/70">
                     {clock.utcOffset} · {clock.shortDate}
                   </p>
                 </div>
@@ -325,12 +325,12 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
           aria-labelledby="preview-features-title"
         >
           <div
-            className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0d0104]/75 backdrop-blur-sm"
             onClick={() => setDrawerOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 flex h-full w-full max-w-lg flex-col border-l border-white/12 bg-[#080d1a]/95 shadow-2xl backdrop-blur-2xl">
-            <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-5">
+          <aside className="relative z-10 flex h-full w-full max-w-lg flex-col border-l border-red-500/25 bg-[#160409]/95 shadow-2xl backdrop-blur-2xl">
+            <div className="flex items-center justify-between border-b border-red-500/20 px-6 py-5">
               <div>
                 <h2
                   id="preview-features-title"
@@ -338,7 +338,7 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
                 >
                   Inside Meridian Command Center
                 </h2>
-                <p className="mt-0.5 text-xs text-slate-400">
+                <p className="mt-0.5 text-xs text-rose-200/70">
                   All modules run live in your browser with zero external server keys.
                 </p>
               </div>
@@ -346,7 +346,7 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Close feature preview"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 text-slate-400 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-red-500/25 text-rose-200 transition-colors hover:bg-red-500/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -354,8 +354,8 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
 
             <div className="flex-1 overflow-y-auto px-6 py-5 space-y-3.5">
               {/* Live Telemetry Feed Card */}
-              <div className="rounded-2xl border border-sky-400/25 bg-sky-500/[0.08] p-4">
-                <div className="flex items-center justify-between text-xs font-semibold text-sky-300">
+              <div className="rounded-2xl border border-red-500/30 bg-red-500/[0.1] p-4">
+                <div className="flex items-center justify-between text-xs font-semibold text-red-300">
                   <span>Live Orbital Telemetry Snapshot</span>
                   <span className="tabular-clock">
                     {issPosition.isLive ? 'Live Stream' : 'Orbital Model'}
@@ -363,19 +363,19 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
                 </div>
                 <div className="mt-2.5 grid grid-cols-3 gap-3 text-left">
                   <div>
-                    <div className="text-[11px] text-slate-400">Latitude</div>
+                    <div className="text-[11px] text-rose-200/65">Latitude</div>
                     <div className="tabular-clock text-sm font-bold text-white">
                       {issPosition.latitude.toFixed(2)}°
                     </div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-slate-400">Longitude</div>
+                    <div className="text-[11px] text-rose-200/65">Longitude</div>
                     <div className="tabular-clock text-sm font-bold text-white">
                       {issPosition.longitude.toFixed(2)}°
                     </div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-slate-400">Velocity</div>
+                    <div className="text-[11px] text-rose-200/65">Velocity</div>
                     <div className="tabular-clock text-sm font-bold text-white">
                       {Math.round(issPosition.velocityKmh).toLocaleString()} km/h
                     </div>
@@ -389,20 +389,20 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
                 return (
                   <div
                     key={mod.id}
-                    className="rounded-2xl border border-white/[0.08] bg-slate-900/60 p-4"
+                    className="rounded-2xl border border-red-500/18 bg-[#1f060d]/80 p-4"
                   >
                     <div className="flex items-start gap-3.5">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400 ring-1 ring-sky-400/25">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-500/15 text-red-400 ring-1 ring-red-400/30">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-baseline justify-between gap-2">
                           <h3 className="text-sm font-semibold text-white">{mod.title}</h3>
-                          <span className="tabular-clock shrink-0 text-[11px] font-medium text-sky-300/90">
+                          <span className="tabular-clock shrink-0 text-[11px] font-medium text-red-300">
                             {mod.metric}
                           </span>
                         </div>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                        <p className="mt-1 text-xs leading-relaxed text-rose-100/70">
                           {mod.description}
                         </p>
                       </div>
@@ -412,11 +412,11 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
               })}
             </div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-white/[0.08] bg-slate-950/75 px-6 py-4">
+            <div className="flex items-center justify-between gap-3 border-t border-red-500/20 bg-[#140308]/85 px-6 py-4">
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
-                className="rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/[0.08] hover:text-white"
+                className="rounded-xl px-4 py-2.5 text-xs font-semibold text-rose-100 transition-colors hover:bg-red-500/15 hover:text-white"
               >
                 Close
               </button>
@@ -426,7 +426,7 @@ export const LandingPreview: React.FC<LandingPreviewProps> = ({
                   setDrawerOpen(false);
                   onLaunch();
                 }}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-cyan-400 px-5 py-2.5 text-xs font-bold text-slate-950 shadow-[0_0_24px_-4px_rgba(56,189,248,0.65)] transition-transform hover:scale-[1.015]"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 px-5 py-2.5 text-xs font-bold text-white shadow-[0_0_24px_-4px_rgba(239,68,68,0.75)] transition-transform hover:scale-[1.015]"
               >
                 <span>Launch Command Center</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -111,12 +111,12 @@ const MoviePosterCard: React.FC<PosterCardProps> = React.memo(
             : 'w-full [contain-intrinsic-size:320px]'
         }`}
       >
-        <div className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl border border-white/[0.09] bg-[#081226] shadow-md transition-transform duration-200 ease-out will-change-transform group-hover:scale-[1.03] group-hover:border-sky-400/45">
+        <div className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl border border-red-400/20 bg-[#19050a] shadow-md transition-transform duration-200 ease-out will-change-transform group-hover:scale-[1.03] group-hover:border-red-400/55">
           <button
             type="button"
             onClick={() => onOpen(movie, isLocked)}
             aria-label={`Open ${movie.title} (${year})`}
-            className="block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            className="block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
           >
             {posterUrl && !imgFailed ? (
               <img
@@ -129,9 +129,9 @@ const MoviePosterCard: React.FC<PosterCardProps> = React.memo(
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0c1b36] via-[#071022] to-[#040814] p-4 text-center">
-                <Film className="h-8 w-8 text-sky-400/60" aria-hidden="true" />
-                <p className="mt-2.5 line-clamp-3 text-xs font-semibold text-slate-200">
+              <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#3d0a16] via-[#19050a] to-[#120206] p-4 text-center">
+                <Film className="h-8 w-8 text-red-400/65" aria-hidden="true" />
+                <p className="mt-2.5 line-clamp-3 text-xs font-semibold text-rose-100">
                   {movie.title}
                 </p>
               </div>
@@ -141,23 +141,23 @@ const MoviePosterCard: React.FC<PosterCardProps> = React.memo(
             {isLocked && (
               <>
                 <div
-                  className="pointer-events-none absolute inset-0 z-[5] bg-slate-950/45 backdrop-blur-[1px]"
+                  className="pointer-events-none absolute inset-0 z-[5] bg-[#140206]/55 backdrop-blur-[1px]"
                   aria-hidden="true"
                 />
-                <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 rounded-lg border border-fuchsia-400/55 bg-slate-950/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-fuchsia-200 shadow-[0_0_16px_rgba(232,121,249,0.4)]">
-                  <Lock className="h-2.5 w-2.5 text-cyan-300" aria-hidden="true" />
+                <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 rounded-lg border border-rose-400/55 bg-[#140206]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-200 shadow-[0_0_16px_rgba(244,63,94,0.4)]">
+                  <Lock className="h-2.5 w-2.5 text-red-300" aria-hidden="true" />
                   Rs. 500 Pro
                 </span>
               </>
             )}
 
             {/* Hover Play / Unlock Scrim */}
-            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-t from-[#040814]/85 via-[#040814]/25 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-t from-[#120206]/88 via-[#120206]/30 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100">
               <span
-                className={`flex h-11 w-11 items-center justify-center rounded-full shadow-[0_0_24px_rgba(56,189,248,0.65)] ${
+                className={`flex h-11 w-11 items-center justify-center rounded-full ${
                   isLocked
-                    ? 'border border-fuchsia-400/60 bg-slate-950/95 text-cyan-300 shadow-[0_0_24px_rgba(232,121,249,0.55)]'
-                    : 'bg-sky-500 text-slate-950'
+                    ? 'border border-rose-400/60 bg-[#140206]/95 text-red-300 shadow-[0_0_24px_rgba(244,63,94,0.55)]'
+                    : 'bg-red-600 text-white shadow-[0_0_24px_rgba(220,38,38,0.65)]'
                 }`}
               >
                 {isLocked ? (
@@ -185,7 +185,7 @@ const MoviePosterCard: React.FC<PosterCardProps> = React.memo(
             className={`absolute top-2.5 right-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-xl border transition-colors ${
               inWatchlist
                 ? 'border-emerald-400/60 bg-emerald-500/90 text-slate-950 hover:bg-emerald-400'
-                : 'border-white/20 bg-[#050b18]/80 text-white opacity-95 hover:border-sky-400/60 hover:bg-sky-500 hover:text-slate-950'
+                : 'border-red-300/25 bg-[#140206]/85 text-white opacity-95 hover:border-red-400/60 hover:bg-red-600 hover:text-white'
             }`}
           >
             {inWatchlist ? (
@@ -200,12 +200,12 @@ const MoviePosterCard: React.FC<PosterCardProps> = React.memo(
         <button
           type="button"
           onClick={() => onOpen(movie, isLocked)}
-          className="mt-2.5 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+          className="mt-2.5 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
         >
-          <p className="truncate text-xs font-semibold text-white transition-colors group-hover:text-sky-300 sm:text-[13px]">
+          <p className="truncate text-xs font-semibold text-white transition-colors group-hover:text-red-300 sm:text-[13px]">
             {movie.title}
           </p>
-          <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-400 tabular-nums">
+          <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-rose-200/65 tabular-nums">
             <span>{year}</span>
             {rating && (
               <>
@@ -263,7 +263,7 @@ const HorizontalMovieRow: React.FC<HorizontalRowProps> = React.memo(
             <h2 className="truncate text-base font-bold tracking-tight text-white sm:text-lg">
               {title}
             </h2>
-            {subtitle && <p className="truncate text-xs text-slate-400">{subtitle}</p>}
+            {subtitle && <p className="truncate text-xs text-rose-200/65">{subtitle}</p>}
           </div>
 
           <div className="hidden shrink-0 items-center gap-1.5 sm:flex">
@@ -271,7 +271,7 @@ const HorizontalMovieRow: React.FC<HorizontalRowProps> = React.memo(
               type="button"
               onClick={() => scrollRow('left')}
               aria-label={`Scroll ${title} left`}
-              className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-300 transition-colors hover:border-sky-400/45 hover:bg-white/[0.1] hover:text-white"
+              className="flex h-8 w-8 items-center justify-center rounded-xl border border-red-400/20 bg-[#24060d]/70 text-rose-200 transition-colors hover:border-red-400/50 hover:bg-red-500/20 hover:text-white"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -279,7 +279,7 @@ const HorizontalMovieRow: React.FC<HorizontalRowProps> = React.memo(
               type="button"
               onClick={() => scrollRow('right')}
               aria-label={`Scroll ${title} right`}
-              className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-300 transition-colors hover:border-sky-400/45 hover:bg-white/[0.1] hover:text-white"
+              className="flex h-8 w-8 items-center justify-center rounded-xl border border-red-400/20 bg-[#24060d]/70 text-rose-200 transition-colors hover:border-red-400/50 hover:bg-red-500/20 hover:text-white"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -757,11 +757,11 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
         {activePublicMovie && (
           <section
             aria-label={`Now Playing ${activePublicMovie.title}`}
-            className="space-y-4 rounded-3xl border border-sky-400/35 bg-[#060d1f]/95 p-5 shadow-[0_24px_64px_-24px_rgba(14,165,233,0.4)] sm:p-6"
+            className="space-y-4 rounded-3xl border border-red-400/35 bg-[#19050a]/95 p-5 shadow-[0_24px_64px_-24px_rgba(220,38,38,0.42)] sm:p-6"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0 space-y-1">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 tabular-nums">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-rose-200/70 tabular-nums">
                   <span className="font-semibold text-emerald-300">{activePublicMovie.source}</span>
                   {activePublicMovie.year && (
                     <>
@@ -790,7 +790,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                   {activePublicMovie.title}
                 </h2>
                 {activePublicMovie.description && (
-                  <p className="max-w-3xl text-xs leading-relaxed text-slate-300 sm:text-sm">
+                  <p className="max-w-3xl text-xs leading-relaxed text-rose-100/85 sm:text-sm">
                     {activePublicMovie.description}
                   </p>
                 )}
@@ -805,7 +805,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                       setActivePublicMovie(null);
                       onOpenMovie({ archiveId });
                     }}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-sky-400/40 bg-sky-500/15 px-3.5 text-xs font-semibold text-sky-200 transition-colors hover:border-sky-300 hover:bg-sky-500/25 hover:text-white whitespace-nowrap"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-red-400/45 bg-red-500/15 px-3.5 text-xs font-semibold text-rose-100 transition-colors hover:border-red-300 hover:bg-red-500/25 hover:text-white whitespace-nowrap"
                   >
                     <Film className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Open Full Details Page</span>
@@ -815,7 +815,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                 <button
                   type="button"
                   onClick={() => setActivePublicMovie(null)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-3.5 text-xs font-semibold text-slate-200 transition-colors hover:border-rose-400/50 hover:bg-rose-500/20 hover:text-white whitespace-nowrap"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-red-300/20 bg-[#24060d]/75 px-3.5 text-xs font-semibold text-rose-100 transition-colors hover:border-rose-400/55 hover:bg-rose-500/25 hover:text-white whitespace-nowrap"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                   <span>Close Player</span>
@@ -834,7 +834,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
         {!activePublicMovie && !isFilteredGridMode && !isMyListMode && !isFreeFullMode && !isPublicCatalogMode && featuredMovie && (
           <section
             aria-label="Featured Movie"
-            className="relative overflow-hidden rounded-3xl border border-sky-400/25 bg-[#060d1f] shadow-[0_24px_64px_-24px_rgba(14,165,233,0.35)]"
+            className="relative overflow-hidden rounded-3xl border border-red-400/30 bg-[#19050a] shadow-[0_24px_64px_-24px_rgba(220,38,38,0.38)]"
           >
             <div className="relative min-h-[380px] w-full sm:min-h-[450px] lg:min-h-[500px]">
               {featuredBackdrop && !heroImgFailed ? (
@@ -846,28 +846,28 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                   className="absolute inset-0 h-full w-full object-cover object-center"
                 />
               ) : (
-                <div className="absolute inset-0 bg-gradient-to-br from-[#0e2144] via-[#071022] to-[#040814]" />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#3d0a16] via-[#19050a] to-[#120206]" />
               )}
 
               {/* Measured Multi-Stop Scrim for WCAG AA Contrast */}
               <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040814] via-[#040814]/60 to-[#040814]/25"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120206] via-[#120206]/60 to-[#120206]/25"
                 aria-hidden="true"
               />
               <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#040814]/95 via-[#040814]/70 to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#120206]/95 via-[#120206]/70 to-transparent"
                 aria-hidden="true"
               />
 
               <div className="relative z-10 flex min-h-[380px] flex-col justify-end p-6 sm:min-h-[450px] sm:p-10 lg:min-h-[500px]">
                 <div className="max-w-2xl space-y-3.5">
                   {/* Unboxed Metadata Line */}
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-300 tabular-nums">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-rose-200/80 tabular-nums">
                     <span
                       className={
                         featuredIsFreeDirect
                           ? 'font-semibold text-emerald-300'
-                          : 'font-semibold text-sky-300'
+                          : 'font-semibold text-red-300'
                       }
                     >
                       {featuredIsFreeDirect
@@ -901,7 +901,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                   </h1>
 
                   {featuredMovie.overview && (
-                    <p className="line-clamp-3 max-w-xl text-sm leading-relaxed text-slate-200/90 sm:text-[15px]">
+                    <p className="line-clamp-3 max-w-xl text-sm leading-relaxed text-rose-100/90 sm:text-[15px]">
                       {featuredMovie.overview}
                     </p>
                   )}
@@ -910,7 +910,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                     <button
                       type="button"
                       onClick={() => handleOpenMovieCard(featuredMovie, featuredLocked)}
-                      className="inline-flex h-11 items-center gap-2 rounded-xl bg-sky-500 px-6 text-sm font-bold text-slate-950 shadow-[0_0_28px_-6px_rgba(56,189,248,0.85)] transition-colors hover:bg-sky-400 whitespace-nowrap"
+                      className="inline-flex h-11 items-center gap-2 rounded-xl bg-red-600 px-6 text-sm font-bold text-white shadow-[0_0_28px_-6px_rgba(220,38,38,0.85)] transition-colors hover:bg-red-500 whitespace-nowrap"
                     >
                       {featuredLocked ? (
                         <Lock className="h-4 w-4" aria-hidden="true" />
@@ -932,7 +932,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                       className={`inline-flex h-11 items-center gap-2 rounded-xl border px-5 text-sm font-semibold transition-colors whitespace-nowrap ${
                         featuredInList
                           ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30'
-                          : 'border-white/20 bg-white/[0.08] text-white hover:border-sky-400/50 hover:bg-white/[0.15]'
+                          : 'border-red-300/25 bg-[#24060d]/70 text-white hover:border-red-400/55 hover:bg-red-500/20'
                       }`}
                     >
                       {featuredInList ? (
@@ -962,7 +962,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                           aria-label={`Feature ${m.title}`}
                           className={`h-1.5 rounded-full transition-all ${
                             idx === heroIndex
-                              ? 'w-7 bg-sky-400'
+                              ? 'w-7 bg-red-500'
                               : 'w-2 bg-white/25 hover:bg-white/45'
                           }`}
                         />
@@ -975,7 +975,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                           setHeroIndex((i) => (i - 1 + heroMovies.length) % heroMovies.length)
                         }
                         aria-label="Previous featured movie"
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-black/40 text-slate-200 transition-colors hover:border-sky-400/50 hover:text-white"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-red-300/20 bg-[#140206]/70 text-rose-100 transition-colors hover:border-red-400/50 hover:text-white"
                       >
                         <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -983,7 +983,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                         type="button"
                         onClick={() => setHeroIndex((i) => (i + 1) % heroMovies.length)}
                         aria-label="Next featured movie"
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-black/40 text-slate-200 transition-colors hover:border-sky-400/50 hover:text-white"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-red-300/20 bg-[#140206]/70 text-rose-100 transition-colors hover:border-red-400/50 hover:text-white"
                       >
                         <ChevronRight className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -998,13 +998,13 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
         {/* 2. Live Search Bar + Category Tabs + Multi-Filter Toolbar */}
         <section
           aria-label="Search and filter movies"
-          className="space-y-4 rounded-3xl border border-white/[0.09] bg-[#071022]/90 p-4 sm:p-5"
+          className="space-y-4 rounded-3xl border border-red-400/20 bg-[#19050a]/90 p-4 sm:p-5"
         >
           {/* Live Search Input + Watchlist Cloud Status */}
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
             <div className="relative flex-1">
               <Search
-                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-sky-400"
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-red-400"
                 aria-hidden="true"
               />
               <input
@@ -1013,7 +1013,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search free Internet Archive full movies & TMDB catalog worldwide..."
                 aria-label="Search movies worldwide"
-                className="h-11 w-full rounded-xl border border-white/14 bg-slate-950/90 pr-10 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
+                className="h-11 w-full rounded-xl border border-red-400/20 bg-[#140206]/95 pr-10 pl-10 text-sm text-white placeholder:text-rose-200/45 focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-400/20"
               />
               {searchInput && (
                 <button
@@ -1023,26 +1023,26 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                     setDebouncedQuery('');
                   }}
                   aria-label="Clear movie search"
-                  className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white"
+                  className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-rose-200/70 hover:bg-red-500/20 hover:text-white"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-rose-100">
               <button
                 type="button"
                 onClick={() => handleSelectCategoryTab(isMyListMode ? 'browse' : 'my-list')}
                 className={`inline-flex h-11 items-center gap-2 rounded-xl border px-4 font-semibold transition-colors whitespace-nowrap ${
                   isMyListMode
                     ? 'border-emerald-400/55 bg-emerald-500/20 text-emerald-200'
-                    : 'border-white/12 bg-white/[0.05] text-slate-200 hover:border-sky-400/45 hover:text-white'
+                    : 'border-red-400/20 bg-[#140206]/80 text-rose-100 hover:border-red-400/50 hover:text-white'
                 }`}
               >
-                <Bookmark className="h-4 w-4 text-sky-400" aria-hidden="true" />
+                <Bookmark className="h-4 w-4 text-red-400" aria-hidden="true" />
                 <span>My List</span>
-                <span className="tabular-nums text-slate-400">({watchlist.length})</span>
+                <span className="tabular-nums text-rose-200/65">({watchlist.length})</span>
               </button>
 
               {isCloudSynced ? (
@@ -1054,9 +1054,9 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                 <button
                   type="button"
                   onClick={onOpenAccount}
-                  className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 text-xs font-medium text-slate-300 transition-colors hover:border-sky-400/40 hover:text-white whitespace-nowrap"
+                  className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-red-400/20 bg-[#24060d]/60 px-3.5 text-xs font-medium text-rose-200 transition-colors hover:border-red-400/45 hover:text-white whitespace-nowrap"
                 >
-                  <Cloud className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                  <Cloud className="h-3.5 w-3.5 text-rose-300/65" aria-hidden="true" />
                   <span>Sign in to sync My List</span>
                 </button>
               )}
@@ -1074,10 +1074,10 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
               role="tab"
               aria-selected={isPublicCatalogMode}
               onClick={() => handleSelectCategoryTab('public-catalog')}
-              className={`inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+              className={`inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 ${
                 isPublicCatalogMode
-                  ? 'bg-gradient-to-r from-cyan-400 to-fuchsia-400 text-slate-950 shadow-[0_0_18px_-6px_rgba(34,211,238,0.85)]'
-                  : 'border border-cyan-400/35 bg-cyan-500/10 text-cyan-200 hover:border-cyan-300/60 hover:text-white'
+                  ? 'bg-gradient-to-r from-red-600 to-rose-500 text-white shadow-[0_0_18px_-6px_rgba(244,63,94,0.85)]'
+                  : 'border border-red-400/35 bg-red-500/12 text-rose-200 hover:border-red-300/60 hover:text-white'
               }`}
             >
               <Globe className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1096,12 +1096,12 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => handleSelectCategoryTab(tab.id)}
-                  className={`inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                  className={`inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 ${
                     isActive
                       ? tab.id === 'free-full'
                         ? 'bg-emerald-400 text-slate-950 shadow-[0_0_18px_-6px_rgba(52,211,153,0.85)]'
-                        : 'bg-sky-500 text-slate-950 shadow-[0_0_18px_-6px_rgba(56,189,248,0.85)]'
-                      : 'border border-white/10 bg-slate-950/70 text-slate-300 hover:border-sky-400/40 hover:text-white'
+                        : 'bg-red-600 text-white shadow-[0_0_18px_-6px_rgba(220,38,38,0.85)]'
+                      : 'border border-red-400/15 bg-[#140206]/75 text-rose-200 hover:border-red-400/45 hover:text-white'
                   }`}
                 >
                   <span>{tab.label}</span>
@@ -1118,8 +1118,8 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
 
           {/* Genre / Year / Min Rating / Sort By Filter Bar */}
           <div className="flex flex-wrap items-center gap-2.5 border-t border-white/[0.07] pt-3.5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400">
-              <SlidersHorizontal className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-200/70">
+              <SlidersHorizontal className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
               <span>Filters</span>
             </span>
 
@@ -1132,7 +1132,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                   setActiveCategoryId('browse');
                 }
               }}
-              className="h-9 rounded-xl border border-white/12 bg-slate-950 px-3 text-xs font-medium text-slate-200 focus:border-sky-400 focus:outline-none"
+              className="h-9 rounded-xl border border-red-400/20 bg-[#140206] px-3 text-xs font-medium text-rose-100 focus:border-red-400 focus:outline-none"
             >
               {GENRE_SELECT_OPTIONS.map((opt) => (
                 <option key={opt.value || 'all'} value={opt.value}>
@@ -1148,7 +1148,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                 setSelectedYear(e.target.value);
                 if (activeCategoryId === 'my-list') setActiveCategoryId('browse');
               }}
-              className="h-9 rounded-xl border border-white/12 bg-slate-950 px-3 text-xs font-medium text-slate-200 focus:border-sky-400 focus:outline-none tabular-nums"
+              className="h-9 rounded-xl border border-red-400/20 bg-[#140206] px-3 text-xs font-medium text-rose-100 focus:border-red-400 focus:outline-none tabular-nums"
             >
               <option value="">All Years</option>
               {MOVIE_YEAR_OPTIONS.map((yr) => (
@@ -1165,7 +1165,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                 setMinRating(Number(e.target.value));
                 if (activeCategoryId === 'my-list') setActiveCategoryId('browse');
               }}
-              className="h-9 rounded-xl border border-white/12 bg-slate-950 px-3 text-xs font-medium text-slate-200 focus:border-sky-400 focus:outline-none tabular-nums"
+              className="h-9 rounded-xl border border-red-400/20 bg-[#140206] px-3 text-xs font-medium text-rose-100 focus:border-red-400 focus:outline-none tabular-nums"
             >
               <option value={0}>Any Rating</option>
               <option value={6}>6.0+ Rated</option>
@@ -1180,7 +1180,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                 setSortBy(e.target.value as MovieSortOption);
                 if (activeCategoryId === 'my-list') setActiveCategoryId('browse');
               }}
-              className="h-9 rounded-xl border border-white/12 bg-slate-950 px-3 text-xs font-medium text-slate-200 focus:border-sky-400 focus:outline-none"
+              className="h-9 rounded-xl border border-red-400/20 bg-[#140206] px-3 text-xs font-medium text-rose-100 focus:border-red-400 focus:outline-none"
             >
               <option value="popularity.desc">Sort: Popularity</option>
               <option value="vote_average.desc">Sort: Highest Rated</option>
@@ -1191,7 +1191,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.05] px-3 text-xs font-semibold text-cyan-300 transition-colors hover:bg-white/[0.1] hover:text-white"
+                className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-xl border border-red-400/20 bg-[#24060d]/70 px-3 text-xs font-semibold text-red-300 transition-colors hover:bg-red-500/20 hover:text-white"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Reset</span>
@@ -1208,12 +1208,12 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                 <h2 className="text-lg font-bold text-white">
                   Public Cinema Catalog · Zero API Key Required
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-rose-200/65">
                   Live paginated movies from {publicSourcesUsed.join(' · ')} — plays inside our
                   responsive in-app player modal with Open in New Tab fallback
                 </p>
               </div>
-              <span className="text-xs font-semibold text-cyan-300 tabular-nums">
+              <span className="text-xs font-semibold text-red-300 tabular-nums">
                 {publicTotalFound.toLocaleString()} titles · Page {publicPage} of{' '}
                 {publicTotalPages}
               </span>
@@ -1228,8 +1228,8 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                   onClick={() => setPublicCategory(cat.id)}
                   className={`inline-flex h-9 shrink-0 items-center rounded-xl px-3.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                     publicCategory === cat.id
-                      ? 'bg-cyan-400 text-slate-950'
-                      : 'border border-white/12 bg-slate-950/75 text-slate-300 hover:border-cyan-400/45 hover:text-white'
+                      ? 'bg-red-600 text-white'
+                      : 'border border-red-400/20 bg-[#140206]/80 text-rose-200 hover:border-red-400/45 hover:text-white'
                   }`}
                 >
                   {cat.label}
@@ -1253,12 +1253,12 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                     const locked = !isProUser && idx >= FREE_LIMITS.MOVIES;
                     return (
                       <div key={item.id} className="group flex flex-col">
-                        <div className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl border border-white/[0.09] bg-[#081226] transition-transform duration-200 group-hover:scale-[1.03] group-hover:border-cyan-400/50">
+                        <div className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl border border-red-400/20 bg-[#19050a] transition-transform duration-200 group-hover:scale-[1.03] group-hover:border-red-400/55">
                           <button
                             type="button"
                             onClick={() => handleOpenPublicMovie(item, locked)}
                             aria-label={`Play ${item.title}`}
-                            className="block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                            className="block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                           >
                             {item.posterUrl ? (
                               <img
@@ -1273,9 +1273,9 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                                 className="absolute inset-0 h-full w-full object-cover"
                               />
                             ) : null}
-                            <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0d1c3a] via-[#071022] to-[#040814] p-4 text-center">
-                              <Film className="h-8 w-8 text-cyan-400/60" aria-hidden="true" />
-                              <p className="mt-2 line-clamp-3 text-xs font-semibold text-slate-200">
+                            <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#3d0a16] via-[#19050a] to-[#120206] p-4 text-center">
+                              <Film className="h-8 w-8 text-red-400/65" aria-hidden="true" />
+                              <p className="mt-2 line-clamp-3 text-xs font-semibold text-rose-100">
                                 {item.title}
                               </p>
                             </div>
@@ -1283,22 +1283,22 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                             {locked && (
                               <>
                                 <div
-                                  className="pointer-events-none absolute inset-0 z-[5] bg-slate-950/45 backdrop-blur-[1px]"
+                                  className="pointer-events-none absolute inset-0 z-[5] bg-[#140206]/55 backdrop-blur-[1px]"
                                   aria-hidden="true"
                                 />
-                                <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 rounded-lg border border-fuchsia-400/55 bg-slate-950/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-fuchsia-200 shadow-[0_0_16px_rgba(232,121,249,0.4)]">
-                                  <Lock className="h-2.5 w-2.5 text-cyan-300" aria-hidden="true" />
+                                <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 rounded-lg border border-rose-400/55 bg-[#140206]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-200 shadow-[0_0_16px_rgba(244,63,94,0.4)]">
+                                  <Lock className="h-2.5 w-2.5 text-red-300" aria-hidden="true" />
                                   Rs. 500 Pro
                                 </span>
                               </>
                             )}
 
-                            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-t from-[#040814]/85 via-[#040814]/25 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-t from-[#120206]/88 via-[#120206]/30 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                               <span
                                 className={`flex h-11 w-11 items-center justify-center rounded-full ${
                                   locked
-                                    ? 'border border-fuchsia-400/60 bg-slate-950/95 text-cyan-300 shadow-[0_0_24px_rgba(232,121,249,0.55)]'
-                                    : 'bg-cyan-400 text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.7)]'
+                                    ? 'border border-rose-400/60 bg-[#140206]/95 text-red-300 shadow-[0_0_24px_rgba(244,63,94,0.55)]'
+                                    : 'bg-red-600 text-white shadow-[0_0_24px_rgba(220,38,38,0.7)]'
                                 }`}
                               >
                                 {locked ? (
@@ -1318,7 +1318,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                               onClick={(e) => e.stopPropagation()}
                               aria-label={`Open ${item.title} in new tab`}
                               title="Open in New Tab"
-                              className="absolute top-2.5 right-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-xl border border-white/20 bg-[#050b18]/85 text-white transition-colors hover:border-cyan-400 hover:bg-cyan-400 hover:text-slate-950"
+                              className="absolute top-2.5 right-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-xl border border-red-300/25 bg-[#140206]/85 text-white transition-colors hover:border-red-400 hover:bg-red-600 hover:text-white"
                             >
                               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                             </a>
@@ -1328,13 +1328,13 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                         <button
                           type="button"
                           onClick={() => handleOpenPublicMovie(item, locked)}
-                          className="mt-2.5 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                          className="mt-2.5 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                         >
-                          <p className="truncate text-xs font-semibold text-white group-hover:text-cyan-300 sm:text-[13px]">
+                          <p className="truncate text-xs font-semibold text-white group-hover:text-red-300 sm:text-[13px]">
                             {item.title}
                           </p>
-                          <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-400 tabular-nums">
-                            <span className="truncate font-semibold text-cyan-300">
+                          <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-rose-200/65 tabular-nums">
+                            <span className="truncate font-semibold text-red-300">
                               {item.source}
                             </span>
                             {item.year && (
@@ -1356,19 +1356,19 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                       type="button"
                       disabled={publicPage <= 1 || isLoadingPublic}
                       onClick={() => void loadPublicCatalog(publicPage - 1, 'replace')}
-                      className="inline-flex h-9 items-center gap-1 rounded-xl border border-white/12 bg-white/[0.05] px-3 text-xs font-semibold text-slate-200 hover:border-cyan-400/50 disabled:opacity-40"
+                      className="inline-flex h-9 items-center gap-1 rounded-xl border border-red-400/20 bg-[#24060d]/70 px-3 text-xs font-semibold text-rose-100 hover:border-red-400/50 disabled:opacity-40"
                     >
                       <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                       <span>Prev</span>
                     </button>
-                    <span className="text-xs text-slate-400 tabular-nums">
+                    <span className="text-xs text-rose-200/65 tabular-nums">
                       Page {publicPage} / {publicTotalPages}
                     </span>
                     <button
                       type="button"
                       disabled={publicPage >= publicTotalPages || isLoadingPublic}
                       onClick={() => void loadPublicCatalog(publicPage + 1, 'replace')}
-                      className="inline-flex h-9 items-center gap-1 rounded-xl border border-white/12 bg-white/[0.05] px-3 text-xs font-semibold text-slate-200 hover:border-cyan-400/50 disabled:opacity-40"
+                      className="inline-flex h-9 items-center gap-1 rounded-xl border border-red-400/20 bg-[#24060d]/70 px-3 text-xs font-semibold text-rose-100 hover:border-red-400/50 disabled:opacity-40"
                     >
                       <span>Next</span>
                       <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -1380,7 +1380,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                       type="button"
                       disabled={isLoadingMorePublic}
                       onClick={() => void loadPublicCatalog(publicPage + 1, 'append')}
-                      className="inline-flex h-9 items-center gap-2 rounded-xl bg-cyan-400 px-5 text-xs font-bold text-slate-950 hover:bg-cyan-300 disabled:opacity-60"
+                      className="inline-flex h-9 items-center gap-2 rounded-xl bg-red-600 px-5 text-xs font-bold text-white hover:bg-red-500 disabled:opacity-60"
                     >
                       {isLoadingMorePublic && (
                         <RefreshCw className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -1399,28 +1399,28 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
             <div className="flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-lg font-bold text-white">My List</h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-rose-200/65">
                   {isCloudSynced
                     ? 'Synced live with your Firebase account across devices'
                     : 'Saved locally on this device · Sign in to sync with Firebase'}
                 </p>
               </div>
-              <span className="text-xs font-medium text-slate-400 tabular-nums">
+              <span className="text-xs font-medium text-rose-200/65 tabular-nums">
                 {watchlist.length} {watchlist.length === 1 ? 'movie' : 'movies'}
               </span>
             </div>
 
             {watchlistAsMovies.length === 0 ? (
-              <div className="flex flex-col items-center justify-center rounded-3xl border border-white/[0.08] bg-[#071022]/80 px-6 py-16 text-center">
-                <Bookmark className="h-9 w-9 text-sky-400/70" aria-hidden="true" />
+              <div className="flex flex-col items-center justify-center rounded-3xl border border-red-400/20 bg-[#19050a]/85 px-6 py-16 text-center">
+                <Bookmark className="h-9 w-9 text-red-400/70" aria-hidden="true" />
                 <p className="mt-3 text-base font-bold text-white">Your My List is empty</p>
-                <p className="mt-1 max-w-md text-xs text-slate-400">
+                <p className="mt-1 max-w-md text-xs text-rose-200/70">
                   Tap the + button on any movie poster or detail page to save films to watch later.
                 </p>
                 <button
                   type="button"
                   onClick={() => handleSelectCategoryTab('browse')}
-                  className="mt-5 inline-flex h-10 items-center rounded-xl bg-sky-500 px-5 text-xs font-bold text-slate-950 transition-colors hover:bg-sky-400"
+                  className="mt-5 inline-flex h-10 items-center rounded-xl bg-red-600 px-5 text-xs font-bold text-white transition-colors hover:bg-red-500"
                 >
                   Browse Movies
                 </button>
@@ -1448,7 +1448,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                 <h2 className="text-lg font-bold text-white">
                   Free Full-Length Open Cinema (Ad-Free Direct HD)
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-rose-200/65">
                   Public-domain &amp; Creative Commons feature films playing directly in our native
                   HTML5 / HLS player — zero pop-up ads
                 </p>
@@ -1459,15 +1459,15 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
             </div>
 
             {filteredFreeFullMovies.length === 0 ? (
-              <div className="flex flex-col items-center justify-center rounded-3xl border border-white/[0.08] bg-[#071022]/80 px-6 py-14 text-center">
-                <Film className="h-9 w-9 text-slate-500" aria-hidden="true" />
+              <div className="flex flex-col items-center justify-center rounded-3xl border border-red-400/20 bg-[#19050a]/85 px-6 py-14 text-center">
+                <Film className="h-9 w-9 text-rose-300/55" aria-hidden="true" />
                 <p className="mt-3 text-base font-bold text-white">
                   No free full movies match these filters
                 </p>
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="mt-4 inline-flex h-10 items-center rounded-xl bg-sky-500 px-5 text-xs font-bold text-slate-950 hover:bg-sky-400"
+                  className="mt-4 inline-flex h-10 items-center rounded-xl bg-red-600 px-5 text-xs font-bold text-white hover:bg-red-500"
                 >
                   Reset Filters
                 </button>
@@ -1499,7 +1499,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                       ? activeTabConfig.label
                       : 'Filtered Movies'}
                 </h2>
-                <p className="text-xs text-slate-400 tabular-nums">
+                <p className="text-xs text-rose-200/65 tabular-nums">
                   {isLoadingGrid
                     ? 'Searching Internet Archive & TMDB worldwide catalog…'
                     : `${gridTotalResults.toLocaleString()} titles found (Free direct streams shown first)`}
@@ -1513,7 +1513,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="mt-3 rounded-xl bg-sky-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-sky-400"
+                  className="mt-3 rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-500"
                 >
                   Back to Browse All
                 </button>
@@ -1528,16 +1528,16 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                 ))}
               </div>
             ) : gridMovies.length === 0 ? (
-              <div className="flex flex-col items-center justify-center rounded-3xl border border-white/[0.08] bg-[#071022]/80 px-6 py-16 text-center">
-                <Film className="h-9 w-9 text-slate-500" aria-hidden="true" />
+              <div className="flex flex-col items-center justify-center rounded-3xl border border-red-400/20 bg-[#19050a]/85 px-6 py-16 text-center">
+                <Film className="h-9 w-9 text-rose-300/55" aria-hidden="true" />
                 <p className="mt-3 text-base font-bold text-white">No matching movies found</p>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-rose-200/70">
                   Try another search title or relax your year and rating filters.
                 </p>
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="mt-5 inline-flex h-10 items-center rounded-xl bg-sky-500 px-5 text-xs font-bold text-slate-950 hover:bg-sky-400"
+                  className="mt-5 inline-flex h-10 items-center rounded-xl bg-red-600 px-5 text-xs font-bold text-white hover:bg-red-500"
                 >
                   Reset Filters
                 </button>
@@ -1568,7 +1568,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                       type="button"
                       onClick={() => void handleLoadMore()}
                       disabled={isLoadingMore}
-                      className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/14 bg-white/[0.06] px-6 text-xs font-semibold text-white transition-colors hover:border-sky-400/45 hover:bg-white/[0.12] disabled:opacity-60"
+                      className="inline-flex h-10 items-center gap-2 rounded-xl border border-red-400/25 bg-[#24060d]/80 px-6 text-xs font-semibold text-white transition-colors hover:border-red-400/55 hover:bg-red-500/20 disabled:opacity-60"
                     >
                       {isLoadingMore && (
                         <RefreshCw className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -1589,7 +1589,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                 <button
                   type="button"
                   onClick={() => void loadHomeCatalog()}
-                  className="mt-4 inline-flex h-10 items-center gap-2 rounded-xl bg-sky-500 px-5 text-xs font-bold text-slate-950 hover:bg-sky-400"
+                  className="mt-4 inline-flex h-10 items-center gap-2 rounded-xl bg-red-600 px-5 text-xs font-bold text-white hover:bg-red-500"
                 >
                   <RefreshCw className="h-4 w-4" aria-hidden="true" />
                   <span>Retry Loading Movies</span>
@@ -1620,7 +1620,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                       <h2 className="text-base font-bold tracking-tight text-white sm:text-lg">
                         Public Cinema · Zero-Key In-App Player
                       </h2>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-rose-200/65">
                         Play public-domain classics &amp; open feeds right inside the unified
                         in-app theater with Open in New Tab fallback
                       </p>
@@ -1628,7 +1628,7 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                     <button
                       type="button"
                       onClick={() => handleSelectCategoryTab('public-catalog')}
-                      className="text-xs font-semibold text-cyan-300 transition-colors hover:text-white"
+                      className="text-xs font-semibold text-red-300 transition-colors hover:text-white"
                     >
                       Browse all {publicTotalFound.toLocaleString()}+ titles →
                     </button>
@@ -1642,12 +1642,12 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                           key={`pub-row-${item.id}`}
                           className="group flex w-[146px] shrink-0 flex-col sm:w-[168px] md:w-[184px]"
                         >
-                          <div className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#081226] transition-transform duration-200 group-hover:scale-[1.03] group-hover:border-cyan-400/55">
+                          <div className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl border border-red-400/20 bg-[#19050a] transition-transform duration-200 group-hover:scale-[1.03] group-hover:border-red-400/55">
                             <button
                               type="button"
                               onClick={() => handleOpenPublicMovie(item, locked)}
                               aria-label={`Play ${item.title}`}
-                              className="block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                              className="block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                             >
                               <img
                                 src={item.posterUrl}
@@ -1660,30 +1660,30 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                                 }}
                                 className="absolute inset-0 h-full w-full object-cover"
                               />
-                              <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0e1f40] via-[#071022] to-[#040814] p-3 text-center">
-                                <Film className="h-7 w-7 text-cyan-400/60" aria-hidden="true" />
-                                <p className="mt-2 line-clamp-3 text-xs font-semibold text-slate-200">
+                              <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#3d0a16] via-[#19050a] to-[#120206] p-3 text-center">
+                                <Film className="h-7 w-7 text-red-400/65" aria-hidden="true" />
+                                <p className="mt-2 line-clamp-3 text-xs font-semibold text-rose-100">
                                   {item.title}
                                 </p>
                               </div>
                               {locked && (
                                 <>
                                   <div
-                                    className="pointer-events-none absolute inset-0 z-[5] bg-slate-950/45 backdrop-blur-[1px]"
+                                    className="pointer-events-none absolute inset-0 z-[5] bg-[#140206]/55 backdrop-blur-[1px]"
                                     aria-hidden="true"
                                   />
-                                  <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 rounded-lg border border-fuchsia-400/55 bg-slate-950/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-fuchsia-200 shadow-[0_0_16px_rgba(232,121,249,0.4)]">
-                                    <Lock className="h-2.5 w-2.5 text-cyan-300" aria-hidden="true" />
+                                  <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 rounded-lg border border-rose-400/55 bg-[#140206]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-200 shadow-[0_0_16px_rgba(244,63,94,0.4)]">
+                                    <Lock className="h-2.5 w-2.5 text-red-300" aria-hidden="true" />
                                     Rs. 500 Pro
                                   </span>
                                 </>
                               )}
-                              <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-t from-[#040814]/85 via-[#040814]/25 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                              <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-t from-[#120206]/88 via-[#120206]/30 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                                 <span
                                   className={`flex h-11 w-11 items-center justify-center rounded-full ${
                                     locked
-                                      ? 'border border-fuchsia-400/60 bg-slate-950/95 text-cyan-300 shadow-[0_0_24px_rgba(232,121,249,0.55)]'
-                                      : 'bg-cyan-400 text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.7)]'
+                                      ? 'border border-rose-400/60 bg-[#140206]/95 text-red-300 shadow-[0_0_24px_rgba(244,63,94,0.55)]'
+                                      : 'bg-red-600 text-white shadow-[0_0_24px_rgba(220,38,38,0.7)]'
                                   }`}
                                 >
                                   {locked ? (
@@ -1700,10 +1700,10 @@ export const MoviesPage: React.FC<MoviesPageProps> = React.memo(
                             onClick={() => handleOpenPublicMovie(item, locked)}
                             className="mt-2 text-left"
                           >
-                            <p className="truncate text-xs font-semibold text-white group-hover:text-cyan-300 sm:text-[13px]">
+                            <p className="truncate text-xs font-semibold text-white group-hover:text-red-300 sm:text-[13px]">
                               {item.title}
                             </p>
-                            <p className="mt-0.5 truncate text-[11px] text-slate-400 tabular-nums">
+                            <p className="mt-0.5 truncate text-[11px] text-rose-200/65 tabular-nums">
                               {item.year || 'Classic'} · {item.source}
                             </p>
                           </button>

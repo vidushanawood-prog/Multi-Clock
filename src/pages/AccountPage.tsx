@@ -420,10 +420,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   };
 
   const strengthColors: Record<number, string> = {
-    0: 'bg-slate-800',
+    0: 'bg-[#2b0811]',
     1: 'bg-rose-500',
     2: 'bg-amber-400',
-    3: 'bg-sky-400',
+    3: 'bg-red-400',
     4: 'bg-emerald-400',
   };
 
@@ -484,8 +484,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
 
       {/* STATE A: Verified Signed-In Cloud Profile */}
       {isVerifiedSignedIn && firebaseUser ? (
-        <section className="rounded-3xl border border-emerald-400/30 bg-[#071022]/95 p-6 shadow-[0_24px_70px_-22px_rgba(16,185,129,0.3)] sm:p-8">
-          <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-5 sm:flex-row sm:items-center">
+        <section className="rounded-3xl border border-emerald-400/30 bg-[#19050a]/88 p-6 shadow-[0_24px_70px_-22px_rgba(16,185,129,0.28)] backdrop-blur-xl sm:p-8">
+          <div className="flex flex-col justify-between gap-4 border-b border-red-400/15 pb-5 sm:flex-row sm:items-center">
             <div className="flex min-w-0 items-center gap-4">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-emerald-400/40 bg-emerald-500/15 text-emerald-300">
                 <UserCheck className="h-7 w-7" aria-hidden="true" />
@@ -496,7 +496,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                     Email Verified
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-cyan-300">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-300">
                     <Database className="h-3.5 w-3.5" aria-hidden="true" />
                     Firestore Synced
                   </span>
@@ -507,7 +507,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     session?.displayName ||
                     'Verified Operator'}
                 </h1>
-                <p className="truncate text-xs text-slate-300 sm:text-sm">{firebaseUser.email}</p>
+                <p className="truncate text-xs text-rose-100/80 sm:text-sm">{firebaseUser.email}</p>
               </div>
             </div>
 
@@ -530,8 +530,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <div
                 className={`mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 ${
                   proActiveNow
-                    ? 'border-cyan-400/40 bg-gradient-to-r from-cyan-500/15 via-slate-950/90 to-fuchsia-500/15'
-                    : 'border-white/10 bg-slate-950/75'
+                    ? 'border-red-400/40 bg-gradient-to-r from-red-500/18 via-[#19050a]/90 to-rose-500/18'
+                    : 'border-red-400/15 bg-[#120206]/75'
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -539,7 +539,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
                       proActiveNow
                         ? 'border-amber-400/50 bg-amber-500/20 text-amber-300'
-                        : 'border-white/15 bg-slate-900 text-slate-400'
+                        : 'border-red-400/20 bg-[#24060d] text-rose-300/60'
                     }`}
                   >
                     <Crown className="h-5 w-5" aria-hidden="true" />
@@ -548,7 +548,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     <p className="text-xs font-extrabold text-white">
                       {proActiveNow ? 'Neon World Clock Pro Active' : 'Free Plan Active'}
                     </p>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-rose-200/70">
                       {proActiveNow
                         ? effectiveProfile?.proExpiresAt
                           ? `${daysRemaining} days remaining · Expires ${formatShortDate(effectiveProfile.proExpiresAt)}`
@@ -562,7 +562,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     <button
                       type="button"
                       onClick={onViewLastReceipt}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/35 bg-cyan-500/10 px-3 py-2 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/20"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-red-400/35 bg-red-500/12 px-3 py-2 text-xs font-semibold text-red-200 hover:bg-red-500/22"
                     >
                       <Receipt className="h-3.5 w-3.5" aria-hidden="true" />
                       Receipt
@@ -572,7 +572,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     <button
                       type="button"
                       onClick={onOpenUpgrade}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-fuchsia-500 px-3.5 py-2 text-xs font-extrabold text-slate-950 shadow-[0_0_18px_rgba(34,211,238,0.35)] hover:brightness-110"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 px-3.5 py-2 text-xs font-extrabold text-white shadow-[0_0_18px_rgba(239,68,68,0.4)] hover:brightness-110"
                     >
                       <Crown className="h-3.5 w-3.5" aria-hidden="true" />
                       Upgrade to Pro
@@ -585,16 +585,16 @@ export const AccountPage: React.FC<AccountPageProps> = ({
 
           {/* Firestore Profile Record Summary */}
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl border border-white/[0.08] bg-slate-950/70 p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <div className="rounded-2xl border border-red-400/15 bg-[#120206]/75 p-4">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-rose-200/65">
                 Firestore Document Path
               </p>
-              <p className="mt-1 truncate font-mono text-xs text-cyan-300">
+              <p className="mt-1 truncate font-mono text-xs text-red-300">
                 users/{firebaseUser.uid}
               </p>
             </div>
-            <div className="rounded-2xl border border-white/[0.08] bg-slate-950/70 p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <div className="rounded-2xl border border-red-400/15 bg-[#120206]/75 p-4">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-rose-200/65">
                 Account Created
               </p>
               <p className="mt-1 text-xs font-semibold text-white">
@@ -604,8 +604,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           </div>
 
           {/* Update Display Name Form */}
-          <form onSubmit={handleSaveDisplayName} className="mt-5 space-y-3 rounded-2xl border border-white/[0.08] bg-slate-900/60 p-4">
-            <label htmlFor="profile-display-name" className="block text-xs font-semibold text-slate-200">
+          <form onSubmit={handleSaveDisplayName} className="mt-5 space-y-3 rounded-2xl border border-red-400/15 bg-[#24060d]/70 p-4">
+            <label htmlFor="profile-display-name" className="block text-xs font-semibold text-rose-100">
               Display Name
             </label>
             <div className="flex flex-col gap-2.5 sm:flex-row">
@@ -616,12 +616,12 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 value={editingName}
                 onChange={(e) => setEditingName(e.target.value)}
                 placeholder="Your display name"
-                className="h-10 flex-1 rounded-xl border border-white/12 bg-slate-950/85 px-3.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
+                className="h-10 flex-1 rounded-xl border border-red-400/20 bg-[#120206]/85 px-3.5 text-sm text-white placeholder:text-rose-200/40 focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-400/20"
               />
               <button
                 type="submit"
                 disabled={savingName}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-sky-500 px-4 text-xs font-bold text-slate-950 transition-colors hover:bg-sky-400 disabled:opacity-50 whitespace-nowrap"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-red-600 px-4 text-xs font-bold text-white transition-colors hover:bg-red-500 disabled:opacity-50 whitespace-nowrap"
               >
                 {savingName ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -658,7 +658,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             <button
               type="button"
               onClick={onOpenDashboard}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-cyan-400 px-4 text-xs font-bold text-slate-950 transition-all hover:brightness-105"
+              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 px-4 text-xs font-bold text-white shadow-[0_0_24px_-6px_rgba(239,68,68,0.65)] transition-all hover:brightness-110"
             >
               <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
               <span>Open User Dashboard</span>
@@ -666,27 +666,27 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             <button
               type="button"
               onClick={onBackToGlobe}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-white/14 bg-white/[0.06] px-4 text-xs font-semibold text-white transition-colors hover:bg-white/[0.12]"
+              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-red-400/20 bg-white/[0.06] px-4 text-xs font-semibold text-white transition-colors hover:bg-white/[0.12]"
             >
-              <Globe2 className="h-4 w-4 text-sky-400" aria-hidden="true" />
+              <Globe2 className="h-4 w-4 text-red-400" aria-hidden="true" />
               <span>Return to 3D Globe</span>
             </button>
           </div>
         </section>
       ) : pendingEmail ? (
         /* STATE B: Check Your Inbox & Verify Email */
-        <section className="rounded-3xl border border-cyan-400/35 bg-[#071022]/95 p-6 text-center shadow-[0_24px_70px_-22px_rgba(34,211,238,0.3)] sm:p-8">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-400/40 bg-cyan-500/15 text-cyan-300">
+        <section className="rounded-3xl border border-red-400/35 bg-[#19050a]/88 p-6 text-center shadow-[0_24px_70px_-22px_rgba(239,68,68,0.35)] backdrop-blur-xl sm:p-8">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-red-400/40 bg-red-500/15 text-red-300">
             <MailCheck className="h-8 w-8" aria-hidden="true" />
           </div>
 
-          <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+          <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-red-300">
             Email Verification Required
           </p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-white">
             Check your inbox and verify your email
           </h1>
-          <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-slate-300 sm:text-sm">
+          <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-rose-100/80 sm:text-sm">
             We sent a verification link to{' '}
             <span className="font-semibold text-white">{pendingEmail}</span>. Open the link in your
             email, then return to this tab — we will automatically complete your sign-in and save
@@ -718,7 +718,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               type="button"
               onClick={() => void checkVerificationStatus(true)}
               disabled={checkingVerification}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-400 via-cyan-400 to-emerald-400 px-6 text-sm font-bold text-slate-950 shadow-[0_0_28px_-6px_rgba(34,211,238,0.75)] transition-all hover:brightness-105 disabled:opacity-60"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-red-600 via-rose-500 to-red-500 px-6 text-sm font-bold text-white shadow-[0_0_28px_-6px_rgba(239,68,68,0.75)] transition-all hover:brightness-110 disabled:opacity-60"
             >
               {checkingVerification ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -734,10 +734,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               type="button"
               onClick={() => void handleResendVerification()}
               disabled={resendingEmail || resendCooldown > 0}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-white/14 bg-white/[0.06] px-5 text-xs font-semibold text-slate-100 transition-colors hover:bg-white/[0.12] disabled:opacity-50"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-red-400/20 bg-white/[0.06] px-5 text-xs font-semibold text-rose-100 transition-colors hover:bg-white/[0.12] disabled:opacity-50"
             >
               <RefreshCw
-                className={`h-4 w-4 text-cyan-400 ${resendingEmail ? 'animate-spin' : ''}`}
+                className={`h-4 w-4 text-red-400 ${resendingEmail ? 'animate-spin' : ''}`}
                 aria-hidden="true"
               />
               <span>
@@ -748,11 +748,11 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             </button>
           </div>
 
-          <div className="mt-6 border-t border-white/[0.08] pt-4">
+          <div className="mt-6 border-t border-red-400/15 pt-4">
             <button
               type="button"
               onClick={() => void handleUseDifferentAccount()}
-              className="text-xs font-medium text-slate-400 underline underline-offset-4 hover:text-white"
+              className="text-xs font-medium text-rose-200/70 underline underline-offset-4 hover:text-white"
             >
               Sign out or use a different email address
             </button>
@@ -760,15 +760,15 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         </section>
       ) : (
         /* STATE C: Sign Up / Sign In Form */
-        <section className="rounded-3xl border border-sky-400/25 bg-[#071022]/95 p-6 shadow-[0_24px_80px_-20px_rgba(14,165,233,0.28)] sm:p-8">
+        <section className="rounded-3xl border border-red-400/28 bg-[#19050a]/88 p-6 shadow-[0_24px_80px_-20px_rgba(239,68,68,0.3)] backdrop-blur-xl sm:p-8">
           <div className="text-center">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-red-300">
               Neon World Clock · Cloud Account
             </p>
             <h1 className="mt-1 text-2xl font-bold tracking-tight text-white">
               {tab === 'signup' ? 'Create Your Account' : 'Sign In to Your Account'}
             </h1>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
+            <p className="mt-1.5 text-xs leading-relaxed text-rose-200/75 sm:text-sm">
               {tab === 'signup'
                 ? 'Sign up with Email & Password, verify your inbox, and sync your profile to Firestore.'
                 : 'Welcome back. Sign in with your verified Email & Password.'}
@@ -779,7 +779,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           <div
             role="tablist"
             aria-label="Account mode"
-            className="mt-6 grid grid-cols-2 rounded-2xl border border-white/[0.08] bg-slate-900/90 p-1"
+            className="mt-6 grid grid-cols-2 rounded-2xl border border-red-400/15 bg-[#120206]/85 p-1"
           >
             <button
               type="button"
@@ -792,8 +792,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               }}
               className={`rounded-xl py-2.5 text-xs font-semibold transition-all ${
                 tab === 'signup'
-                  ? 'bg-sky-500/20 text-sky-300 ring-1 ring-sky-400/35'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-red-500/20 text-red-200 ring-1 ring-red-400/40'
+                  : 'text-rose-200/60 hover:text-white'
               }`}
             >
               Sign Up
@@ -809,8 +809,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               }}
               className={`rounded-xl py-2.5 text-xs font-semibold transition-all ${
                 tab === 'signin'
-                  ? 'bg-sky-500/20 text-sky-300 ring-1 ring-sky-400/35'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-red-500/20 text-red-200 ring-1 ring-red-400/40'
+                  : 'text-rose-200/60 hover:text-white'
               }`}
             >
               Sign In
@@ -821,12 +821,12 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             {/* Display Name (Sign Up only) */}
             {tab === 'signup' && (
               <div className="space-y-1.5">
-                <label htmlFor="account-display-name" className="block text-xs font-medium text-slate-300">
+                <label htmlFor="account-display-name" className="block text-xs font-medium text-rose-100/85">
                   Display Name
                 </label>
                 <div className="relative">
                   <UserIcon
-                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500"
+                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-rose-300/50"
                     aria-hidden="true"
                   />
                   <input
@@ -840,7 +840,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                       if (errorState) setErrorState(null);
                     }}
                     placeholder="Vidusha Nawood"
-                    className="h-11 w-full rounded-xl border border-white/12 bg-slate-900/80 pr-4 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
+                    className="h-11 w-full rounded-xl border border-red-400/20 bg-[#24060d]/80 pr-4 pl-10 text-sm text-white placeholder:text-rose-200/40 focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-400/20"
                   />
                 </div>
               </div>
@@ -848,12 +848,12 @@ export const AccountPage: React.FC<AccountPageProps> = ({
 
             {/* Email */}
             <div className="space-y-1.5">
-              <label htmlFor="account-email" className="block text-xs font-medium text-slate-300">
+              <label htmlFor="account-email" className="block text-xs font-medium text-rose-100/85">
                 Email Address
               </label>
               <div className="relative">
                 <Mail
-                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500"
+                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-rose-300/50"
                   aria-hidden="true"
                 />
                 <input
@@ -867,10 +867,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   }}
                   placeholder="you@example.com"
                   aria-invalid={emailTouched && !emailValid}
-                  className={`h-11 w-full rounded-xl border bg-slate-900/80 pr-4 pl-10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 ${
+                  className={`h-11 w-full rounded-xl border bg-[#24060d]/80 pr-4 pl-10 text-sm text-white placeholder:text-rose-200/40 focus:outline-none focus:ring-2 ${
                     emailTouched && !emailValid
                       ? 'border-rose-400/60 focus:border-rose-400 focus:ring-rose-400/20'
-                      : 'border-white/12 focus:border-sky-400 focus:ring-sky-400/20'
+                      : 'border-red-400/20 focus:border-red-400 focus:ring-red-400/20'
                   }`}
                 />
               </div>
@@ -879,18 +879,18 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             {/* Password */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label htmlFor="account-password" className="block text-xs font-medium text-slate-300">
+                <label htmlFor="account-password" className="block text-xs font-medium text-rose-100/85">
                   Password
                 </label>
                 {tab === 'signup' && password.length > 0 && (
-                  <span className="text-[11px] font-semibold text-cyan-300">
+                  <span className="text-[11px] font-semibold text-red-300">
                     Strength: {strength.label}
                   </span>
                 )}
               </div>
               <div className="relative">
                 <KeyRound
-                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500"
+                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-rose-300/50"
                   aria-hidden="true"
                 />
                 <input
@@ -903,13 +903,13 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     if (errorState) setErrorState(null);
                   }}
                   placeholder={tab === 'signup' ? 'At least 6 characters' : 'Enter your password'}
-                  className="h-11 w-full rounded-xl border border-white/12 bg-slate-900/80 pr-11 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
+                  className="h-11 w-full rounded-xl border border-red-400/20 bg-[#24060d]/80 pr-11 pl-10 text-sm text-white placeholder:text-rose-200/40 focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-400/20"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:bg-white/[0.08] hover:text-white"
+                  className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-rose-200/65 hover:bg-white/[0.08] hover:text-white"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -921,7 +921,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     <div
                       key={seg}
                       className={`h-1 rounded-full transition-colors ${
-                        strength.score >= seg ? strengthColors[strength.score] : 'bg-slate-800'
+                        strength.score >= seg ? strengthColors[strength.score] : 'bg-[#2b0811]'
                       }`}
                     />
                   ))}
@@ -944,7 +944,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                         setTab(errorState.suggestTab!);
                         setErrorState(null);
                       }}
-                      className="font-semibold text-sky-300 underline underline-offset-2 hover:text-sky-200"
+                      className="font-semibold text-red-300 underline underline-offset-2 hover:text-red-200"
                     >
                       {errorState.suggestTab === 'signin' ? 'Switch to Sign In' : 'Switch to Sign Up'}
                     </button>
@@ -956,7 +956,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             <button
               type="submit"
               disabled={submitting || !isFirebaseConfigured}
-              className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-400 via-cyan-400 to-emerald-400 text-sm font-bold text-slate-950 shadow-[0_0_28px_-6px_rgba(34,211,238,0.7)] transition-all hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
+              className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-red-600 via-rose-500 to-red-500 text-sm font-bold text-white shadow-[0_0_28px_-6px_rgba(239,68,68,0.75)] transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting ? (
                 <>
@@ -972,7 +972,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             </button>
           </form>
 
-          <p className="mt-5 text-center text-[11px] leading-relaxed text-slate-500">
+          <p className="mt-5 text-center text-[11px] leading-relaxed text-rose-200/55">
             Powered by Firebase Authentication &amp; Cloud Firestore
             {firebaseProjectId ? ` (${firebaseProjectId})` : ''}. Passwords are never stored in
             Firestore.

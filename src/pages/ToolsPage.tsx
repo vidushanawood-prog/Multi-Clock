@@ -265,12 +265,12 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
   return (
     <div className="space-y-6 pb-8">
       {/* Top Section Tabs */}
-      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-slate-200/90 bg-white/85 p-5 sm:flex-row sm:items-center dark:border-white/[0.09] dark:bg-[#081226]/90">
+      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-slate-200/90 bg-white/85 p-5 sm:flex-row sm:items-center dark:border-red-400/20 dark:bg-[#19050a]/85">
         <div>
           <h1 className="text-xl font-bold tracking-tight text-slate-950 sm:text-2xl dark:text-white">
             Tools, Jet Lag &amp; Display Settings
           </h1>
-          <p className="mt-1 text-xs text-slate-500 sm:text-sm dark:text-slate-400">
+          <p className="mt-1 text-xs text-slate-500 sm:text-sm dark:text-rose-200/75">
             Configure global clock formats, plan multi-stop flights, compare timezones, or manage
             world alarms.
           </p>
@@ -279,7 +279,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
         <div
           role="tablist"
           aria-label="Tools and settings sections"
-          className="no-scrollbar flex items-center gap-1 overflow-x-auto rounded-2xl border border-slate-200/90 bg-slate-100/80 p-1 dark:border-white/10 dark:bg-slate-950/75"
+          className="no-scrollbar flex items-center gap-1 overflow-x-auto rounded-2xl border border-slate-200/90 bg-slate-100/80 p-1 dark:border-red-400/20 dark:bg-[#140206]/85"
         >
           {(
             [
@@ -296,8 +296,8 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
               onClick={() => setActiveTab(id)}
               className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 activeTab === id
-                  ? 'bg-white text-slate-950 shadow-xs dark:bg-sky-500 dark:text-slate-950'
-                  : 'text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'
+                  ? 'bg-white text-slate-950 shadow-xs dark:bg-red-600 dark:text-white'
+                  : 'text-slate-600 hover:text-slate-950 dark:text-rose-100/80 dark:hover:text-white'
               }`}
             >
               <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -310,30 +310,30 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
       {/* TAB 1: Display & Format Settings */}
       {activeTab === 'settings' && (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <section className="space-y-4 rounded-3xl border border-slate-200/90 bg-white/85 p-5 sm:p-6 lg:col-span-7 dark:border-white/[0.09] dark:bg-[#081226]/90">
+          <section className="space-y-4 rounded-3xl border border-slate-200/90 bg-white/85 p-5 sm:p-6 lg:col-span-7 dark:border-red-400/20 dark:bg-[#19050a]/85">
             <h2 className="text-base font-bold text-slate-950 dark:text-white">
               Clock &amp; Measurement Preferences
             </h2>
 
-            <div className="divide-y divide-slate-200/75 dark:divide-white/[0.07]">
+            <div className="divide-y divide-slate-200/75 dark:divide-red-400/15">
               {/* Digital / Analog */}
               <div className="flex flex-wrap items-center justify-between gap-3 py-4">
                 <div>
                   <p className="text-sm font-semibold text-slate-900 dark:text-white">
                     Clock Display Mode
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-rose-200/75">
                     Choose tabular digital readouts or live analog dials on all 215 cards.
                   </p>
                 </div>
-                <div className="grid grid-cols-2 rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-white/10 dark:bg-slate-950">
+                <div className="grid grid-cols-2 rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-red-400/20 dark:bg-[#140206]">
                   <button
                     type="button"
                     onClick={() => onSetClockView('digital')}
                     className={`rounded-lg px-4 py-1.5 text-xs font-semibold ${
                       clockView === 'digital'
-                        ? 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
-                        : 'text-slate-600 dark:text-slate-400'
+                        ? 'bg-slate-900 text-white dark:bg-red-600 dark:text-white'
+                        : 'text-slate-600 dark:text-rose-200/75'
                     }`}
                   >
                     Digital
@@ -343,8 +343,8 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                     onClick={() => onSetClockView('analog')}
                     className={`rounded-lg px-4 py-1.5 text-xs font-semibold ${
                       clockView === 'analog'
-                        ? 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
-                        : 'text-slate-600 dark:text-slate-400'
+                        ? 'bg-slate-900 text-white dark:bg-red-600 dark:text-white'
+                        : 'text-slate-600 dark:text-rose-200/75'
                     }`}
                   >
                     Analog
@@ -358,18 +358,18 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                   <p className="text-sm font-semibold text-slate-900 dark:text-white">
                     Time Format (12H / 24H)
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-rose-200/75">
                     Switch between AM/PM notation and international 24-hour time.
                   </p>
                 </div>
-                <div className="grid grid-cols-2 rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-white/10 dark:bg-slate-950">
+                <div className="grid grid-cols-2 rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-red-400/20 dark:bg-[#140206]">
                   <button
                     type="button"
                     onClick={() => onSet24Hour(false)}
                     className={`rounded-lg px-4 py-1.5 text-xs font-semibold ${
                       !is24Hour
-                        ? 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
-                        : 'text-slate-600 dark:text-slate-400'
+                        ? 'bg-slate-900 text-white dark:bg-red-600 dark:text-white'
+                        : 'text-slate-600 dark:text-rose-200/75'
                     }`}
                   >
                     12H
@@ -379,8 +379,8 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                     onClick={() => onSet24Hour(true)}
                     className={`rounded-lg px-4 py-1.5 text-xs font-semibold ${
                       is24Hour
-                        ? 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
-                        : 'text-slate-600 dark:text-slate-400'
+                        ? 'bg-slate-900 text-white dark:bg-red-600 dark:text-white'
+                        : 'text-slate-600 dark:text-rose-200/75'
                     }`}
                   >
                     24H
@@ -394,18 +394,18 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                   <p className="text-sm font-semibold text-slate-900 dark:text-white">
                     Temperature Scale (°C / °F)
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-rose-200/75">
                     Applies to all live Open-Meteo weather readouts and country pages.
                   </p>
                 </div>
-                <div className="grid grid-cols-2 rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-white/10 dark:bg-slate-950">
+                <div className="grid grid-cols-2 rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-red-400/20 dark:bg-[#140206]">
                   <button
                     type="button"
                     onClick={() => onSetTempUnit('C')}
                     className={`rounded-lg px-4 py-1.5 text-xs font-semibold ${
                       tempUnit === 'C'
-                        ? 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
-                        : 'text-slate-600 dark:text-slate-400'
+                        ? 'bg-slate-900 text-white dark:bg-red-600 dark:text-white'
+                        : 'text-slate-600 dark:text-rose-200/75'
                     }`}
                   >
                     Celsius (°C)
@@ -415,8 +415,8 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                     onClick={() => onSetTempUnit('F')}
                     className={`rounded-lg px-4 py-1.5 text-xs font-semibold ${
                       tempUnit === 'F'
-                        ? 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
-                        : 'text-slate-600 dark:text-slate-400'
+                        ? 'bg-slate-900 text-white dark:bg-red-600 dark:text-white'
+                        : 'text-slate-600 dark:text-rose-200/75'
                     }`}
                   >
                     Fahrenheit (°F)
@@ -430,14 +430,14 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                   <p className="text-sm font-semibold text-slate-900 dark:text-white">
                     Interface Theme
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-rose-200/75">
                     Toggle Neon Dark Mode or crisp daylight surfaces.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => onSetDark(!isDark)}
-                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-white/12 dark:bg-white/[0.06] dark:text-white dark:hover:bg-white/[0.12]"
+                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-red-400/20 dark:bg-white/[0.06] dark:text-white dark:hover:bg-white/[0.12]"
                 >
                   {isDark ? (
                     <>
@@ -446,7 +446,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                     </>
                   ) : (
                     <>
-                      <Moon className="h-4 w-4 text-sky-600" aria-hidden="true" />
+                      <Moon className="h-4 w-4 text-red-600" aria-hidden="true" />
                       <span>Switch to Neon Dark</span>
                     </>
                   )}
@@ -456,18 +456,18 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
           </section>
 
           {/* Quick Jump Cards to Alarms & Audio Chime */}
-          <section className="space-y-4 rounded-3xl border border-slate-200/90 bg-white/85 p-5 sm:p-6 lg:col-span-5 dark:border-white/[0.09] dark:bg-[#081226]/90">
+          <section className="space-y-4 rounded-3xl border border-slate-200/90 bg-white/85 p-5 sm:p-6 lg:col-span-5 dark:border-red-400/20 dark:bg-[#19050a]/85">
             <h2 className="text-base font-bold text-slate-950 dark:text-white">
               Alarms &amp; Audio Signals
             </h2>
 
-            <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-white/[0.08] dark:bg-slate-950/65">
+            <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-red-400/15 dark:bg-[#120206]/75">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold text-slate-900 dark:text-white">
                     World Alarms Manager
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-rose-200/75">
                     {activeAlarmsCount} active timezone{' '}
                     {activeAlarmsCount === 1 ? 'alarm' : 'alarms'} scheduled
                   </p>
@@ -477,20 +477,20 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
               <button
                 type="button"
                 onClick={onOpenAlarmsPage}
-                className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 text-xs font-semibold text-white hover:bg-sky-500 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+                className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-4 text-xs font-semibold text-white hover:bg-red-500 dark:bg-red-600 dark:text-white dark:hover:bg-red-500"
               >
                 <Bell className="h-4 w-4" aria-hidden="true" />
                 <span>Open Dedicated Alarms Page</span>
               </button>
             </div>
 
-            <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-white/[0.08] dark:bg-slate-950/65">
+            <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-red-400/15 dark:bg-[#120206]/75">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold text-slate-900 dark:text-white">
                     Top-of-Hour Chime
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-rose-200/75">
                     Soft synthesized tone at every :00 local hour
                   </p>
                 </div>
@@ -501,8 +501,8 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                   onClick={() => onSetHourlyChime(!hourlyChimeEnabled)}
                   className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
                     hourlyChimeEnabled
-                      ? 'bg-sky-600 dark:bg-sky-500'
-                      : 'bg-slate-300 dark:bg-slate-700'
+                      ? 'bg-red-600 dark:bg-red-500'
+                      : 'bg-slate-300 dark:bg-rose-950/80'
                   }`}
                 >
                   <span
@@ -519,7 +519,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
 
       {/* TAB 2: Multi-Stop Route & Jet Lag Calculator */}
       {activeTab === 'jetlag' && (
-        <section className="space-y-6 rounded-3xl border border-slate-200/90 bg-white/85 p-5 sm:p-6 dark:border-white/[0.09] dark:bg-[#081226]/90">
+        <section className="space-y-6 rounded-3xl border border-slate-200/90 bg-white/85 p-5 sm:p-6 dark:border-red-400/20 dark:bg-[#19050a]/85">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {(
               [
@@ -529,7 +529,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
               ] as const
             ).map(([slot, label, selected]) => (
               <div key={slot} className="space-y-1.5">
-                <span className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+                <span className="block text-xs font-medium text-slate-600 dark:text-rose-200/80">
                   {label}
                 </span>
                 <button
@@ -540,8 +540,8 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                   }}
                   className={`flex w-full items-center justify-between gap-2 rounded-2xl border px-3.5 py-3 text-left text-sm transition-colors ${
                     openPicker === slot
-                      ? 'border-sky-500 bg-sky-50/70 dark:border-sky-400 dark:bg-sky-950/35'
-                      : 'border-slate-200 bg-slate-50/85 dark:border-white/12 dark:bg-slate-950/70'
+                      ? 'border-red-500 bg-red-50/70 dark:border-red-400 dark:bg-red-950/55'
+                      : 'border-slate-200 bg-slate-50/85 dark:border-red-400/20 dark:bg-[#24060d]/80'
                   }`}
                 >
                   <span className="flex min-w-0 items-center gap-2.5">
@@ -557,12 +557,12 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                       <span className="block truncate font-semibold text-slate-950 dark:text-white">
                         {selected.name}
                       </span>
-                      <span className="block truncate text-[11px] text-slate-500 dark:text-slate-400">
+                      <span className="block truncate text-[11px] text-slate-500 dark:text-rose-200/70">
                         {selected.capital}
                       </span>
                     </span>
                   </span>
-                  <span className="text-xs font-semibold text-sky-600 dark:text-sky-400">
+                  <span className="text-xs font-semibold text-red-600 dark:text-red-300">
                     Select
                   </span>
                 </button>
@@ -574,7 +574,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
             <button
               type="button"
               onClick={() => setHasLayover((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-white/12 dark:text-slate-200 dark:hover:bg-white/[0.08]"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-red-400/25 dark:text-rose-100 dark:hover:bg-white/[0.08]"
             >
               {hasLayover ? (
                 <>
@@ -583,7 +583,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                 </>
               ) : (
                 <>
-                  <Plus className="h-3.5 w-3.5 text-sky-500" aria-hidden="true" />
+                  <Plus className="h-3.5 w-3.5 text-red-500" aria-hidden="true" />
                   <span>Add Intermediate Layover</span>
                 </>
               )}
@@ -591,9 +591,9 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
           </div>
 
           {openPicker && (
-            <div className="overflow-hidden rounded-2xl border border-sky-400/40 bg-white shadow-lg dark:bg-slate-950">
-              <div className="flex items-center gap-2 border-b border-slate-200/80 px-3.5 py-2.5 dark:border-white/[0.08]">
-                <Search className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            <div className="overflow-hidden rounded-2xl border border-red-400/40 bg-white shadow-lg dark:bg-[#140206]">
+              <div className="flex items-center gap-2 border-b border-slate-200/80 px-3.5 py-2.5 dark:border-red-400/15">
+                <Search className="h-4 w-4 text-slate-400 dark:text-rose-300/70" aria-hidden="true" />
                 <input
                   type="text"
                   value={pickerSearch}
@@ -605,7 +605,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setOpenPicker(null)}
-                  className="text-xs font-semibold text-slate-400 hover:text-slate-700 dark:hover:text-white"
+                  className="text-xs font-semibold text-slate-400 hover:text-slate-700 dark:text-rose-200/70 dark:hover:text-white"
                 >
                   Done
                 </button>
@@ -616,7 +616,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                     key={c.iso}
                     type="button"
                     onClick={() => handlePickCountry(c)}
-                    className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/[0.07]"
+                    className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs text-slate-700 hover:bg-slate-100 dark:text-rose-100 dark:hover:bg-white/[0.08]"
                   >
                     <span className="flex min-w-0 items-center gap-2">
                       <img
@@ -629,7 +629,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                       />
                       <span className="truncate font-medium">{c.name}</span>
                     </span>
-                    <span className="tabular-clock shrink-0 text-[10px] text-slate-400">
+                    <span className="tabular-clock shrink-0 text-[10px] text-slate-400 dark:text-rose-200/60">
                       {c.capital}
                     </span>
                   </button>
@@ -640,31 +640,31 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+              <label className="block text-xs font-medium text-slate-600 dark:text-rose-200/80">
                 Departure Date
               </label>
               <input
                 type="date"
                 value={depDate}
                 onChange={(e) => e.target.value && setDepDate(e.target.value)}
-                className="tabular-clock h-11 w-full rounded-xl border border-slate-200 bg-slate-50/85 px-3 text-sm text-slate-900 dark:border-white/12 dark:bg-slate-950/70 dark:text-white dark:[color-scheme:dark]"
+                className="tabular-clock h-11 w-full rounded-xl border border-slate-200 bg-slate-50/85 px-3 text-sm text-slate-900 dark:border-red-400/20 dark:bg-[#24060d]/80 dark:text-white dark:[color-scheme:dark]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+              <label className="block text-xs font-medium text-slate-600 dark:text-rose-200/80">
                 Departure Time ({origin.capital})
               </label>
               <input
                 type="time"
                 value={depTime}
                 onChange={(e) => e.target.value && setDepTime(e.target.value)}
-                className="tabular-clock h-11 w-full rounded-xl border border-slate-200 bg-slate-50/85 px-3 text-sm text-slate-900 dark:border-white/12 dark:bg-slate-950/70 dark:text-white dark:[color-scheme:dark]"
+                className="tabular-clock h-11 w-full rounded-xl border border-slate-200 bg-slate-50/85 px-3 text-sm text-slate-900 dark:border-red-400/20 dark:bg-[#24060d]/80 dark:text-white dark:[color-scheme:dark]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <span className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+              <span className="block text-xs font-medium text-slate-600 dark:text-rose-200/80">
                 {hasLayover ? 'Flight 1 (h / m)' : 'Flight Duration (h / m)'}
               </span>
               <div className="flex items-center gap-1.5">
@@ -675,7 +675,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                   value={leg1Hours}
                   onChange={(e) => setLeg1Hours(Math.max(0, Math.min(24, Number(e.target.value) || 0)))}
                   aria-label="Flight 1 hours"
-                  className="tabular-clock h-11 w-full rounded-xl border border-slate-200 bg-slate-50/85 px-2.5 text-sm text-slate-900 dark:border-white/12 dark:bg-slate-950/70 dark:text-white"
+                  className="tabular-clock h-11 w-full rounded-xl border border-slate-200 bg-slate-50/85 px-2.5 text-sm text-slate-900 dark:border-red-400/20 dark:bg-[#24060d]/80 dark:text-white"
                 />
                 <input
                   type="number"
@@ -684,7 +684,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                   value={leg1Mins}
                   onChange={(e) => setLeg1Mins(Math.max(0, Math.min(59, Number(e.target.value) || 0)))}
                   aria-label="Flight 1 minutes"
-                  className="tabular-clock h-11 w-full rounded-xl border border-slate-200 bg-slate-50/85 px-2.5 text-sm text-slate-900 dark:border-white/12 dark:bg-slate-950/70 dark:text-white"
+                  className="tabular-clock h-11 w-full rounded-xl border border-slate-200 bg-slate-50/85 px-2.5 text-sm text-slate-900 dark:border-red-400/20 dark:bg-[#24060d]/80 dark:text-white"
                 />
               </div>
             </div>
@@ -692,7 +692,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
             {hasLayover && (
               <>
                 <div className="space-y-1.5">
-                  <span className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+                  <span className="block text-xs font-medium text-slate-600 dark:text-rose-200/80">
                     Layover (h / m)
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -705,7 +705,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                         setLayoverHours(Math.max(0, Math.min(48, Number(e.target.value) || 0)))
                       }
                       aria-label="Layover hours"
-                      className="tabular-clock h-11 w-full rounded-xl border border-slate-200 bg-slate-50/85 px-2.5 text-sm text-slate-900 dark:border-white/12 dark:bg-slate-950/70 dark:text-white"
+                      className="tabular-clock h-11 w-full rounded-xl border border-slate-200 bg-slate-50/85 px-2.5 text-sm text-slate-900 dark:border-red-400/20 dark:bg-[#24060d]/80 dark:text-white"
                     />
                     <input
                       type="number"
@@ -716,13 +716,13 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                         setLayoverMins(Math.max(0, Math.min(59, Number(e.target.value) || 0)))
                       }
                       aria-label="Layover minutes"
-                      className="tabular-clock h-11 w-full rounded-xl border border-slate-200 bg-slate-50/85 px-2.5 text-sm text-slate-900 dark:border-white/12 dark:bg-slate-950/70 dark:text-white"
+                      className="tabular-clock h-11 w-full rounded-xl border border-slate-200 bg-slate-50/85 px-2.5 text-sm text-slate-900 dark:border-red-400/20 dark:bg-[#24060d]/80 dark:text-white"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <span className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+                  <span className="block text-xs font-medium text-slate-600 dark:text-rose-200/80">
                     Flight 2 (h / m)
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -735,7 +735,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                         setLeg2Hours(Math.max(0, Math.min(24, Number(e.target.value) || 0)))
                       }
                       aria-label="Flight 2 hours"
-                      className="tabular-clock h-11 w-full rounded-xl border border-slate-200 bg-slate-50/85 px-2.5 text-sm text-slate-900 dark:border-white/12 dark:bg-slate-950/70 dark:text-white"
+                      className="tabular-clock h-11 w-full rounded-xl border border-slate-200 bg-slate-50/85 px-2.5 text-sm text-slate-900 dark:border-red-400/20 dark:bg-[#24060d]/80 dark:text-white"
                     />
                     <input
                       type="number"
@@ -746,7 +746,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                         setLeg2Mins(Math.max(0, Math.min(59, Number(e.target.value) || 0)))
                       }
                       aria-label="Flight 2 minutes"
-                      className="tabular-clock h-11 w-full rounded-xl border border-slate-200 bg-slate-50/85 px-2.5 text-sm text-slate-900 dark:border-white/12 dark:bg-slate-950/70 dark:text-white"
+                      className="tabular-clock h-11 w-full rounded-xl border border-slate-200 bg-slate-50/85 px-2.5 text-sm text-slate-900 dark:border-red-400/20 dark:bg-[#24060d]/80 dark:text-white"
                     />
                   </div>
                 </div>
@@ -755,24 +755,24 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
           </div>
 
           {/* Itinerary & Recovery Results */}
-          <div className="grid grid-cols-1 gap-5 border-t border-slate-200/80 pt-5 lg:grid-cols-2 dark:border-white/[0.08]">
-            <div className="space-y-3 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-white/[0.08] dark:bg-slate-950/65">
+          <div className="grid grid-cols-1 gap-5 border-t border-slate-200/80 pt-5 lg:grid-cols-2 dark:border-red-400/15">
+            <div className="space-y-3 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-red-400/15 dark:bg-[#120206]/75">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-slate-950 dark:text-white">
                   Local Arrival Timeline
                 </h3>
-                <span className="tabular-clock text-xs font-semibold text-sky-600 dark:text-sky-300">
+                <span className="tabular-clock text-xs font-semibold text-red-600 dark:text-red-300">
                   Total: {formatMinutesPretty(calculation.totalTravelMin)}
                 </span>
               </div>
 
-              <div className="divide-y divide-slate-200/70 dark:divide-white/[0.06]">
+              <div className="divide-y divide-slate-200/70 dark:divide-red-400/10">
                 <div className="flex items-center justify-between py-2.5">
                   <div>
-                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                    <p className="text-xs font-semibold text-slate-700 dark:text-rose-100">
                       Depart · {origin.name} ({origin.capital})
                     </p>
-                    <p className="tabular-clock text-[11px] text-slate-400">
+                    <p className="tabular-clock text-[11px] text-slate-400 dark:text-rose-200/65">
                       {calculation.originClock.utcOffset} · {calculation.originClock.shortDate}
                     </p>
                   </div>
@@ -787,16 +787,16 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                 {hasLayover && (
                   <div className="flex items-center justify-between py-2.5">
                     <div>
-                      <p className="text-xs font-semibold text-sky-600 dark:text-sky-300">
+                      <p className="text-xs font-semibold text-red-600 dark:text-red-300">
                         Layover · {layover.name} ({layover.capital})
                       </p>
-                      <p className="tabular-clock text-[11px] text-slate-400">
+                      <p className="tabular-clock text-[11px] text-slate-400 dark:text-rose-200/65">
                         {calculation.layoverArrClock.utcOffset} · {calculation.layoverArrClock.shortDate}
                       </p>
                     </div>
-                    <span className="tabular-clock inline-flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-slate-100">
+                    <span className="tabular-clock inline-flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-white">
                       {calculation.layoverArrClock.hours}:{calculation.layoverArrClock.minutes}
-                      <ArrowRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                      <ArrowRight className="h-3.5 w-3.5 text-slate-400 dark:text-rose-300/70" aria-hidden="true" />
                       {calculation.layoverDepClock.hours}:{calculation.layoverDepClock.minutes}
                     </span>
                   </div>
@@ -807,7 +807,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                     <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-300">
                       Arrive · {destination.name} ({destination.capital})
                     </p>
-                    <p className="tabular-clock text-[11px] text-slate-400">
+                    <p className="tabular-clock text-[11px] text-slate-400 dark:text-rose-200/65">
                       {calculation.destClock.utcOffset} · {calculation.destClock.fullDate}
                     </p>
                   </div>
@@ -821,10 +821,10 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-white/[0.08] dark:bg-slate-950/65">
+            <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-red-400/15 dark:bg-[#120206]/75">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-sky-500 dark:text-sky-400" aria-hidden="true" />
+                  <Sparkles className="h-4 w-4 text-red-500 dark:text-red-400" aria-hidden="true" />
                   <span className="text-sm font-bold text-slate-950 dark:text-white">
                     Jet Lag Impact:
                   </span>
@@ -832,7 +832,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                     {calculation.severity}
                   </span>
                 </div>
-                <span className="tabular-clock text-xs text-slate-500 dark:text-slate-300">
+                <span className="tabular-clock text-xs text-slate-500 dark:text-rose-200/80">
                   Shift:{' '}
                   {calculation.direction === 'none'
                     ? '0h'
@@ -840,14 +840,14 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                 </span>
               </div>
 
-              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-rose-950/80">
                 <div className={`h-full rounded-full ${severityStyles.bar}`} />
               </div>
 
-              <ul className="mt-4 space-y-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              <ul className="mt-4 space-y-2 text-xs leading-relaxed text-slate-600 dark:text-rose-100/85">
                 {calculation.tips.map((tip, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" aria-hidden="true" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" aria-hidden="true" />
                     <span>{tip}</span>
                   </li>
                 ))}
@@ -859,35 +859,35 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
 
       {/* TAB 3: Timezone & Daylight Comparator */}
       {activeTab === 'compare' && (
-        <section className="space-y-6 rounded-3xl border border-slate-200/90 bg-white/85 p-5 sm:p-6 dark:border-white/[0.09] dark:bg-[#081226]/90">
+        <section className="space-y-6 rounded-3xl border border-slate-200/90 bg-white/85 p-5 sm:p-6 dark:border-red-400/20 dark:bg-[#19050a]/85">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
             <div className="space-y-2 lg:col-span-6">
-              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+              <label className="block text-xs font-medium text-slate-600 dark:text-rose-200/80">
                 Reference Timezone
               </label>
               <button
                 type="button"
                 onClick={() => setShowZoneList((v) => !v)}
-                className="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-slate-50/85 px-4 py-3 text-left text-sm dark:border-white/12 dark:bg-slate-950/70"
+                className="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-slate-50/85 px-4 py-3 text-left text-sm dark:border-red-400/20 dark:bg-[#24060d]/80"
               >
                 <span className="flex min-w-0 items-center gap-2.5">
-                  <Globe className="h-4 w-4 shrink-0 text-sky-500" aria-hidden="true" />
+                  <Globe className="h-4 w-4 shrink-0 text-red-500" aria-hidden="true" />
                   <span className="truncate font-semibold text-slate-950 dark:text-white">
                     {refLabel}
                   </span>
-                  <span className="tabular-clock shrink-0 text-xs text-slate-400">
+                  <span className="tabular-clock shrink-0 text-xs text-slate-400 dark:text-rose-200/65">
                     {previewRefClock.utcOffset}
                   </span>
                 </span>
-                <span className="text-xs font-semibold text-sky-600 dark:text-sky-400">
+                <span className="text-xs font-semibold text-red-600 dark:text-red-300">
                   Change
                 </span>
               </button>
 
               {showZoneList && (
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg dark:border-white/12 dark:bg-slate-950">
-                  <div className="flex items-center gap-2 border-b border-slate-200/80 px-3 py-2 dark:border-white/[0.08]">
-                    <Search className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg dark:border-red-400/25 dark:bg-[#140206]">
+                  <div className="flex items-center gap-2 border-b border-slate-200/80 px-3 py-2 dark:border-red-400/15">
+                    <Search className="h-4 w-4 text-slate-400 dark:text-rose-300/70" aria-hidden="true" />
                     <input
                       type="text"
                       value={zoneSearch}
@@ -905,10 +905,10 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                         setRefLabel('My Local Time');
                         setShowZoneList(false);
                       }}
-                      className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/[0.07]"
+                      className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-100 dark:text-rose-100 dark:hover:bg-white/[0.08]"
                     >
                       <span>My Local Time</span>
-                      <span className="tabular-clock text-slate-400">{localTz}</span>
+                      <span className="tabular-clock text-slate-400 dark:text-rose-200/60">{localTz}</span>
                     </button>
                     {filteredZones.map((c) => (
                       <button
@@ -922,12 +922,12 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                           setShowZoneList(false);
                           setZoneSearch('');
                         }}
-                        className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/[0.07]"
+                        className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs text-slate-700 hover:bg-slate-100 dark:text-rose-100 dark:hover:bg-white/[0.08]"
                       >
                         <span className="truncate font-medium">
                           {c.name} ({c.capital})
                         </span>
-                        <span className="tabular-clock text-slate-400">{c.timezone}</span>
+                        <span className="tabular-clock text-slate-400 dark:text-rose-200/60">{c.timezone}</span>
                       </button>
                     ))}
                   </div>
@@ -938,7 +938,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
             <div className="space-y-2 lg:col-span-3">
               <label
                 htmlFor="tools-compare-date"
-                className="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300"
+                className="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-rose-200/80"
               >
                 <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                 Date
@@ -948,14 +948,14 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                 type="date"
                 value={dateStr}
                 onChange={(e) => e.target.value && setDateStr(e.target.value)}
-                className="tabular-clock h-12 w-full rounded-2xl border border-slate-200 bg-slate-50/85 px-3.5 text-sm text-slate-900 dark:border-white/12 dark:bg-slate-950/70 dark:text-white dark:[color-scheme:dark]"
+                className="tabular-clock h-12 w-full rounded-2xl border border-slate-200 bg-slate-50/85 px-3.5 text-sm text-slate-900 dark:border-red-400/20 dark:bg-[#24060d]/80 dark:text-white dark:[color-scheme:dark]"
               />
             </div>
 
             <div className="space-y-2 lg:col-span-3">
               <label
                 htmlFor="tools-compare-time"
-                className="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300"
+                className="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-rose-200/80"
               >
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                 Time
@@ -965,18 +965,18 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                 type="time"
                 value={timeStr}
                 onChange={(e) => e.target.value && setTimeStr(e.target.value)}
-                className="tabular-clock h-12 w-full rounded-2xl border border-slate-200 bg-slate-50/85 px-3.5 text-sm text-slate-900 dark:border-white/12 dark:bg-slate-950/70 dark:text-white dark:[color-scheme:dark]"
+                className="tabular-clock h-12 w-full rounded-2xl border border-slate-200 bg-slate-50/85 px-3.5 text-sm text-slate-900 dark:border-red-400/20 dark:bg-[#24060d]/80 dark:text-white dark:[color-scheme:dark]"
               />
             </div>
           </div>
 
           {/* 24-Hour Scrubber */}
-          <div className="space-y-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-white/[0.08] dark:bg-slate-950/65">
+          <div className="space-y-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-red-400/15 dark:bg-[#120206]/75">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+              <span className="text-xs font-semibold text-slate-700 dark:text-rose-100">
                 Scrub Time of Day
               </span>
-              <span className="tabular-clock text-xs font-bold text-sky-600 dark:text-sky-300">
+              <span className="tabular-clock text-xs font-bold text-red-600 dark:text-red-300">
                 {previewRefClock.hours}:{previewRefClock.minutes}
                 {!is24Hour && previewRefClock.dayPeriod ? ` ${previewRefClock.dayPeriod}` : ''} ·{' '}
                 {previewRefClock.shortDate}
@@ -995,7 +995,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                 setTimeStr(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
               }}
               aria-label="Scrub comparison time"
-              className="time-slider w-full bg-slate-200 dark:bg-slate-800"
+              className="time-slider w-full bg-slate-200 dark:bg-rose-950/80"
             />
           </div>
 
@@ -1011,7 +1011,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
               return (
                 <div
                   key={country.iso}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/80 px-4 py-3 dark:border-white/[0.08] dark:bg-slate-950/70"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/80 px-4 py-3 dark:border-red-400/15 dark:bg-[#120206]/75"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <img
@@ -1026,35 +1026,35 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                       <p className="truncate text-xs font-bold text-slate-950 dark:text-white">
                         {country.name}
                       </p>
-                      <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
+                      <p className="truncate text-[11px] text-slate-500 dark:text-rose-200/70">
                         {country.capital}
                       </p>
                     </div>
                   </div>
                   <div className="tabular-clock shrink-0 text-right">
-                    <p className="text-sm font-bold text-sky-600 dark:text-sky-300">
+                    <p className="text-sm font-bold text-red-600 dark:text-red-300">
                       {c.hours}:{c.minutes}
                       {!is24Hour && c.dayPeriod ? ` ${c.dayPeriod}` : ''}
                     </p>
-                    <p className="text-[10px] text-slate-400">{c.shortDate}</p>
+                    <p className="text-[10px] text-slate-400 dark:text-rose-200/60">{c.shortDate}</p>
                   </div>
                 </div>
               );
             })}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-4 dark:border-white/[0.08]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-4 dark:border-red-400/15">
             {compareConfig.active ? (
               <button
                 type="button"
                 onClick={onResetLive}
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-200 px-4 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-white/12 dark:text-slate-200 dark:hover:bg-white/[0.08]"
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-200 px-4 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-red-400/25 dark:text-rose-100 dark:hover:bg-white/[0.08]"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Restore Real-Time Clocks</span>
               </button>
             ) : (
-              <span className="text-xs text-slate-500 dark:text-slate-400">
+              <span className="text-xs text-slate-500 dark:text-rose-200/75">
                 Applying projects all {countries.length} home clocks to this exact instant.
               </span>
             )}
@@ -1070,7 +1070,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                   timeStr,
                 })
               }
-              className="inline-flex h-10 items-center gap-2 rounded-xl bg-sky-600 px-5 text-xs font-semibold text-white hover:bg-sky-500 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-red-600 px-5 text-xs font-semibold text-white hover:bg-red-500 dark:bg-red-600 dark:text-white dark:hover:bg-red-500"
             >
               <span>Apply to All {countries.length} Clocks &amp; View Home</span>
             </button>

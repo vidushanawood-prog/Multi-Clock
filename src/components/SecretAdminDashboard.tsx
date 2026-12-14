@@ -293,15 +293,15 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[115] flex flex-col bg-slate-950/98 text-slate-100 backdrop-blur-xl"
+      className="fixed inset-0 z-[115] flex flex-col bg-[#120206]/96 text-rose-50 backdrop-blur-xl"
       role="dialog"
       aria-modal="true"
       aria-label="Secret Admin Dashboard"
     >
       {/* Top Bar */}
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-cyan-500/20 bg-slate-950/90 px-4 py-3.5 sm:px-6">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-red-500/25 bg-[#19050a]/92 px-4 py-3.5 sm:px-6">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-fuchsia-400/40 bg-gradient-to-br from-cyan-500/20 via-slate-900 to-fuchsia-500/25 text-cyan-300 shadow-[0_0_24px_rgba(34,211,238,0.3)]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-red-400/45 bg-gradient-to-br from-red-500/25 via-[#24060d] to-rose-500/25 text-red-300 shadow-[0_0_24px_rgba(239,68,68,0.35)]">
             <Shield className="h-5 w-5" />
           </div>
           <div>
@@ -313,7 +313,7 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
                 Live Firestore
               </span>
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-rose-200/70">
               Real-time user subscriptions, 30-day Pro grants &amp; moderation controls
             </p>
           </div>
@@ -321,14 +321,14 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
 
         <div className="flex items-center gap-2">
           {currentUserEmail && (
-            <span className="hidden rounded-xl border border-white/10 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-300 sm:inline-block">
-              Signed in: <strong className="text-cyan-300">{currentUserEmail}</strong>
+            <span className="hidden rounded-xl border border-red-400/20 bg-[#24060d]/85 px-3 py-1.5 text-xs text-rose-100 sm:inline-block">
+              Signed in: <strong className="text-red-300">{currentUserEmail}</strong>
             </span>
           )}
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-cyan-400/50 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-red-400/25 bg-[#24060d] px-3.5 py-2 text-xs font-semibold text-rose-100 transition hover:border-red-400/60 hover:text-white"
           >
             <X className="h-4 w-4" />
             Exit Admin
@@ -359,28 +359,28 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
 
           {/* KPI Stats */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-4">
-              <div className="flex items-center justify-between text-xs text-slate-400">
+            <div className="rounded-2xl border border-red-400/20 bg-[#19050a]/80 p-4">
+              <div className="flex items-center justify-between text-xs text-rose-200/75">
                 <span>Total Users</span>
-                <Users className="h-4 w-4 text-sky-400" />
+                <Users className="h-4 w-4 text-red-400" />
               </div>
               <div className="mt-2 font-mono text-2xl font-black text-white">{stats.total}</div>
             </div>
-            <div className="rounded-2xl border border-cyan-400/25 bg-cyan-950/25 p-4">
-              <div className="flex items-center justify-between text-xs text-cyan-300">
+            <div className="rounded-2xl border border-red-400/35 bg-red-950/35 p-4">
+              <div className="flex items-center justify-between text-xs text-red-300">
                 <span>Active Pro</span>
                 <Crown className="h-4 w-4 text-amber-400" />
               </div>
-              <div className="mt-2 font-mono text-2xl font-black text-cyan-200">{stats.pro}</div>
+              <div className="mt-2 font-mono text-2xl font-black text-red-200">{stats.pro}</div>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-4">
-              <div className="flex items-center justify-between text-xs text-slate-400">
+            <div className="rounded-2xl border border-red-400/20 bg-[#19050a]/80 p-4">
+              <div className="flex items-center justify-between text-xs text-rose-200/75">
                 <span>Free Plan</span>
-                <Sparkles className="h-4 w-4 text-slate-400" />
+                <Sparkles className="h-4 w-4 text-rose-300/70" />
               </div>
-              <div className="mt-2 font-mono text-2xl font-black text-slate-200">{stats.free}</div>
+              <div className="mt-2 font-mono text-2xl font-black text-rose-100">{stats.free}</div>
             </div>
-            <div className="rounded-2xl border border-rose-500/25 bg-rose-950/20 p-4">
+            <div className="rounded-2xl border border-rose-500/35 bg-rose-950/30 p-4">
               <div className="flex items-center justify-between text-xs text-rose-300">
                 <span>Banned</span>
                 <Ban className="h-4 w-4 text-rose-400" />
@@ -404,7 +404,7 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
                         onClose();
                         onSignOutAndSwitch();
                       }}
-                      className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:bg-amber-300"
+                      className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-bold text-[#140206] transition hover:bg-amber-300"
                     >
                       <LogOut className="h-3.5 w-3.5" />
                       {isFirebaseSignedIn ? 'Switch to Admin Account' : 'Sign In as Admin'}
@@ -422,8 +422,8 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
               onClick={() => setAdminSection('users')}
               className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
                 adminSection === 'users'
-                  ? 'border border-cyan-400/50 bg-cyan-500/20 text-cyan-200'
-                  : 'border border-white/10 bg-slate-900/80 text-slate-400 hover:text-white'
+                  ? 'border border-red-400/60 bg-red-500/25 text-red-100'
+                  : 'border border-red-400/20 bg-[#19050a]/85 text-rose-200/75 hover:text-white'
               }`}
             >
               <Users className="h-3.5 w-3.5" />
@@ -435,7 +435,7 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
               className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
                 adminSection === 'receipts'
                   ? 'border border-emerald-400/50 bg-emerald-500/20 text-emerald-200'
-                  : 'border border-white/10 bg-slate-900/80 text-slate-400 hover:text-white'
+                  : 'border border-red-400/20 bg-[#19050a]/85 text-rose-200/75 hover:text-white'
               }`}
             >
               <Receipt className="h-3.5 w-3.5" />
@@ -446,7 +446,7 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
           {/* Search + Filter Controls */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-rose-300/70" />
               <input
                 type="text"
                 value={searchQuery}
@@ -456,7 +456,7 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
                     ? 'Search users by email, name, or UID...'
                     : 'Search receipt codes by NWC code, email, phone, or country...'
                 }
-                className="w-full rounded-2xl border border-white/15 bg-slate-900/90 py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
+                className="w-full rounded-2xl border border-red-400/25 bg-[#19050a]/90 py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-rose-200/45 focus:border-red-400/70 focus:outline-none focus:ring-2 focus:ring-red-500/25"
               />
             </div>
 
@@ -476,8 +476,8 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
                     onClick={() => setFilterTab(tab.id)}
                     className={`rounded-xl px-3 py-2 text-xs font-semibold transition ${
                       filterTab === tab.id
-                        ? 'border border-cyan-400/50 bg-cyan-500/20 text-cyan-200'
-                        : 'border border-white/10 bg-slate-900/80 text-slate-400 hover:border-white/25 hover:text-white'
+                        ? 'border border-red-400/60 bg-red-500/25 text-red-100'
+                        : 'border border-red-400/20 bg-[#19050a]/85 text-rose-200/75 hover:border-red-400/40 hover:text-white'
                     }`}
                   >
                     {tab.label}
@@ -489,7 +489,7 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
 
           {adminSection === 'receipts' ? (
             filteredReceiptCodes.length === 0 ? (
-              <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-10 text-center text-sm text-slate-400">
+              <div className="rounded-2xl border border-red-400/20 bg-[#19050a]/60 p-10 text-center text-sm text-rose-200/70">
                 No payment receipt codes recorded yet.
               </div>
             ) : (
@@ -503,15 +503,15 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
                       key={rc.code}
                       className={`flex flex-col justify-between gap-3 rounded-2xl border p-4 lg:flex-row lg:items-center ${
                         rc.status === 'used'
-                          ? 'border-rose-500/35 bg-rose-950/15'
+                          ? 'border-rose-500/40 bg-rose-950/25'
                           : rc.status === 'submitted'
                             ? 'border-emerald-400/35 bg-emerald-950/15'
-                            : 'border-white/10 bg-slate-900/70'
+                            : 'border-red-400/20 bg-[#19050a]/80'
                       }`}
                     >
                       <div className="min-w-0 space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <code className="font-mono text-sm font-black tracking-wider text-cyan-200">
+                          <code className="font-mono text-sm font-black tracking-wider text-red-200">
                             {rc.code}
                           </code>
                           <span
@@ -521,8 +521,8 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
                                 : rc.status === 'submitted'
                                   ? 'border border-emerald-400/40 bg-emerald-500/20 text-emerald-200'
                                   : isExpiredNow
-                                    ? 'border border-slate-600 bg-slate-800 text-slate-400'
-                                    : 'border border-cyan-400/40 bg-cyan-500/15 text-cyan-200'
+                                    ? 'border border-red-400/25 bg-[#24060d] text-rose-300/70'
+                                    : 'border border-red-400/45 bg-red-500/15 text-red-200'
                             }`}
                           >
                             {rc.status === 'used'
@@ -531,22 +531,22 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
                                 ? 'WINDOW EXPIRED'
                                 : rc.status}
                           </span>
-                          <span className="rounded-md border border-white/10 bg-slate-950/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-white">
+                          <span className="rounded-md border border-red-400/20 bg-[#120206]/85 px-2 py-0.5 font-mono text-[11px] font-semibold text-white">
                             {rc.localTotalDisplay} ({rc.currencyCode})
                           </span>
                         </div>
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-300">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-rose-100/85">
                           <span className="font-mono">{rc.email}</span>
-                          <span className="text-slate-600">•</span>
+                          <span className="text-rose-400/50">•</span>
                           <span>Phone: {rc.phone || 'Not provided'}</span>
-                          <span className="text-slate-600">•</span>
+                          <span className="text-rose-400/50">•</span>
                           <span>
                             {rc.countryName} ({rc.countryCode})
                           </span>
                         </div>
-                        <div className="text-[11px] text-slate-400">
+                        <div className="text-[11px] text-rose-200/70">
                           Window expires:{' '}
-                          <strong className="text-slate-300">
+                          <strong className="text-rose-100">
                             {rc.windowExpiresAt ? formatReceiptDateTime(rc.windowExpiresAt) : '—'}
                           </strong>
                         </div>
@@ -558,7 +558,7 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
                             type="button"
                             disabled={isBusy}
                             onClick={() => void handleSetReceiptStatus(rc, 'used')}
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-3.5 py-2 text-xs font-extrabold text-slate-950 transition hover:brightness-110 disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-3.5 py-2 text-xs font-extrabold text-white transition hover:brightness-110 disabled:opacity-50"
                           >
                             <CheckCircle2 className="h-3.5 w-3.5" />
                             Mark Used (Anti-Reuse)
@@ -568,7 +568,7 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
                             type="button"
                             disabled={isBusy}
                             onClick={() => void handleSetReceiptStatus(rc, 'submitted')}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-600 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-300 hover:text-white disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-red-400/25 bg-[#24060d] px-3 py-2 text-xs font-semibold text-rose-100 hover:text-white disabled:opacity-50"
                           >
                             Reopen Code
                           </button>
@@ -583,11 +583,11 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
 
           {/* User Table / List */}
           {adminSection === 'users' && (loading ? (
-            <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-10 text-center text-sm text-slate-400">
+            <div className="rounded-2xl border border-red-400/20 bg-[#19050a]/60 p-10 text-center text-sm text-rose-200/70">
               Connecting to Firestore user directory...
             </div>
           ) : filteredUsers.length === 0 ? (
-            <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-10 text-center text-sm text-slate-400">
+            <div className="rounded-2xl border border-red-400/20 bg-[#19050a]/60 p-10 text-center text-sm text-rose-200/70">
               {syncError ? 'Sign in as Admin to load user records.' : 'No matching users found.'}
             </div>
           ) : (
@@ -603,10 +603,10 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
                     key={u.uid}
                     className={`flex flex-col justify-between gap-4 rounded-2xl border p-4 transition lg:flex-row lg:items-center ${
                       u.isBanned
-                        ? 'border-rose-500/40 bg-rose-950/15'
+                        ? 'border-rose-500/45 bg-rose-950/25'
                         : proNow
-                          ? 'border-cyan-400/30 bg-slate-900/80 shadow-[0_0_24px_rgba(34,211,238,0.08)]'
-                          : 'border-white/10 bg-slate-900/60'
+                          ? 'border-red-400/40 bg-[#24060d]/85 shadow-[0_0_24px_rgba(239,68,68,0.14)]'
+                          : 'border-red-400/20 bg-[#19050a]/75'
                     }`}
                   >
                     <div className="min-w-0 space-y-1">
@@ -618,7 +618,7 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
                             PRO · {daysLeft}d left
                           </span>
                         ) : (
-                          <span className="rounded-lg border border-white/15 bg-slate-800 px-2 py-0.5 text-[11px] font-semibold text-slate-300">
+                          <span className="rounded-lg border border-red-400/20 bg-[#24060d] px-2 py-0.5 text-[11px] font-semibold text-rose-100">
                             FREE
                           </span>
                         )}
@@ -628,22 +628,22 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
                           </span>
                         )}
                         {isSelf && (
-                          <span className="rounded-lg border border-cyan-400/40 bg-cyan-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-cyan-300">
+                          <span className="rounded-lg border border-red-400/45 bg-red-500/20 px-2 py-0.5 text-[10px] font-bold uppercase text-red-200">
                             You (Admin)
                           </span>
                         )}
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
-                        <span className="font-mono text-slate-300">{u.email}</span>
-                        <span className="text-slate-600">•</span>
-                        <span className="font-mono text-[11px] text-slate-500">UID: {u.uid}</span>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-rose-200/70">
+                        <span className="font-mono text-rose-100">{u.email}</span>
+                        <span className="text-rose-400/50">•</span>
+                        <span className="font-mono text-[11px] text-rose-200/60">UID: {u.uid}</span>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-400">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-rose-200/70">
                         <span>
                           Method:{' '}
-                          <strong className="text-slate-200 uppercase">
+                          <strong className="text-rose-100 uppercase">
                             {u.paymentMethod && u.paymentMethod !== 'none'
                               ? u.paymentMethod
                               : u.activationMethod || 'none'}
@@ -652,19 +652,19 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
                         {u.lastOrderId && (
                           <span>
                             Order:{' '}
-                            <strong className="font-mono text-fuchsia-300">{u.lastOrderId}</strong>
+                            <strong className="font-mono text-rose-300">{u.lastOrderId}</strong>
                           </span>
                         )}
                         {proNow && u.proExpiresAt && (
                           <span>
                             Expires:{' '}
-                            <strong className="text-cyan-300">{formatShortDate(u.proExpiresAt)}</strong>
+                            <strong className="text-red-300">{formatShortDate(u.proExpiresAt)}</strong>
                           </span>
                         )}
                         {u.createdAt?.toMillis && (
                           <span>
                             Joined:{' '}
-                            <strong className="text-slate-300">
+                            <strong className="text-rose-100">
                               {formatShortDate(u.createdAt.toMillis())}
                             </strong>
                           </span>
@@ -680,8 +680,8 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
                         onClick={() => void handleTogglePlan(u)}
                         className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition disabled:opacity-50 ${
                           proNow
-                            ? 'border border-slate-600 bg-slate-800 text-slate-200 hover:border-amber-400/50 hover:text-amber-200'
-                            : 'bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.35)] hover:brightness-110'
+                            ? 'border border-red-400/25 bg-[#24060d] text-rose-100 hover:border-amber-400/50 hover:text-amber-200'
+                            : 'bg-gradient-to-r from-red-600 to-rose-500 text-white shadow-[0_0_16px_rgba(239,68,68,0.4)] hover:brightness-110'
                         }`}
                       >
                         <Crown className="h-3.5 w-3.5" />
@@ -731,35 +731,35 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({
 
       {/* In-App Delete Confirmation Modal */}
       {confirmDeleteUser && (
-        <div className="fixed inset-0 z-[130] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-3xl border border-rose-500/40 bg-slate-950 p-6 shadow-[0_0_40px_rgba(244,63,94,0.25)]">
+        <div className="fixed inset-0 z-[130] flex items-center justify-center bg-[#120206]/88 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-3xl border border-rose-500/45 bg-[#19050a] p-6 shadow-[0_0_40px_rgba(244,63,94,0.3)]">
             <div className="flex items-center gap-3 text-rose-300">
               <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-rose-500/40 bg-rose-500/15">
                 <Trash2 className="h-5 w-5" />
               </div>
               <div>
                 <h3 className="text-base font-bold text-white">Remove User Account?</h3>
-                <p className="text-xs text-slate-400">This deletes their Firestore record and revokes access.</p>
+                <p className="text-xs text-rose-200/70">This deletes their Firestore record and revokes access.</p>
               </div>
             </div>
 
-            <div className="mt-4 rounded-2xl border border-white/10 bg-slate-900/80 p-3 text-xs text-slate-300">
+            <div className="mt-4 rounded-2xl border border-red-400/20 bg-[#24060d]/85 p-3 text-xs text-rose-100">
               <p className="font-semibold text-white">{confirmDeleteUser.displayName}</p>
-              <p className="font-mono text-slate-400">{confirmDeleteUser.email}</p>
+              <p className="font-mono text-rose-200/70">{confirmDeleteUser.email}</p>
             </div>
 
             <div className="mt-5 flex gap-2.5">
               <button
                 type="button"
                 onClick={() => setConfirmDeleteUser(null)}
-                className="flex-1 rounded-xl border border-white/15 bg-slate-900 px-4 py-2.5 text-xs font-semibold text-slate-300 hover:text-white"
+                className="flex-1 rounded-xl border border-red-400/20 bg-[#24060d] px-4 py-2.5 text-xs font-semibold text-rose-100 hover:text-white"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={() => void handleConfirmDelete()}
-                className="flex-1 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-[0_0_20px_rgba(225,29,72,0.4)] hover:bg-rose-500"
+                className="flex-1 rounded-xl bg-red-600 px-4 py-2.5 text-xs font-bold text-white shadow-[0_0_20px_rgba(220,38,38,0.45)] hover:bg-red-500"
               >
                 Yes, Remove User
               </button>

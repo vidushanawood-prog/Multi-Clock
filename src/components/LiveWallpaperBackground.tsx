@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 const WALLPAPER_VIDEO_SRC =
-  '/assets/aistudio/1ebe43fc9a8c95acf8fbb557ea53d5c4_720w_99d215da.mp4';
+  '/assets/aistudio/2f9f4b1a36f780dccb148e3e97996f22_9ad33588.mp4';
 
 export const LiveWallpaperBackground: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -62,6 +62,18 @@ export const LiveWallpaperBackground: React.FC = () => {
           }}
         />
       )}
+      {/* Subtle dark red vignette overlay so foreground clocks and labels stay sharp */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: -1,
+          pointerEvents: 'none',
+          background:
+            'radial-gradient(ellipse at 50% 42%, rgba(20, 2, 6, 0.24) 0%, rgba(15, 2, 5, 0.62) 68%, rgba(8, 0, 2, 0.88) 100%)',
+        }}
+      />
     </>
   );
 };

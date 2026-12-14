@@ -33,8 +33,8 @@ export const AnalogClock: React.FC<AnalogClockProps> = React.memo(
           r="55"
           className={
             isDaytime
-              ? 'fill-slate-100/80 stroke-amber-400/50 dark:fill-slate-950/85 dark:stroke-amber-400/35'
-              : 'fill-slate-100/80 stroke-indigo-400/50 dark:fill-slate-950/90 dark:stroke-indigo-400/35'
+              ? 'fill-rose-50/90 stroke-amber-400/55 dark:fill-[#1b050b]/90 dark:stroke-amber-400/40'
+              : 'fill-rose-50/90 stroke-red-500/55 dark:fill-[#140308]/95 dark:stroke-red-500/45'
           }
           strokeWidth="2"
         />
@@ -108,7 +108,7 @@ export const AnalogClock: React.FC<AnalogClockProps> = React.memo(
             className={
               isDaytime
                 ? 'stroke-amber-500 dark:stroke-amber-400'
-                : 'stroke-sky-500 dark:stroke-sky-400'
+                : 'stroke-red-500 dark:stroke-red-400'
             }
           />
         )}
@@ -121,10 +121,10 @@ export const AnalogClock: React.FC<AnalogClockProps> = React.memo(
           className={
             isDaytime
               ? 'fill-amber-500 dark:fill-amber-400'
-              : 'fill-sky-500 dark:fill-sky-400'
+              : 'fill-red-500 dark:fill-red-400'
           }
         />
-        <circle cx="60" cy="60" r="1.4" className="fill-white dark:fill-slate-950" />
+        <circle cx="60" cy="60" r="1.4" className="fill-white dark:fill-[#140308]" />
       </svg>
     );
   }

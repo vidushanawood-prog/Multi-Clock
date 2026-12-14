@@ -77,9 +77,9 @@ const SLIDE_METAS: SlideMeta[] = [
     chapter: '01 · Overview',
     title: 'Neon World Clock',
     accentLabel: 'Global Time, Space & Media OS',
-    accentClass: 'text-cyan-300',
-    borderGlow: 'border-cyan-400/30',
-    palette: { primaryRgb: '34, 211, 238', secondaryRgb: '232, 121, 249', glowRgb: '56, 189, 248' },
+    accentClass: 'text-red-300',
+    borderGlow: 'border-red-400/35',
+    palette: { primaryRgb: '239, 68, 68', secondaryRgb: '251, 113, 133', glowRgb: '248, 113, 113' },
     speakerNotes:
       'Welcome to Neon World Clock. This interactive platform unifies precision IANA clocks for 215 countries, a photorealistic 3D Earth, live ISS orbital telemetry, 20,000+ live TV channels, ad-free open cinema, and a complete Firebase + PayHere subscription ecosystem.',
   },
@@ -88,9 +88,9 @@ const SLIDE_METAS: SlideMeta[] = [
     chapter: '02 · Time & Earth',
     title: '215 Regions & 3D Interactive Earth',
     accentLabel: 'Three.js Globe + Precision Clocks',
-    accentClass: 'text-sky-300',
-    borderGlow: 'border-sky-400/30',
-    palette: { primaryRgb: '56, 189, 248', secondaryRgb: '99, 102, 241', glowRgb: '125, 211, 252' },
+    accentClass: 'text-rose-300',
+    borderGlow: 'border-rose-400/35',
+    palette: { primaryRgb: '244, 63, 94', secondaryRgb: '220, 38, 38', glowRgb: '251, 113, 133' },
     speakerNotes:
       'Every clock runs on a drift-aligned timer with IANA timezone accuracy across all 215 countries and territories. Click any city chip right on this slide to inspect live time, UTC offset, and daytime state alongside the 3D Earth globe.',
   },
@@ -99,9 +99,9 @@ const SLIDE_METAS: SlideMeta[] = [
     chapter: '03 · Space & Infrastructure',
     title: 'Live ISS Telemetry, Satellites & Fiber Cables',
     accentLabel: 'Orbital Mechanics + Global Connectivity',
-    accentClass: 'text-violet-300',
-    borderGlow: 'border-violet-400/30',
-    palette: { primaryRgb: '167, 139, 250', secondaryRgb: '34, 211, 238', glowRgb: '192, 132, 252' },
+    accentClass: 'text-red-300',
+    borderGlow: 'border-red-400/35',
+    palette: { primaryRgb: '220, 38, 38', secondaryRgb: '251, 113, 133', glowRgb: '239, 68, 68' },
     speakerNotes:
       'The coordinates shown on the orbital radar right now are live from our ISS tracker, polled every 6 seconds with an automatic Keplerian orbital fallback. Users can also inspect active satellite constellations and undersea fiber-optic cables.',
   },
@@ -112,7 +112,7 @@ const SLIDE_METAS: SlideMeta[] = [
     accentLabel: 'Real-Time Financial & Atmospheric Feeds',
     accentClass: 'text-emerald-300',
     borderGlow: 'border-emerald-400/30',
-    palette: { primaryRgb: '52, 211, 153', secondaryRgb: '34, 211, 238', glowRgb: '110, 231, 183' },
+    palette: { primaryRgb: '52, 211, 153', secondaryRgb: '239, 68, 68', glowRgb: '110, 231, 183' },
     speakerNotes:
       'This slide displays live open/closed session states across 7 major stock exchanges computed directly against real-time exchange schedules, alongside Open-Meteo capital weather, live USD/LKR FX rates, and the dedicated Crypto Live board.',
   },
@@ -121,9 +121,9 @@ const SLIDE_METAS: SlideMeta[] = [
     chapter: '05 · Broadcast Engine',
     title: 'Entertainment Live · 20,000+ Channels',
     accentLabel: 'Virtual Scrolling + Working-First HLS',
-    accentClass: 'text-fuchsia-300',
-    borderGlow: 'border-fuchsia-400/30',
-    palette: { primaryRgb: '232, 121, 249', secondaryRgb: '34, 211, 238', glowRgb: '240, 171, 252' },
+    accentClass: 'text-rose-300',
+    borderGlow: 'border-rose-400/35',
+    palette: { primaryRgb: '244, 63, 94', secondaryRgb: '239, 68, 68', glowRgb: '253, 164, 175' },
     speakerNotes:
       'Entertainment Live loads instantaneously with the 20,000+ LIVE CHANNELS count, aggregating 9 verified public IPTV repositories in the background. Our custom virtual scroller keeps only ~20 rows in the DOM for zero lag, while sorting verified working streams to the top.',
   },
@@ -144,8 +144,8 @@ const SLIDE_METAS: SlideMeta[] = [
     title: 'Ad-Free Movies Hub & TMDB Discovery',
     accentLabel: 'Native HTML5 / HLS Player + Cloud My List',
     accentClass: 'text-rose-300',
-    borderGlow: 'border-rose-400/30',
-    palette: { primaryRgb: '251, 113, 133', secondaryRgb: '56, 189, 248', glowRgb: '253, 164, 175' },
+    borderGlow: 'border-rose-400/35',
+    palette: { primaryRgb: '251, 113, 133', secondaryRgb: '220, 38, 38', glowRgb: '253, 164, 175' },
     speakerNotes:
       'The Movies section delivers a Netflix-style browsing experience with TMDB metadata, genre rows, trailers, and cast pages—paired with a completely ad-free native HTML5/HLS player powered by Internet Archive open cinema and Firebase cloud-synced My List.',
   },
@@ -154,9 +154,9 @@ const SLIDE_METAS: SlideMeta[] = [
     chapter: '08 · Smart Utilities',
     title: 'Alarms, Jet Lag Planner & Voice Narrator',
     accentLabel: 'Web Audio Synth + Circadian Scheduling',
-    accentClass: 'text-cyan-300',
-    borderGlow: 'border-cyan-400/30',
-    palette: { primaryRgb: '34, 211, 238', secondaryRgb: '52, 211, 153', glowRgb: '103, 232, 249' },
+    accentClass: 'text-red-300',
+    borderGlow: 'border-red-400/35',
+    palette: { primaryRgb: '239, 68, 68', secondaryRgb: '52, 211, 153', glowRgb: '248, 113, 113' },
     speakerNotes:
       'Productivity tools include timezone-pinned World Alarms using Web Audio synthesis, a multi-leg flight & jet lag circadian recovery planner, interactive Compare Time scrubbing, and an on-demand AI Voice Narrator that automatically yields to media players.',
   },
@@ -167,7 +167,7 @@ const SLIDE_METAS: SlideMeta[] = [
     accentLabel: 'Firestore-Synced Tier Enforcement',
     accentClass: 'text-amber-300',
     borderGlow: 'border-amber-400/30',
-    palette: { primaryRgb: '245, 158, 11', secondaryRgb: '232, 121, 249', glowRgb: '251, 191, 36' },
+    palette: { primaryRgb: '245, 158, 11', secondaryRgb: '244, 63, 94', glowRgb: '251, 191, 36' },
     speakerNotes:
       'Use the interactive toggle on this slide to compare Free and Pro tiers. Free users unlock the first 100 countries, country Live TV News channels, 4 radio stations per country, and 4 items per category; Pro unlocks the entire platform for 30 days.',
   },
@@ -176,9 +176,9 @@ const SLIDE_METAS: SlideMeta[] = [
     chapter: '10 · Checkout & Delight',
     title: 'PayHere, Rotating Receipt Codes & Neon Fire',
     accentLabel: 'Frictionless Local & Global Pro Upgrades',
-    accentClass: 'text-pink-300',
-    borderGlow: 'border-pink-400/30',
-    palette: { primaryRgb: '244, 114, 182', secondaryRgb: '251, 146, 60', glowRgb: '249, 168, 212' },
+    accentClass: 'text-rose-300',
+    borderGlow: 'border-rose-400/35',
+    palette: { primaryRgb: '244, 63, 94', secondaryRgb: '251, 146, 60', glowRgb: '251, 113, 133' },
     speakerNotes:
       'Upgrading supports PayHere Sandbox (Merchant ID 1239621, LKR 500 + pass-through fee), auto-detected local currency totals, a 30-minute rotating anti-reuse receipt code tied to each user UID, auto-typed WhatsApp checkout, Redeem Codes, Email Receipts, and the Neon Fire Celebration.',
   },
@@ -188,8 +188,8 @@ const SLIDE_METAS: SlideMeta[] = [
     title: 'Secret Admin Command Center & Firestore',
     accentLabel: 'Hidden 10-Tap Activation + Real-Time Controls',
     accentClass: 'text-red-300',
-    borderGlow: 'border-red-400/30',
-    palette: { primaryRgb: '248, 113, 113', secondaryRgb: '168, 85, 247', glowRgb: '252, 165, 165' },
+    borderGlow: 'border-red-400/35',
+    palette: { primaryRgb: '248, 113, 113', secondaryRgb: '190, 18, 60', glowRgb: '252, 165, 165' },
     speakerNotes:
       'Administrators unlock the hidden dashboard with 10 consecutive taps on the top-left Globe icon within 5 seconds and PIN verification—completely invisible to regular users. Inside: live Firestore user management, instant Pro grants, Ban controls, and Redeem Code minting.',
   },
@@ -198,9 +198,9 @@ const SLIDE_METAS: SlideMeta[] = [
     chapter: '12 · Live Launchpad',
     title: 'Architecture & Interactive Jump Hub',
     accentLabel: 'Explore Any Module Live Right Now',
-    accentClass: 'text-cyan-300',
-    borderGlow: 'border-cyan-400/30',
-    palette: { primaryRgb: '34, 211, 238', secondaryRgb: '129, 140, 248', glowRgb: '56, 189, 248' },
+    accentClass: 'text-red-300',
+    borderGlow: 'border-red-400/35',
+    palette: { primaryRgb: '239, 68, 68', secondaryRgb: '251, 113, 133', glowRgb: '248, 113, 113' },
     speakerNotes:
       'Thank you for watching. Click any module card on this final slide to jump straight out of the presentation deck and experience that live feature inside Neon World Clock immediately.',
   },
@@ -541,7 +541,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
         return (
           <div className="grid h-full grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold tracking-wide text-cyan-300">
+              <p className="text-xs font-semibold tracking-wide text-red-300">
                 01 · Interactive Product Presentation · {COUNTRIES.length} Regions Worldwide
               </p>
               <h1
@@ -550,7 +550,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
               >
                 Neon World Clock
               </h1>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-rose-100/85 sm:text-lg">
                 An all-in-one dark neon platform uniting precision atomic world time, a
                 photorealistic 3D Earth globe, live orbital telemetry, 20,000+ live TV streams,
                 ad-free open cinema, and real-time Firebase &amp; PayHere subscriptions.
@@ -560,7 +560,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                 <button
                   type="button"
                   onClick={nextSlide}
-                  className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-fuchsia-400 px-6 text-sm font-bold text-slate-950 shadow-[0_0_28px_-4px_rgba(34,211,238,0.75)] transition-transform duration-150 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 whitespace-nowrap"
+                  className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 via-rose-500 to-red-500 px-6 text-sm font-bold text-white shadow-[0_0_28px_-4px_rgba(239,68,68,0.75)] transition-transform duration-150 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 whitespace-nowrap"
                 >
                   <span>Start Presentation</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -568,14 +568,14 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setOverviewOpen(true)}
-                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-cyan-400/30 bg-slate-900/75 px-5 text-sm font-semibold text-cyan-200 transition-colors hover:border-cyan-300/60 hover:bg-cyan-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 whitespace-nowrap"
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-red-400/35 bg-[#24060d]/75 px-5 text-sm font-semibold text-rose-100 transition-colors hover:border-red-300/60 hover:bg-red-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 whitespace-nowrap"
                 >
                   <Grid2x2 className="h-4 w-4" aria-hidden="true" />
                   <span>Browse All 12 Slides</span>
                 </button>
               </div>
 
-              <div className="mt-8 grid grid-cols-2 gap-4 border-t border-white/10 pt-6 sm:grid-cols-4">
+              <div className="mt-8 grid grid-cols-2 gap-4 border-t border-red-400/15 pt-6 sm:grid-cols-4">
                 {[
                   { value: `${COUNTRIES.length}`, label: 'Countries & Zones' },
                   { value: '20,000+', label: 'Live TV Channels' },
@@ -586,27 +586,27 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                     <div className="tabular-clock text-2xl font-extrabold text-white">
                       {stat.value}
                     </div>
-                    <div className="mt-0.5 text-xs text-slate-400">{stat.label}</div>
+                    <div className="mt-0.5 text-xs text-rose-200/70">{stat.label}</div>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-cyan-400/25 bg-[#080d1d]/85 p-5 shadow-[0_0_50px_-15px_rgba(34,211,238,0.35)] backdrop-blur-xl">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <span className="text-xs font-semibold text-cyan-300">
+              <div className="rounded-2xl border border-red-400/30 bg-[#19050a]/85 p-5 shadow-[0_0_50px_-15px_rgba(239,68,68,0.38)] backdrop-blur-xl">
+                <div className="flex items-center justify-between border-b border-red-400/15 pb-3">
+                  <span className="text-xs font-semibold text-red-300">
                     Live Synchronized UTC Master
                   </span>
-                  <span className="tabular-clock text-xs text-slate-400">
+                  <span className="tabular-clock text-xs text-rose-200/70">
                     {utcClock.shortDate}
                   </span>
                 </div>
                 <div className="tabular-clock mt-4 text-center text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
                   {utcClock.hours}:{utcClock.minutes}
-                  <span className="text-cyan-400">:{utcClock.seconds}</span>
+                  <span className="text-red-400">:{utcClock.seconds}</span>
                 </div>
-                <p className="mt-1 text-center text-xs text-slate-400">
+                <p className="mt-1 text-center text-xs text-rose-200/70">
                   Coordinated Universal Time · Drift-Aligned Loop
                 </p>
 
@@ -616,19 +616,19 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                     return (
                       <div
                         key={hub.iso}
-                        className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5"
+                        className="rounded-xl border border-red-400/15 bg-red-950/25 px-3 py-2.5"
                       >
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-slate-200">{hub.city}</span>
+                          <span className="font-semibold text-rose-100">{hub.city}</span>
                           {c.isDaytime ? (
                             <Sun className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
                           ) : (
-                            <Moon className="h-3.5 w-3.5 text-indigo-300" aria-hidden="true" />
+                            <Moon className="h-3.5 w-3.5 text-rose-300" aria-hidden="true" />
                           )}
                         </div>
                         <div className="tabular-clock mt-1 text-sm font-bold text-white">
                           {c.hours}:{c.minutes}{' '}
-                          <span className="text-[11px] font-medium text-cyan-300">
+                          <span className="text-[11px] font-medium text-red-300">
                             {c.dayPeriod}
                           </span>
                         </div>
@@ -649,13 +649,13 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
           <div className="grid h-full grid-cols-1 items-center gap-7 lg:grid-cols-12">
             <div className="lg:col-span-6 space-y-5">
               <div>
-                <p className="text-xs font-semibold text-sky-300">
+                <p className="text-xs font-semibold text-rose-300">
                   02 · Core Time Engine &amp; 3D Spatial Earth
                 </p>
                 <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
                   215 Regions on a Live 3D Earth Globe
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-rose-100/85 sm:text-base">
                   Inspect any recognized nation or UK constituent territory on an interactive
                   Three.js satellite globe complete with night-side city lights, solar terminator
                   lighting, Fresnel atmosphere, and instant fly-to country focus pins.
@@ -683,22 +683,22 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                 ].map((item) => (
                   <div
                     key={item.title}
-                    className="rounded-xl border border-white/10 bg-[#080e1f]/80 p-3.5"
+                    className="rounded-xl border border-red-400/20 bg-[#19050a]/80 p-3.5"
                   >
                     <h3 className="text-sm font-bold text-white">{item.title}</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-400">{item.body}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-rose-200/75">{item.body}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-sky-400/25 bg-[#080e1f]/85 p-5 backdrop-blur-xl">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-                  <span className="text-xs font-semibold text-sky-300">
+              <div className="rounded-2xl border border-rose-400/30 bg-[#19050a]/85 p-5 backdrop-blur-xl">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-red-400/15 pb-3">
+                  <span className="text-xs font-semibold text-rose-300">
                     Interactive Live Timezone Inspector
                   </span>
-                  <span className="text-xs text-slate-400">Select a city below</span>
+                  <span className="text-xs text-rose-200/70">Select a city below</span>
                 </div>
 
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -709,8 +709,8 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                       onClick={() => setSelectedCityIndex(idx)}
                       className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                         selectedCityIndex === idx
-                          ? 'border-sky-400 bg-sky-500/20 text-white'
-                          : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-sky-400/40 hover:text-white'
+                          ? 'border-red-400 bg-red-500/25 text-white'
+                          : 'border-red-400/20 bg-red-950/25 text-rose-100/80 hover:border-red-400/50 hover:text-white'
                       }`}
                     >
                       <img
@@ -726,19 +726,19 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                   ))}
                 </div>
 
-                <div className="mt-5 flex flex-col items-center justify-between gap-4 rounded-xl border border-sky-400/20 bg-slate-950/75 p-5 sm:flex-row">
+                <div className="mt-5 flex flex-col items-center justify-between gap-4 rounded-xl border border-red-400/25 bg-[#120206]/85 p-5 sm:flex-row">
                   <div>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-rose-200/75">
                       {selectedHub.tz} · {selectedHubClock.utcOffset}
                     </p>
                     <div className="tabular-clock mt-1 text-3xl font-extrabold text-white sm:text-4xl">
                       {selectedHubClock.hours}:{selectedHubClock.minutes}
-                      <span className="text-xl text-sky-400">:{selectedHubClock.seconds}</span>
-                      <span className="ml-1.5 text-sm font-semibold text-sky-300">
+                      <span className="text-xl text-red-400">:{selectedHubClock.seconds}</span>
+                      <span className="ml-1.5 text-sm font-semibold text-rose-300">
                         {selectedHubClock.dayPeriod}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-slate-400">{selectedHubClock.shortDate}</p>
+                    <p className="mt-1 text-xs text-rose-200/70">{selectedHubClock.shortDate}</p>
                   </div>
 
                   {/* Stylized Orbital Earth Wireframe SVG */}
@@ -746,9 +746,9 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                     <svg viewBox="0 0 120 120" className="h-full w-full" aria-hidden="true">
                       <defs>
                         <radialGradient id="cyberEarth" cx="35%" cy="35%" r="65%">
-                          <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.85" />
-                          <stop offset="55%" stopColor="#1e3a8a" stopOpacity="0.9" />
-                          <stop offset="100%" stopColor="#050711" stopOpacity="1" />
+                          <stop offset="0%" stopColor="#ef4444" stopOpacity="0.88" />
+                          <stop offset="55%" stopColor="#7f1d1d" stopOpacity="0.92" />
+                          <stop offset="100%" stopColor="#120206" stopOpacity="1" />
                         </radialGradient>
                       </defs>
                       <circle
@@ -756,8 +756,8 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                         cy="60"
                         r="42"
                         fill="url(#cyberEarth)"
-                        stroke="#38bdf8"
-                        strokeOpacity="0.65"
+                        stroke="#ef4444"
+                        strokeOpacity="0.7"
                         strokeWidth="1.2"
                       />
                       <ellipse
@@ -766,8 +766,8 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                         rx="42"
                         ry="16"
                         fill="none"
-                        stroke="#7dd3fc"
-                        strokeOpacity="0.38"
+                        stroke="#fca5a5"
+                        strokeOpacity="0.4"
                         strokeWidth="1"
                       />
                       <ellipse
@@ -776,8 +776,8 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                         rx="20"
                         ry="42"
                         fill="none"
-                        stroke="#7dd3fc"
-                        strokeOpacity="0.38"
+                        stroke="#fca5a5"
+                        strokeOpacity="0.4"
                         strokeWidth="1"
                       />
                       <ellipse
@@ -787,8 +787,8 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                         ry="18"
                         transform="rotate(-22 60 60)"
                         fill="none"
-                        stroke="#e879f9"
-                        strokeOpacity="0.6"
+                        stroke="#fb7185"
+                        strokeOpacity="0.65"
                         strokeDasharray="4 4"
                         strokeWidth="1.2"
                       />
@@ -807,10 +807,10 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
         return (
           <div className="grid h-full grid-cols-1 items-center gap-7 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-violet-400/30 bg-[#090c1d]/85 p-5 backdrop-blur-xl">
+              <div className="rounded-2xl border border-red-400/30 bg-[#19050a]/85 p-5 backdrop-blur-xl">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-violet-300">Live ISS Telemetry Feed</span>
-                  <span className="tabular-clock text-slate-400">
+                  <span className="font-semibold text-red-300">Live ISS Telemetry Feed</span>
+                  <span className="tabular-clock text-rose-200/70">
                     {issPosition.isLive ? 'API Stream' : 'Keplerian Orbit'}
                   </span>
                 </div>
@@ -823,8 +823,8 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                       cy="110"
                       r="96"
                       fill="none"
-                      stroke="#a78bfa"
-                      strokeOpacity="0.22"
+                      stroke="#ef4444"
+                      strokeOpacity="0.25"
                       strokeWidth="1"
                     />
                     <circle
@@ -832,8 +832,8 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                       cy="110"
                       r="68"
                       fill="none"
-                      stroke="#22d3ee"
-                      strokeOpacity="0.26"
+                      stroke="#fb7185"
+                      strokeOpacity="0.3"
                       strokeDasharray="5 5"
                       strokeWidth="1"
                     />
@@ -841,10 +841,10 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                       cx="110"
                       cy="110"
                       r="38"
-                      fill="#1e1b4b"
-                      fillOpacity="0.65"
-                      stroke="#a78bfa"
-                      strokeOpacity="0.55"
+                      fill="#450a0a"
+                      fillOpacity="0.7"
+                      stroke="#ef4444"
+                      strokeOpacity="0.6"
                       strokeWidth="1.4"
                     />
                     <line
@@ -852,56 +852,56 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                       y1="110"
                       x2="206"
                       y2="110"
-                      stroke="#a78bfa"
-                      strokeOpacity="0.16"
+                      stroke="#fca5a5"
+                      strokeOpacity="0.18"
                     />
                     <line
                       x1="110"
                       y1="14"
                       x2="110"
                       y2="206"
-                      stroke="#a78bfa"
-                      strokeOpacity="0.16"
+                      stroke="#fca5a5"
+                      strokeOpacity="0.18"
                     />
                     <g className="origin-center animate-orbit-slow">
-                      <circle cx="178" cy="110" r="5" fill="#22d3ee" />
+                      <circle cx="178" cy="110" r="5" fill="#ef4444" />
                       <circle
                         cx="178"
                         cy="110"
                         r="11"
                         fill="none"
-                        stroke="#22d3ee"
-                        strokeOpacity="0.55"
+                        stroke="#ef4444"
+                        strokeOpacity="0.6"
                       />
                     </g>
                     <g className="origin-center animate-orbit-reverse">
-                      <circle cx="110" cy="14" r="4" fill="#e879f9" />
+                      <circle cx="110" cy="14" r="4" fill="#fb7185" />
                     </g>
                   </svg>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 border-t border-white/10 pt-3.5">
+                <div className="grid grid-cols-2 gap-3 border-t border-red-400/15 pt-3.5">
                   <div>
-                    <div className="text-[11px] text-slate-400">Latitude</div>
+                    <div className="text-[11px] text-rose-200/70">Latitude</div>
                     <div className="tabular-clock text-base font-bold text-white">
                       {issPosition.latitude.toFixed(3)}°
                     </div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-slate-400">Longitude</div>
+                    <div className="text-[11px] text-rose-200/70">Longitude</div>
                     <div className="tabular-clock text-base font-bold text-white">
                       {issPosition.longitude.toFixed(3)}°
                     </div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-slate-400">Altitude</div>
-                    <div className="tabular-clock text-base font-bold text-violet-300">
+                    <div className="text-[11px] text-rose-200/70">Altitude</div>
+                    <div className="tabular-clock text-base font-bold text-red-300">
                       {issPosition.altitudeKm.toFixed(1)} km
                     </div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-slate-400">Orbital Velocity</div>
-                    <div className="tabular-clock text-base font-bold text-cyan-300">
+                    <div className="text-[11px] text-rose-200/70">Orbital Velocity</div>
+                    <div className="tabular-clock text-base font-bold text-rose-300">
                       {Math.round(issPosition.velocityKmh).toLocaleString()} km/h
                     </div>
                   </div>
@@ -911,13 +911,13 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
 
             <div className="lg:col-span-7 space-y-5">
               <div>
-                <p className="text-xs font-semibold text-violet-300">
+                <p className="text-xs font-semibold text-red-300">
                   03 · Orbital &amp; Subsea Infrastructure
                 </p>
                 <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
                   Satellites Overhead &amp; Undersea Fiber Cables
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-rose-100/85 sm:text-base">
                   Explore both layers of planetary connectivity directly on the 3D globe and inside
                   dedicated telemetry pages.
                 </p>
@@ -945,14 +945,14 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                   return (
                     <div
                       key={item.title}
-                      className="flex items-start gap-3.5 rounded-xl border border-white/10 bg-[#090c1d]/75 p-4"
+                      className="flex items-start gap-3.5 rounded-xl border border-red-400/20 bg-[#19050a]/80 p-4"
                     >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-violet-400/30 bg-violet-500/15 text-violet-300">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-red-400/35 bg-red-500/15 text-red-300">
                         <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                       </span>
                       <div>
                         <h3 className="text-sm font-bold text-white">{item.title}</h3>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-400">{item.desc}</p>
+                        <p className="mt-1 text-xs leading-relaxed text-rose-200/75">{item.desc}</p>
                       </div>
                     </div>
                   );
@@ -976,35 +976,35 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                 <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
                   Live Markets, Capital Weather, FX &amp; Crypto
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-rose-100/85 sm:text-base">
                   Every region pairs local time with real-world economic and atmospheric telemetry
                   so international operators never switch tabs.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-emerald-400/25 bg-[#08131a]/80 p-4">
+                <div className="rounded-xl border border-emerald-400/25 bg-[#19050a]/80 p-4">
                   <div className="text-xs font-semibold text-emerald-300">Live FX Conversion</div>
                   <div className="tabular-clock mt-2 text-xl font-extrabold text-white">
                     1 USD = {(fxState.rates?.LKR ?? 302).toFixed(2)} LKR
                   </div>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-rose-200/75">
                     Cached live USD &amp; LKR cross-rates across all 215 currencies.
                   </p>
                 </div>
-                <div className="rounded-xl border border-cyan-400/25 bg-[#08131a]/80 p-4">
-                  <div className="text-xs font-semibold text-cyan-300">Open-Meteo Weather</div>
+                <div className="rounded-xl border border-red-400/25 bg-[#19050a]/80 p-4">
+                  <div className="text-xs font-semibold text-red-300">Open-Meteo Weather</div>
                   <div className="mt-2 text-xl font-extrabold text-white">°C / °F Toggle</div>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-rose-200/75">
                     Real-time capital temperature, sky conditions, and hemisphere seasons.
                   </p>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-[#08131a]/75 p-4 sm:col-span-2">
+                <div className="rounded-xl border border-red-400/20 bg-[#19050a]/80 p-4 sm:col-span-2">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-bold text-white">Dedicated Crypto Live Board</span>
                     <Coins className="h-4 w-4 text-amber-300" aria-hidden="true" />
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                  <p className="mt-1 text-xs leading-relaxed text-rose-200/75">
                     Track real-time cryptocurrency prices, 24h momentum, and market capitalization
                     in a full-screen dark neon dashboard.
                   </p>
@@ -1013,14 +1013,14 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-emerald-400/25 bg-[#07111a]/85 p-5 backdrop-blur-xl">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div className="rounded-2xl border border-emerald-400/25 bg-[#19050a]/85 p-5 backdrop-blur-xl">
+                <div className="flex items-center justify-between border-b border-red-400/15 pb-3">
                   <span className="text-xs font-semibold text-emerald-300">
                     7 Global Stock Exchanges (Live Right Now)
                   </span>
                   <TrendingUp className="h-4 w-4 text-emerald-400" aria-hidden="true" />
                 </div>
-                <div className="mt-3.5 divide-y divide-white/[0.06]">
+                <div className="mt-3.5 divide-y divide-red-400/10">
                   {liveMarkets.map((m) => (
                     <div
                       key={m.exchange.id}
@@ -1028,18 +1028,18 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                     >
                       <div className="min-w-0">
                         <span className="font-bold text-white">{m.exchange.code}</span>
-                        <span className="mx-1.5 text-slate-600">·</span>
-                        <span className="text-slate-400">{m.exchange.city}</span>
+                        <span className="mx-1.5 text-rose-300/45">·</span>
+                        <span className="text-rose-200/75">{m.exchange.city}</span>
                       </div>
                       <div className="flex shrink-0 items-center gap-3">
-                        <span className="tabular-clock text-slate-400">{m.localTimeStr}</span>
+                        <span className="tabular-clock text-rose-200/75">{m.localTimeStr}</span>
                         <span
                           className={`font-semibold ${
                             m.state === 'open'
                               ? 'text-emerald-300'
                               : m.state === 'pre' || m.state === 'after' || m.state === 'break'
                               ? 'text-amber-300'
-                              : 'text-slate-500'
+                              : 'text-rose-300/55'
                           }`}
                         >
                           {m.statusLabel}
@@ -1064,13 +1064,13 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
           <div className="grid h-full grid-cols-1 items-center gap-7 lg:grid-cols-12">
             <div className="lg:col-span-6 space-y-5">
               <div>
-                <p className="text-xs font-semibold text-fuchsia-300">
+                <p className="text-xs font-semibold text-rose-300">
                   05 · High-Performance IPTV Engine
                 </p>
                 <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
                   20,000+ Live Channels with Zero-Lag Virtual Scrolling
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-rose-100/85 sm:text-base">
                   Aggregates and deduplicates 9 verified public IPTV repositories (IPTV-Org, Pluto
                   TV, Samsung TV Plus, Free-TV, Plex, Roku, Tubi, and Sri Lanka feeds) with instant
                   startup and adaptive HLS.js playback.
@@ -1086,24 +1086,24 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                 ].map((card) => (
                   <div
                     key={card.metric}
-                    className="rounded-xl border border-fuchsia-400/20 bg-[#12091c]/80 p-3.5"
+                    className="rounded-xl border border-rose-400/25 bg-[#19050a]/80 p-3.5"
                   >
-                    <div className="tabular-clock text-base font-extrabold text-fuchsia-300">
+                    <div className="tabular-clock text-base font-extrabold text-rose-300">
                       {card.metric}
                     </div>
-                    <p className="mt-1 text-xs text-slate-400">{card.desc}</p>
+                    <p className="mt-1 text-xs text-rose-200/75">{card.desc}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-fuchsia-400/30 bg-[#10081b]/85 p-5 backdrop-blur-xl">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-                  <span className="text-xs font-bold text-fuchsia-300">
+              <div className="rounded-2xl border border-rose-400/30 bg-[#19050a]/85 p-5 backdrop-blur-xl">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-red-400/15 pb-3">
+                  <span className="text-xs font-bold text-rose-300">
                     20,000+ LIVE CHANNELS · Interactive Category Preview
                   </span>
-                  <span className="tabular-clock text-xs text-slate-400">{sample.count}</span>
+                  <span className="tabular-clock text-xs text-rose-200/70">{sample.count}</span>
                 </div>
 
                 <div className="mt-3.5 flex flex-wrap gap-1.5">
@@ -1114,8 +1114,8 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                       onClick={() => setSelectedEntCat(cat)}
                       className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                         selectedEntCat === cat
-                          ? 'border-fuchsia-400 bg-fuchsia-500/20 text-white'
-                          : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-fuchsia-400/40'
+                          ? 'border-red-400 bg-red-500/25 text-white'
+                          : 'border-red-400/20 bg-red-950/25 text-rose-100/80 hover:border-red-400/45'
                       }`}
                     >
                       {cat}
@@ -1127,11 +1127,11 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                   {sample.channels.map((ch) => (
                     <div
                       key={ch.name}
-                      className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-2.5"
+                      className="flex items-center justify-between rounded-xl border border-red-400/15 bg-red-950/25 px-3.5 py-2.5"
                     >
                       <div className="min-w-0">
                         <div className="truncate text-sm font-semibold text-white">{ch.name}</div>
-                        <div className="text-[11px] text-slate-400">{ch.res}</div>
+                        <div className="text-[11px] text-rose-200/70">{ch.res}</div>
                       </div>
                       <span className="text-xs font-semibold text-emerald-300 whitespace-nowrap">
                         {ch.status}
@@ -1144,7 +1144,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigateRoute({ page: 'entertainment-live' })}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-fuchsia-300 transition-colors hover:text-white"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-300 transition-colors hover:text-white"
                   >
                     <span>Open Entertainment Live Now</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1163,8 +1163,8 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
         return (
           <div className="grid h-full grid-cols-1 items-center gap-7 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-amber-400/30 bg-[#140e09]/85 p-5 backdrop-blur-xl">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div className="rounded-2xl border border-amber-400/30 bg-[#19050a]/85 p-5 backdrop-blur-xl">
+                <div className="flex items-center justify-between border-b border-red-400/15 pb-3">
                   <div className="flex items-center gap-2">
                     <img
                       src="https://flagcdn.com/w40/lk.png"
@@ -1184,7 +1184,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                   {SRI_LANKA_CHANNELS_LIST.map((ch) => (
                     <div
                       key={ch.name}
-                      className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-xs"
+                      className="flex items-center justify-between rounded-lg border border-red-400/15 bg-red-950/25 px-3 py-2 text-xs"
                     >
                       <span className="truncate font-semibold text-white">{ch.name}</span>
                       <span className="ml-2 shrink-0 text-[11px] text-amber-300/90">{ch.mode}</span>
@@ -1202,7 +1202,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                 <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
                   Sri Lanka Live TV, Worldwide Radio &amp; National Football
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-rose-100/85 sm:text-base">
                   Every country page connects users straight to local live television, radio
                   broadcasts, and national football squads.
                 </p>
@@ -1230,12 +1230,12 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                   return (
                     <div
                       key={item.title}
-                      className="flex items-start gap-3 rounded-xl border border-white/10 bg-[#120d0a]/80 p-3.5"
+                      className="flex items-start gap-3 rounded-xl border border-red-400/20 bg-[#19050a]/80 p-3.5"
                     >
                       <Icon className="mt-0.5 h-4.5 w-4.5 shrink-0 text-amber-300" aria-hidden="true" />
                       <div>
                         <h3 className="text-sm font-bold text-white">{item.title}</h3>
-                        <p className="mt-0.5 text-xs leading-relaxed text-slate-400">{item.desc}</p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-rose-200/75">{item.desc}</p>
                       </div>
                     </div>
                   );
@@ -1259,7 +1259,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                 <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
                   Netflix-Style Movies Hub with Ad-Free Native Playback
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-rose-100/85 sm:text-base">
                   Accessible cleanly inside the Navigation Menu right alongside Entertainment Live,
                   our Movies platform combines TMDB discovery with a zero-popup native HTML5 &amp;
                   HLS player powered by Internet Archive open cinema.
@@ -1287,18 +1287,18 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                 ].map((f) => (
                   <div
                     key={f.title}
-                    className="rounded-xl border border-rose-400/20 bg-[#150912]/80 p-3.5"
+                    className="rounded-xl border border-rose-400/25 bg-[#19050a]/80 p-3.5"
                   >
                     <h3 className="text-sm font-bold text-white">{f.title}</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-400">{f.body}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-rose-200/75">{f.body}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-rose-400/30 bg-[#130812]/85 p-5 backdrop-blur-xl">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div className="rounded-2xl border border-rose-400/30 bg-[#19050a]/85 p-5 backdrop-blur-xl">
+                <div className="flex items-center justify-between border-b border-red-400/15 pb-3">
                   <span className="text-xs font-semibold text-rose-300">
                     Cinema Pipeline Architecture
                   </span>
@@ -1330,14 +1330,14 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                   ].map((row) => (
                     <div
                       key={row.step}
-                      className="flex items-center gap-3.5 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-3"
+                      className="flex items-center gap-3.5 rounded-xl border border-red-400/15 bg-red-950/25 px-3.5 py-3"
                     >
                       <span className="tabular-clock text-sm font-extrabold text-rose-300">
                         {row.step}
                       </span>
                       <div className="min-w-0">
                         <div className="text-sm font-bold text-white">{row.label}</div>
-                        <div className="text-xs text-slate-400">{row.detail}</div>
+                        <div className="text-xs text-rose-200/75">{row.detail}</div>
                       </div>
                     </div>
                   ))}
@@ -1365,7 +1365,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
         return (
           <div className="space-y-6">
             <div className="max-w-3xl">
-              <p className="text-xs font-semibold text-cyan-300">
+              <p className="text-xs font-semibold text-red-300">
                 08 · Precision Productivity &amp; Audio Intelligence
               </p>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
@@ -1388,7 +1388,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                 },
                 {
                   icon: Plane,
-                  accent: 'text-cyan-300',
+                  accent: 'text-red-300',
                   title: 'Multi-Stop Jet Lag Planner',
                   points: [
                     'Origin, layover & destination leg timing',
@@ -1413,12 +1413,12 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                 return (
                   <div
                     key={col.title}
-                    className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#080f1f]/85 p-5 backdrop-blur-xl"
+                    className="flex flex-col justify-between rounded-2xl border border-red-400/20 bg-[#19050a]/85 p-5 backdrop-blur-xl"
                   >
                     <div>
                       <Icon className={`h-6 w-6 ${col.accent}`} aria-hidden="true" />
                       <h3 className="mt-3 text-lg font-bold text-white">{col.title}</h3>
-                      <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-300">
+                      <ul className="mt-3 space-y-2 text-xs leading-relaxed text-rose-100/85">
                         {col.points.map((pt) => (
                           <li key={pt} className="flex items-start gap-2">
                             <Check
@@ -1451,20 +1451,20 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                 <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
                   Exact Free Plan Limits vs. Unlimited Pro Access
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-rose-100/85 sm:text-base">
                   Every route and content category enforces consistent Firestore-synced plan
                   entitlements with subtle neon lock badges and instant 30-day Pro activation.
                 </p>
               </div>
 
-              <div className="inline-flex rounded-xl border border-white/15 bg-slate-950/80 p-1">
+              <div className="inline-flex rounded-xl border border-red-400/20 bg-[#140206]/85 p-1">
                 <button
                   type="button"
                   onClick={() => setPlanPreviewMode('free')}
                   className={`rounded-lg px-4 py-2 text-xs font-bold transition-colors whitespace-nowrap ${
                     planPreviewMode === 'free'
-                      ? 'bg-slate-800 text-white'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-red-900/60 text-white'
+                      : 'text-rose-200/70 hover:text-white'
                   }`}
                 >
                   Free Plan Rules
@@ -1474,8 +1474,8 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                   onClick={() => setPlanPreviewMode('pro')}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold transition-colors whitespace-nowrap ${
                     planPreviewMode === 'pro'
-                      ? 'bg-gradient-to-r from-amber-400 to-fuchsia-500 text-slate-950'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-gradient-to-r from-red-600 to-rose-500 text-white'
+                      : 'text-rose-200/70 hover:text-white'
                   }`}
                 >
                   <Crown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1485,8 +1485,8 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-2xl border border-amber-400/25 bg-[#120d17]/85 p-5 backdrop-blur-xl">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div className="rounded-2xl border border-amber-400/25 bg-[#19050a]/85 p-5 backdrop-blur-xl">
+                <div className="flex items-center justify-between border-b border-red-400/15 pb-3">
                   <span className="text-sm font-bold text-white">
                     {planPreviewMode === 'free'
                       ? 'Free Tier Entitlement Matrix'
@@ -1494,14 +1494,14 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                   </span>
                   <span
                     className={`text-xs font-semibold ${
-                      planPreviewMode === 'pro' ? 'text-amber-300' : 'text-slate-400'
+                      planPreviewMode === 'pro' ? 'text-amber-300' : 'text-rose-200/70'
                     }`}
                   >
                     {planPreviewMode === 'pro' ? 'All Locks Removed' : 'Active Gatekeeper'}
                   </span>
                 </div>
 
-                <div className="mt-4 divide-y divide-white/[0.07]">
+                <div className="mt-4 divide-y divide-red-400/10">
                   {[
                     {
                       area: 'World Clock & Countries',
@@ -1557,7 +1557,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
           <div className="space-y-6">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div className="max-w-3xl">
-                <p className="text-xs font-semibold text-pink-300">
+                <p className="text-xs font-semibold text-rose-300">
                   10 · Payments, Anti-Reuse Security &amp; Celebration
                 </p>
                 <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
@@ -1568,7 +1568,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                 <button
                   type="button"
                   onClick={onOpenUpgrade}
-                  className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-pink-400/40 bg-pink-500/15 px-4 text-xs font-bold text-pink-200 transition-colors hover:bg-pink-500/25 whitespace-nowrap"
+                  className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-rose-400/40 bg-rose-500/20 px-4 text-xs font-bold text-rose-100 transition-colors hover:bg-rose-500/30 whitespace-nowrap"
                 >
                   <Crown className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Open Live Checkout</span>
@@ -1580,13 +1580,13 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
               {[
                 {
                   icon: CreditCard,
-                  accent: 'text-cyan-300',
+                  accent: 'text-red-300',
                   title: 'PayHere JS SDK',
                   desc: 'Sandbox configured (Merchant ID 1239621), LKR 500 base + pass-through fee, and instant onCompleted Firestore Pro upgrade.',
                 },
                 {
                   icon: Receipt,
-                  accent: 'text-pink-300',
+                  accent: 'text-rose-300',
                   title: '30-Min Rotating Code',
                   desc: 'Per-user unique salted receipt code refreshes every 30 minutes and logs to Firestore to prevent duplicate receipt reuse.',
                 },
@@ -1607,11 +1607,11 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                 return (
                   <div
                     key={item.title}
-                    className="rounded-2xl border border-white/10 bg-[#140915]/85 p-5 backdrop-blur-xl"
+                    className="rounded-2xl border border-red-400/20 bg-[#19050a]/85 p-5 backdrop-blur-xl"
                   >
                     <Icon className={`h-5 w-5 ${item.accent}`} aria-hidden="true" />
                     <h3 className="mt-3 text-base font-bold text-white">{item.title}</h3>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-400">{item.desc}</p>
+                    <p className="mt-2 text-xs leading-relaxed text-rose-200/75">{item.desc}</p>
                   </div>
                 );
               })}
@@ -1633,7 +1633,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                 <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
                   Invisible Admin Command Center &amp; Real-Time Firestore
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-rose-100/85 sm:text-base">
                   Built for real production operations without exposing any admin affordances to
                   regular users.
                 </p>
@@ -1661,12 +1661,12 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                   return (
                     <div
                       key={item.title}
-                      className="flex items-start gap-3 rounded-xl border border-red-400/20 bg-[#15080f]/80 p-4"
+                      className="flex items-start gap-3 rounded-xl border border-red-400/25 bg-[#19050a]/80 p-4"
                     >
                       <Icon className="mt-0.5 h-4.5 w-4.5 shrink-0 text-red-300" aria-hidden="true" />
                       <div>
                         <h3 className="text-sm font-bold text-white">{item.title}</h3>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-400">{item.desc}</p>
+                        <p className="mt-1 text-xs leading-relaxed text-rose-200/75">{item.desc}</p>
                       </div>
                     </div>
                   );
@@ -1675,8 +1675,8 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-red-400/25 bg-[#12070e]/85 p-5 backdrop-blur-xl">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div className="rounded-2xl border border-red-400/25 bg-[#19050a]/85 p-5 backdrop-blur-xl">
+                <div className="flex items-center justify-between border-b border-red-400/15 pb-3">
                   <span className="text-xs font-semibold text-red-300">
                     Security &amp; Sync Verification Layers
                   </span>
@@ -1694,9 +1694,9 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                   ].map((cell) => (
                     <div
                       key={cell.k}
-                      className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-3.5"
+                      className="rounded-xl border border-red-400/15 bg-red-950/25 p-3.5"
                     >
-                      <div className="text-[11px] text-slate-400">{cell.k}</div>
+                      <div className="text-[11px] text-rose-200/70">{cell.k}</div>
                       <div className="mt-1 text-sm font-bold text-white">{cell.v}</div>
                     </div>
                   ))}
@@ -1715,13 +1715,13 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
           <div className="space-y-6">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold text-cyan-300">
+                <p className="text-xs font-semibold text-red-300">
                   12 · Live Interactive Launchpad
                 </p>
                 <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
                   Jump Straight Into Any Live Module
                 </h2>
-                <p className="mt-2 text-sm text-slate-300">
+                <p className="mt-2 text-sm text-rose-100/85">
                   Powered by React 19, TypeScript, Tailwind CSS v4, Three.js, HLS.js, Motion,
                   Firebase Auth &amp; Firestore, TMDB, Internet Archive, PayHere &amp; Open-Meteo.
                 </p>
@@ -1729,7 +1729,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
               <button
                 type="button"
                 onClick={onExit}
-                className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 px-5 text-sm font-bold text-slate-950 shadow-[0_0_24px_-4px_rgba(34,211,238,0.7)] transition-transform hover:scale-[1.02] whitespace-nowrap"
+                className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 px-5 text-sm font-bold text-white shadow-[0_0_24px_-4px_rgba(239,68,68,0.7)] transition-transform hover:scale-[1.02] whitespace-nowrap"
               >
                 <Globe2 className="h-4 w-4" aria-hidden="true" />
                 <span>Return to Neon World Clock</span>
@@ -1755,14 +1755,14 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                     key={tile.label}
                     type="button"
                     onClick={() => onNavigateRoute(tile.route)}
-                    className="group flex flex-col items-start rounded-xl border border-white/10 bg-[#080f20]/85 p-4 text-left transition-all duration-150 hover:-translate-y-0.5 hover:border-cyan-400/50 hover:bg-cyan-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                    className="group flex flex-col items-start rounded-xl border border-red-400/20 bg-[#19050a]/85 p-4 text-left transition-all duration-150 hover:-translate-y-0.5 hover:border-red-400/55 hover:bg-red-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                   >
                     <Icon
-                      className="h-5 w-5 text-cyan-300 transition-transform duration-150 group-hover:scale-110"
+                      className="h-5 w-5 text-red-300 transition-transform duration-150 group-hover:scale-110"
                       aria-hidden="true"
                     />
                     <span className="mt-3 text-sm font-bold text-white">{tile.label}</span>
-                    <span className="mt-0.5 text-xs text-slate-400">{tile.sub}</span>
+                    <span className="mt-0.5 text-xs text-rose-200/70">{tile.sub}</span>
                   </button>
                 );
               })}
@@ -1779,7 +1779,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
       ref={deckContainerRef}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative flex min-h-[100dvh] w-full flex-col overflow-hidden bg-[#050711] text-slate-100 select-none"
+      className="relative flex min-h-[100dvh] w-full flex-col overflow-hidden bg-[#120206] text-rose-50 select-none"
     >
       {/* Dynamic 60fps HTML5 Canvas Cyberpunk Perspective Grid & Particles */}
       <CyberpunkCanvasBackdrop palette={activeMeta.palette} />
@@ -1795,26 +1795,26 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
       />
 
       {/* Top Laser Progress Bar */}
-      <div className="fixed top-0 right-0 left-0 z-30 h-[2px] bg-white/[0.06]" aria-hidden="true">
+      <div className="fixed top-0 right-0 left-0 z-30 h-[2px] bg-red-400/15" aria-hidden="true">
         <div
-          className="h-full bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-amber-300 shadow-[0_0_12px_rgba(34,211,238,0.85)] transition-all duration-300"
+          className="h-full bg-gradient-to-r from-red-500 via-rose-400 to-amber-300 shadow-[0_0_12px_rgba(239,68,68,0.85)] transition-all duration-300"
           style={{ width: `${progressPercent}%` }}
         />
       </div>
 
       {/* Sleek Presentation Top Control HUD */}
-      <header className="relative z-20 flex shrink-0 items-center justify-between gap-4 border-b border-white/[0.08] bg-[#050711]/75 px-4 py-3 backdrop-blur-xl sm:px-6">
+      <header className="relative z-20 flex shrink-0 items-center justify-between gap-4 border-b border-red-400/15 bg-[#120206]/80 px-4 py-3 backdrop-blur-xl sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
             onClick={onExit}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.04] px-3 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 whitespace-nowrap shrink-0"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-red-400/25 bg-[#19050a]/75 px-3 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/55 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 whitespace-nowrap shrink-0"
           >
-            <ArrowLeft className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
+            <ArrowLeft className="h-3.5 w-3.5 text-red-300" aria-hidden="true" />
             <span>Back to App</span>
           </button>
 
-          <div className="hidden min-w-0 items-center gap-2 text-xs text-slate-400 md:flex">
+          <div className="hidden min-w-0 items-center gap-2 text-xs text-rose-200/75 md:flex">
             <span className="font-bold text-white whitespace-nowrap">Neon World Clock Deck</span>
             <span aria-hidden="true">·</span>
             <span className={`truncate font-medium ${activeMeta.accentClass}`}>
@@ -1824,7 +1824,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
         </div>
 
         {/* Transition Style Segmented Switch (Desktop) */}
-        <div className="hidden items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] p-1 lg:flex">
+        <div className="hidden items-center gap-1 rounded-lg border border-red-400/20 bg-[#19050a]/70 p-1 lg:flex">
           {TRANSITION_LABELS.map((item) => (
             <button
               key={item.id}
@@ -1832,8 +1832,8 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
               onClick={() => setTransitionStyle(item.id)}
               className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap ${
                 transitionStyle === item.id
-                  ? 'bg-cyan-400/20 text-cyan-200'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-red-500/25 text-red-200'
+                  : 'text-rose-200/70 hover:text-white'
               }`}
             >
               {item.label}
@@ -1850,8 +1850,8 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
             title="Autoplay (P)"
             className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors whitespace-nowrap ${
               autoplay
-                ? 'border-cyan-400/60 bg-cyan-500/20 text-cyan-200'
-                : 'border-white/12 bg-white/[0.04] text-slate-300 hover:text-white'
+                ? 'border-red-400/60 bg-red-500/25 text-red-200'
+                : 'border-red-400/20 bg-[#19050a]/75 text-rose-100/85 hover:text-white'
             }`}
           >
             {autoplay ? (
@@ -1869,8 +1869,8 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
             title="Slide Overview (O)"
             className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors whitespace-nowrap ${
               overviewOpen
-                ? 'border-fuchsia-400/60 bg-fuchsia-500/20 text-fuchsia-200'
-                : 'border-white/12 bg-white/[0.04] text-slate-300 hover:text-white'
+                ? 'border-rose-400/60 bg-rose-500/25 text-rose-200'
+                : 'border-red-400/20 bg-[#19050a]/75 text-rose-100/85 hover:text-white'
             }`}
           >
             <Grid2x2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1885,7 +1885,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
             className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors whitespace-nowrap ${
               notesOpen
                 ? 'border-amber-400/60 bg-amber-500/20 text-amber-200'
-                : 'border-white/12 bg-white/[0.04] text-slate-300 hover:text-white'
+                : 'border-red-400/20 bg-[#19050a]/75 text-rose-100/85 hover:text-white'
             }`}
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1897,7 +1897,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
             onClick={toggleFullscreen}
             aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
             title="Fullscreen (F)"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/12 bg-white/[0.04] text-slate-300 transition-colors hover:border-cyan-400/50 hover:text-white"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-red-400/20 bg-[#19050a]/75 text-rose-100/85 transition-colors hover:border-red-400/55 hover:text-white"
           >
             {isFullscreen ? (
               <Minimize2 className="h-4 w-4" aria-hidden="true" />
@@ -1927,24 +1927,24 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                 ease: [0.16, 1, 0.3, 1],
               }}
               aria-label={`Slide ${slideIndex + 1} of ${totalSlides}: ${activeMeta.title}`}
-              className={`relative overflow-hidden rounded-3xl border ${activeMeta.borderGlow} bg-[#060a16]/72 p-6 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-9 lg:p-11`}
+              className={`relative overflow-hidden rounded-3xl border ${activeMeta.borderGlow} bg-[#19050a]/78 p-6 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-9 lg:p-11`}
             >
               {/* Crisp Corner Cyber Brackets */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-3 left-3 h-4 w-4 border-t-2 border-l-2 border-cyan-400/50"
+                className="pointer-events-none absolute top-3 left-3 h-4 w-4 border-t-2 border-l-2 border-red-400/55"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-3 right-3 h-4 w-4 border-t-2 border-r-2 border-fuchsia-400/50"
+                className="pointer-events-none absolute top-3 right-3 h-4 w-4 border-t-2 border-r-2 border-rose-400/50"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b-2 border-l-2 border-fuchsia-400/40"
+                className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b-2 border-l-2 border-rose-400/45"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-3 bottom-3 h-4 w-4 border-r-2 border-b-2 border-cyan-400/50"
+                className="pointer-events-none absolute right-3 bottom-3 h-4 w-4 border-r-2 border-b-2 border-red-400/55"
               />
 
               {renderSlideBody()}
@@ -1959,13 +1959,13 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 12 }}
                 transition={{ duration: 0.2 }}
-                className="mt-4 flex items-start justify-between gap-4 rounded-2xl border border-amber-400/30 bg-[#0b0e1c]/90 px-5 py-3.5 backdrop-blur-xl"
+                className="mt-4 flex items-start justify-between gap-4 rounded-2xl border border-amber-400/30 bg-[#19050a]/92 px-5 py-3.5 backdrop-blur-xl"
               >
                 <div className="min-w-0">
                   <div className="text-[11px] font-bold text-amber-300">
                     Speaker Notes · Slide {String(slideIndex + 1).padStart(2, '0')}
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-200 sm:text-sm">
+                  <p className="mt-1 text-xs leading-relaxed text-rose-100/90 sm:text-sm">
                     {activeMeta.speakerNotes}
                   </p>
                 </div>
@@ -1973,7 +1973,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                   type="button"
                   onClick={() => setNotesOpen(false)}
                   aria-label="Close speaker notes"
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-rose-200/70 hover:bg-red-500/20 hover:text-white"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -1984,13 +1984,13 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
       </main>
 
       {/* Bottom Navigation Deck Dock */}
-      <footer className="relative z-20 flex shrink-0 items-center justify-between gap-3 border-t border-white/[0.08] bg-[#050711]/80 px-4 py-3 backdrop-blur-xl sm:px-6">
+      <footer className="relative z-20 flex shrink-0 items-center justify-between gap-3 border-t border-red-400/15 bg-[#120206]/85 px-4 py-3 backdrop-blur-xl sm:px-6">
         <div className="flex items-center gap-3">
           <span className="tabular-clock text-xs font-bold text-white">
             {String(slideIndex + 1).padStart(2, '0')}{' '}
-            <span className="text-slate-500">/ {String(totalSlides).padStart(2, '0')}</span>
+            <span className="text-rose-300/60">/ {String(totalSlides).padStart(2, '0')}</span>
           </span>
-          <span className="hidden text-xs text-slate-400 md:inline">
+          <span className="hidden text-xs text-rose-200/70 md:inline">
             Arrow keys / Space to navigate · O Overview · S Notes · F Fullscreen
           </span>
         </div>
@@ -2007,8 +2007,8 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
               onClick={() => goToSlide(idx)}
               className={`h-2 rounded-full transition-all duration-200 ${
                 idx === slideIndex
-                  ? 'w-7 bg-gradient-to-r from-cyan-400 to-fuchsia-400 shadow-[0_0_10px_rgba(34,211,238,0.85)]'
-                  : 'w-2 bg-white/20 hover:bg-white/45'
+                  ? 'w-7 bg-gradient-to-r from-red-500 to-rose-400 shadow-[0_0_10px_rgba(239,68,68,0.85)]'
+                  : 'w-2 bg-rose-200/25 hover:bg-rose-200/50'
               }`}
             />
           ))}
@@ -2020,7 +2020,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
             type="button"
             onClick={prevSlide}
             aria-label="Previous slide"
-            className="inline-flex h-9 items-center gap-1 rounded-lg border border-white/12 bg-white/[0.05] px-3 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 whitespace-nowrap"
+            className="inline-flex h-9 items-center gap-1 rounded-lg border border-red-400/25 bg-[#19050a]/75 px-3 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/55 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 whitespace-nowrap"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             <span>Prev</span>
@@ -2029,7 +2029,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
             type="button"
             onClick={nextSlide}
             aria-label="Next slide"
-            className="inline-flex h-9 items-center gap-1 rounded-lg bg-cyan-400 px-3.5 text-xs font-bold text-slate-950 shadow-[0_0_18px_-3px_rgba(34,211,238,0.75)] transition-colors hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 whitespace-nowrap"
+            className="inline-flex h-9 items-center gap-1 rounded-lg bg-red-600 px-3.5 text-xs font-bold text-white shadow-[0_0_18px_-3px_rgba(239,68,68,0.75)] transition-colors hover:bg-red-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 whitespace-nowrap"
           >
             <span>Next</span>
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -2048,12 +2048,12 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label="Presentation slide overview"
-            className="fixed inset-0 z-50 flex flex-col bg-[#04060f]/94 backdrop-blur-2xl"
+            className="fixed inset-0 z-50 flex flex-col bg-[#120206]/95 backdrop-blur-2xl"
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
+            <div className="flex items-center justify-between border-b border-red-400/15 px-6 py-4">
               <div>
                 <h2 className="text-base font-bold text-white">Slide Overview Grid</h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-rose-200/70">
                   Select any of the 12 slides to jump immediately
                 </p>
               </div>
@@ -2061,7 +2061,7 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                 type="button"
                 onClick={() => setOverviewOpen(false)}
                 aria-label="Close overview"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.05] px-3 text-xs font-semibold text-slate-200 hover:bg-white/10 hover:text-white"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-red-400/25 bg-[#19050a]/80 px-3 text-xs font-semibold text-rose-100 hover:bg-red-500/20 hover:text-white"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
                 <span>Close</span>
@@ -2082,20 +2082,20 @@ export const PresentationDeckPage: React.FC<PresentationDeckPageProps> = ({
                       }}
                       className={`group flex flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-150 ${
                         active
-                          ? 'border-cyan-400 bg-cyan-500/15 shadow-[0_0_24px_-6px_rgba(34,211,238,0.65)]'
-                          : 'border-white/10 bg-[#080d1d]/85 hover:border-cyan-400/45 hover:bg-white/[0.06]'
+                          ? 'border-red-400 bg-red-500/18 shadow-[0_0_24px_-6px_rgba(239,68,68,0.65)]'
+                          : 'border-red-400/20 bg-[#19050a]/85 hover:border-red-400/50 hover:bg-red-500/10'
                       }`}
                     >
                       <div className="flex items-center justify-between">
                         <span className={`text-[11px] font-semibold ${meta.accentClass}`}>
                           {meta.chapter}
                         </span>
-                        <span className="tabular-clock text-xs font-bold text-slate-400">
+                        <span className="tabular-clock text-xs font-bold text-rose-200/75">
                           {String(idx + 1).padStart(2, '0')}
                         </span>
                       </div>
                       <h3 className="mt-3 text-sm font-bold text-white">{meta.title}</h3>
-                      <p className="mt-1 text-xs text-slate-400">{meta.accentLabel}</p>
+                      <p className="mt-1 text-xs text-rose-200/70">{meta.accentLabel}</p>
                     </button>
                   );
                 })}

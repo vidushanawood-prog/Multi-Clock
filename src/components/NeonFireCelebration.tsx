@@ -98,7 +98,7 @@ export const NeonFireCelebration: React.FC<NeonFireCelebrationProps> = ({
 
     let animId = 0;
     const particles: FireParticle[] = [];
-    const neonHues = [190, 205, 220, 285, 315]; // cyan, electric blue, magenta
+    const neonHues = [0, 8, 18, 345, 355]; // crimson, scarlet, fiery orange-red
 
     const resize = () => {
       canvas.width = window.innerWidth;
@@ -146,7 +146,7 @@ export const NeonFireCelebration: React.FC<NeonFireCelebrationProps> = ({
 
     const tick = () => {
       ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = 'rgba(2, 6, 23, 0.22)';
+      ctx.fillStyle = 'rgba(20, 2, 6, 0.22)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       spawnFlames();
@@ -201,32 +201,32 @@ export const NeonFireCelebration: React.FC<NeonFireCelebrationProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[140] flex items-center justify-center overflow-hidden bg-slate-950/90 p-4"
+      className="fixed inset-0 z-[140] flex items-center justify-center overflow-hidden bg-[#120206]/92 p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Pro Plan Activated Celebration"
     >
       <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 h-full w-full" />
 
-      <div className="relative z-10 w-full max-w-2xl rounded-3xl border border-cyan-400/50 bg-slate-950/80 p-7 text-center shadow-[0_0_90px_rgba(34,211,238,0.45),0_0_120px_rgba(232,121,249,0.28)] backdrop-blur-md sm:p-10">
+      <div className="relative z-10 w-full max-w-2xl rounded-3xl border border-red-400/55 bg-[#19050a]/85 p-7 text-center shadow-[0_0_90px_rgba(239,68,68,0.5),0_0_120px_rgba(244,63,94,0.3)] backdrop-blur-md sm:p-10">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close celebration"
-          className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-slate-900/80 text-slate-300 transition hover:border-cyan-400/60 hover:text-white"
+          className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-red-400/25 bg-[#24060d]/85 text-rose-200 transition hover:border-red-400/60 hover:text-white"
         >
           <X className="h-4 w-4" />
         </button>
 
-        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-3xl border border-cyan-400/60 bg-gradient-to-br from-cyan-500/30 via-blue-600/30 to-fuchsia-500/35 text-cyan-200 shadow-[0_0_40px_rgba(34,211,238,0.65)]">
+        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-3xl border border-red-400/60 bg-gradient-to-br from-red-500/35 via-rose-600/30 to-amber-500/30 text-red-200 shadow-[0_0_40px_rgba(239,68,68,0.65)]">
           <Crown className="h-8 w-8 text-amber-300" />
         </div>
 
-        <h2 className="bg-gradient-to-r from-cyan-300 via-white to-fuchsia-300 bg-clip-text text-2xl font-black tracking-tight text-transparent drop-shadow-[0_0_24px_rgba(34,211,238,0.65)] sm:text-4xl">
+        <h2 className="bg-gradient-to-r from-red-300 via-white to-rose-300 bg-clip-text text-2xl font-black tracking-tight text-transparent drop-shadow-[0_0_24px_rgba(239,68,68,0.65)] sm:text-4xl">
           🔥 YOUR PRO PLAN IS ACTIVATED! 🔥
         </h2>
 
-        <p className="mx-auto mt-3 max-w-xl text-sm font-semibold leading-relaxed text-cyan-100 sm:text-base">
+        <p className="mx-auto mt-3 max-w-xl text-sm font-semibold leading-relaxed text-rose-100 sm:text-base">
           All 215 Countries, Live TV, Radio, Entertainment &amp; Movies Unlocked for 30 Days
         </p>
 
@@ -234,7 +234,7 @@ export const NeonFireCelebration: React.FC<NeonFireCelebrationProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-500 to-fuchsia-500 px-6 py-3 text-sm font-black text-slate-950 shadow-[0_0_32px_rgba(34,211,238,0.55)] transition hover:scale-[1.02] hover:brightness-110"
+            className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-red-600 via-rose-500 to-amber-500 px-6 py-3 text-sm font-black text-white shadow-[0_0_32px_rgba(239,68,68,0.55)] transition hover:scale-[1.02] hover:brightness-110"
           >
             <Sparkles className="h-4 w-4" />
             Explore Everything Unlocked
@@ -247,7 +247,7 @@ export const NeonFireCelebration: React.FC<NeonFireCelebrationProps> = ({
                 onClose();
                 onViewReceipt();
               }}
-              className="inline-flex items-center gap-2 rounded-2xl border border-cyan-400/45 bg-slate-900/90 px-5 py-3 text-sm font-bold text-cyan-200 transition hover:bg-cyan-500/15"
+              className="inline-flex items-center gap-2 rounded-2xl border border-red-400/45 bg-[#24060d]/90 px-5 py-3 text-sm font-bold text-red-200 transition hover:bg-red-500/20"
             >
               <Receipt className="h-4 w-4" />
               View Receipt

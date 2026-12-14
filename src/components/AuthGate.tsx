@@ -324,37 +324,37 @@ export const AuthGate: React.FC<AuthGateProps> = ({
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#140206]/45 text-slate-100">
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#140206]/45 text-rose-50">
       <div className="telemetry-grid-bg pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            'radial-gradient(ellipse 60% 45% at 20% 10%, rgba(14, 165, 233, 0.16), transparent 60%), radial-gradient(ellipse 55% 45% at 85% 90%, rgba(99, 102, 241, 0.14), transparent 60%)',
+            'radial-gradient(ellipse 60% 45% at 20% 10%, rgba(239, 68, 68, 0.2), transparent 60%), radial-gradient(ellipse 55% 45% at 85% 90%, rgba(190, 18, 60, 0.18), transparent 60%)',
         }}
       />
 
       {/* Top Bar */}
-      <header className="relative z-20 border-b border-white/[0.07] bg-slate-950/60 backdrop-blur-xl">
+      <header className="relative z-20 border-b border-red-500/20 bg-[#140206]/65 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            className="inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-semibold text-rose-100 transition-colors hover:bg-red-500/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <ArrowLeft className="h-4 w-4 text-red-400" aria-hidden="true" />
             <span>{backLabel}</span>
           </button>
 
           <div className="flex items-center gap-2 whitespace-nowrap">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-sky-400 ring-1 ring-sky-400/35">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-red-500/20 text-red-400 ring-1 ring-red-400/45">
               <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
             <span className="text-sm font-bold tracking-tight text-white">vidushanawood</span>
           </div>
 
-          <span className="hidden text-xs text-slate-400 sm:inline">
+          <span className="hidden text-xs text-rose-200/70 sm:inline">
             {isFirebaseConfigured ? 'Firebase Cloud Auth' : 'SHA-256 Local Vault'}
           </span>
         </div>
@@ -362,19 +362,19 @@ export const AuthGate: React.FC<AuthGateProps> = ({
 
       {/* Main Centered Auth Card */}
       <main className="relative z-10 mx-auto flex w-full max-w-lg flex-1 flex-col justify-center px-4 py-10 sm:px-6">
-        <div className="rounded-3xl border border-white/[0.1] bg-slate-950/80 p-6 shadow-[0_24px_80px_-20px_rgba(14,165,233,0.22)] backdrop-blur-2xl sm:p-8">
+        <div className="rounded-3xl border border-red-500/25 bg-[#19050a]/85 p-6 shadow-[0_24px_80px_-20px_rgba(220,38,38,0.35)] backdrop-blur-2xl sm:p-8">
           {pendingEmail ? (
             <div className="text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-400/40 bg-cyan-500/15 text-cyan-300">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-red-400/45 bg-red-500/15 text-red-300">
                 <MailCheck className="h-7 w-7" aria-hidden="true" />
               </div>
-              <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+              <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-red-400">
                 Email Verification
               </p>
               <h1 className="mt-1 text-2xl font-bold tracking-tight text-white">
                 Check your inbox and verify your email
               </h1>
-              <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+              <p className="mt-2 text-xs leading-relaxed text-rose-100/80 sm:text-sm">
                 Verification sent to <span className="font-semibold text-white">{pendingEmail}</span>.
                 Click the link in your inbox, then return here — sign-in completes automatically.
               </p>
@@ -404,7 +404,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   type="button"
                   onClick={() => void checkEmailVerification(true)}
                   disabled={checkingVerify}
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-400 via-cyan-400 to-emerald-400 text-sm font-bold text-slate-950 shadow-[0_0_28px_-4px_rgba(34,211,238,0.7)] hover:brightness-105 disabled:opacity-60"
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-red-600 via-rose-500 to-red-500 text-sm font-bold text-white shadow-[0_0_28px_-4px_rgba(239,68,68,0.75)] hover:brightness-110 disabled:opacity-60"
                 >
                   {checkingVerify ? (
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -420,10 +420,10 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   type="button"
                   onClick={() => void handleResend()}
                   disabled={resending || resendCooldown > 0}
-                  className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/14 bg-white/[0.06] text-xs font-semibold text-slate-100 hover:bg-white/[0.12] disabled:opacity-50"
+                  className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-red-500/25 bg-red-950/45 text-xs font-semibold text-rose-100 hover:bg-red-900/50 disabled:opacity-50"
                 >
                   <RefreshCw
-                    className={`h-3.5 w-3.5 text-cyan-400 ${resending ? 'animate-spin' : ''}`}
+                    className={`h-3.5 w-3.5 text-red-400 ${resending ? 'animate-spin' : ''}`}
                     aria-hidden="true"
                   />
                   <span>
@@ -447,7 +447,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                       }
                     }
                   }}
-                  className="pt-1 text-xs font-medium text-slate-400 underline underline-offset-4 hover:text-white"
+                  className="pt-1 text-xs font-medium text-rose-200/70 underline underline-offset-4 hover:text-white"
                 >
                   Use a different email address
                 </button>
@@ -457,13 +457,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({
             <>
               {/* Title */}
               <div className="text-center">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-red-400">
                   vidushanawood Account
                 </p>
                 <h1 className="mt-1 text-2xl font-bold tracking-tight text-white [text-wrap:balance]">
                   {tab === 'signin' ? 'Sign In to User Dashboard' : 'Create vidushanawood Account'}
                 </h1>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                <p className="mt-1.5 text-xs leading-relaxed text-rose-200/75 sm:text-sm">
                   {isFirebaseConfigured
                     ? tab === 'signin'
                       ? 'Sign in with your verified Firebase Email & Password to sync your Neon World Clock profile.'
@@ -478,17 +478,17 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               <div
                 role="tablist"
                 aria-label="Authentication mode"
-                className="mt-6 grid grid-cols-2 rounded-2xl border border-white/[0.08] bg-slate-900/90 p-1"
+                className="mt-6 grid grid-cols-2 rounded-2xl border border-red-500/20 bg-[#120307]/90 p-1"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={tab === 'signin'}
                   onClick={() => handleSwitchTab('signin')}
-                  className={`rounded-xl py-2.5 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                  className={`rounded-xl py-2.5 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 ${
                     tab === 'signin'
-                      ? 'bg-sky-500/20 text-sky-300 ring-1 ring-sky-400/35 shadow-sm'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'bg-red-600/30 text-white ring-1 ring-red-400/55 shadow-sm'
+                      : 'text-rose-200/70 hover:text-white'
                   }`}
                 >
                   Sign In
@@ -498,10 +498,10 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   role="tab"
                   aria-selected={tab === 'signup'}
                   onClick={() => handleSwitchTab('signup')}
-                  className={`rounded-xl py-2.5 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                  className={`rounded-xl py-2.5 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 ${
                     tab === 'signup'
-                      ? 'bg-sky-500/20 text-sky-300 ring-1 ring-sky-400/35 shadow-sm'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'bg-red-600/30 text-white ring-1 ring-red-400/55 shadow-sm'
+                      : 'text-rose-200/70 hover:text-white'
                   }`}
                 >
                   Sign Up
@@ -512,12 +512,12 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 {/* Display Name on Sign Up */}
                 {tab === 'signup' && isFirebaseConfigured && (
                   <div className="space-y-1.5">
-                    <label htmlFor="auth-display-name" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="auth-display-name" className="block text-xs font-medium text-rose-100">
                       Display Name
                     </label>
                     <div className="relative">
                       <UserIcon
-                        className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500"
+                        className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-rose-300/60"
                         aria-hidden="true"
                       />
                       <input
@@ -531,7 +531,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                           if (errorState) setErrorState(null);
                         }}
                         placeholder="Your display name"
-                        className="h-11 w-full rounded-xl border border-white/12 bg-slate-900/80 pr-4 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
+                        className="h-11 w-full rounded-xl border border-red-500/25 bg-[#120307]/85 pr-4 pl-10 text-sm text-white placeholder:text-rose-200/40 focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-400/25"
                       />
                     </div>
                   </div>
@@ -539,12 +539,12 @@ export const AuthGate: React.FC<AuthGateProps> = ({
 
                 {/* Email Input */}
                 <div className="space-y-1.5">
-                  <label htmlFor="auth-email" className="block text-xs font-medium text-slate-300">
+                  <label htmlFor="auth-email" className="block text-xs font-medium text-rose-100">
                     Email Address
                   </label>
                   <div className="relative">
                     <Mail
-                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-rose-300/60"
                       aria-hidden="true"
                     />
                     <input
@@ -558,10 +558,10 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                       }}
                       placeholder="operator@domain.com"
                       aria-invalid={emailTouched && !emailValid}
-                      className={`h-11 w-full rounded-xl border bg-slate-900/80 pr-4 pl-10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 ${
+                      className={`h-11 w-full rounded-xl border bg-[#120307]/85 pr-4 pl-10 text-sm text-white placeholder:text-rose-200/40 focus:outline-none focus:ring-2 ${
                         emailTouched && !emailValid
                           ? 'border-rose-400/60 focus:border-rose-400 focus:ring-rose-400/20'
-                          : 'border-white/12 focus:border-sky-400 focus:ring-sky-400/20'
+                          : 'border-red-500/25 focus:border-red-400 focus:ring-red-400/25'
                       }`}
                     />
                   </div>
@@ -575,7 +575,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 {/* Password Input + Show/Hide Toggle */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label htmlFor="auth-password" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="auth-password" className="block text-xs font-medium text-rose-100">
                       Password
                     </label>
                     {password.length > 0 && (
@@ -586,7 +586,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   </div>
                   <div className="relative">
                     <KeyRound
-                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-rose-300/60"
                       aria-hidden="true"
                     />
                     <input
@@ -603,13 +603,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                           ? 'Create a strong password (min 6 chars)'
                           : 'Enter your password'
                       }
-                      className="h-11 w-full rounded-xl border border-white/12 bg-slate-900/80 pr-11 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
+                      className="h-11 w-full rounded-xl border border-red-500/25 bg-[#120307]/85 pr-11 pl-10 text-sm text-white placeholder:text-rose-200/40 focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-400/25"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
-                      className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                      className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-rose-200/70 transition-colors hover:bg-red-500/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                     >
                       {showPassword ? (
                         <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -626,13 +626,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                           <div
                             key={segment}
                             className={`h-1 rounded-full transition-colors duration-200 ${
-                              strength.score >= segment ? strengthColors[strength.score] : 'bg-slate-800'
+                              strength.score >= segment ? strengthColors[strength.score] : 'bg-red-950/75'
                             }`}
                           />
                         ))}
                       </div>
                       {tab === 'signup' && (
-                        <p className="mt-1 text-[11px] text-slate-400">{strength.hint}</p>
+                        <p className="mt-1 text-[11px] text-rose-200/65">{strength.hint}</p>
                       )}
                     </div>
                   )}
@@ -643,7 +643,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   <div className="space-y-1.5">
                     <label
                       htmlFor="auth-confirm-password"
-                      className="block text-xs font-medium text-slate-300"
+                      className="block text-xs font-medium text-rose-100"
                     >
                       Confirm Password
                     </label>
@@ -658,10 +658,10 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                       }}
                       placeholder="Re-enter your password"
                       aria-invalid={confirmPassword.length > 0 && !passwordsMatch}
-                      className={`h-11 w-full rounded-xl border bg-slate-900/80 px-3.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 ${
+                      className={`h-11 w-full rounded-xl border bg-[#120307]/85 px-3.5 text-sm text-white placeholder:text-rose-200/40 focus:outline-none focus:ring-2 ${
                         confirmPassword.length > 0 && !passwordsMatch
                           ? 'border-rose-400/60 focus:border-rose-400 focus:ring-rose-400/20'
-                          : 'border-white/12 focus:border-sky-400 focus:ring-sky-400/20'
+                          : 'border-red-500/25 focus:border-red-400 focus:ring-red-400/25'
                       }`}
                     />
                     {confirmPassword.length > 0 && !passwordsMatch && (
@@ -695,7 +695,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                         <button
                           type="button"
                           onClick={() => handleSwitchTab(errorState.suggestTab!)}
-                          className="font-semibold text-sky-300 underline underline-offset-2 hover:text-sky-200"
+                          className="font-semibold text-red-300 underline underline-offset-2 hover:text-red-200"
                         >
                           {errorState.suggestTab === 'signup'
                             ? 'Switch to Sign Up'
@@ -710,10 +710,10 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 <button
                   type="submit"
                   disabled={!canSubmit}
-                  className={`mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${
+                  className={`mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#140206] ${
                     canSubmit
-                      ? 'bg-gradient-to-r from-sky-400 via-cyan-400 to-emerald-400 text-slate-950 shadow-[0_0_28px_-4px_rgba(34,211,238,0.7)] hover:brightness-105'
-                      : 'cursor-not-allowed border border-white/10 bg-slate-900/90 text-slate-500'
+                      ? 'bg-gradient-to-r from-red-600 via-rose-500 to-red-500 text-white shadow-[0_0_28px_-4px_rgba(239,68,68,0.75)] hover:brightness-110'
+                      : 'cursor-not-allowed border border-red-500/18 bg-[#120307]/90 text-rose-200/45'
                   }`}
                 >
                   {!humanVerified ? (
@@ -743,7 +743,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 </button>
               </form>
 
-              <p className="mt-5 text-center text-[11px] leading-relaxed text-slate-500">
+              <p className="mt-5 text-center text-[11px] leading-relaxed text-rose-200/55">
                 {isFirebaseConfigured
                   ? 'Authenticated via Firebase Auth with verified profile persistence in Firestore (users/{uid}). Passwords are never stored in Firestore.'
                   : 'Accounts are salted and hashed locally with Web Crypto SHA-256 in your browser for zero-backend static deployment.'}
