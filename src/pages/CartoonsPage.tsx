@@ -127,12 +127,12 @@ const CartoonPosterCard: React.FC<CartoonPosterCardProps> = React.memo(
             : 'w-full [contain-intrinsic-size:320px]'
         }`}
       >
-        <div className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl border border-red-400/15 bg-[#24060d]/85 shadow-md transition-transform duration-200 ease-out will-change-transform group-hover:scale-[1.03] group-hover:border-red-400/55">
+        <div className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl border border-emerald-400/15 bg-[#0b2417]/85 shadow-md transition-transform duration-200 ease-out will-change-transform group-hover:scale-[1.03] group-hover:border-emerald-400/55">
           <button
             type="button"
             onClick={() => onSelect(item, isLocked)}
             aria-label={`Watch ${item.title}`}
-            className="block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+            className="block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
             {item.thumbnailUrl && !imgFailed ? (
               <img
@@ -145,35 +145,35 @@ const CartoonPosterCard: React.FC<CartoonPosterCardProps> = React.memo(
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#310812] via-[#19050a] to-[#120206] p-4 text-center">
-                <Tv className="h-8 w-8 text-red-400/65" aria-hidden="true" />
-                <p className="mt-2.5 line-clamp-3 text-xs font-semibold text-rose-100">
+              <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0b2a19] via-[#071a10] to-[#05140c] p-4 text-center">
+                <Tv className="h-8 w-8 text-emerald-400/65" aria-hidden="true" />
+                <p className="mt-2.5 line-clamp-3 text-xs font-semibold text-emerald-50">
                   {item.title}
                 </p>
               </div>
             )}
 
-            {/* Live-TV-Matched Neon Lock Overlay & Rs. 500 Pro / VIP Badge */}
+            {/* Live-TV-Matched Lock Overlay & Rs. 500 Pro / VIP Badge */}
             {isLocked && (
               <>
                 <div
-                  className="pointer-events-none absolute inset-0 z-[5] bg-[#140206]/50 backdrop-blur-[1px]"
+                  className="pointer-events-none absolute inset-0 z-[5] bg-[#06160d]/50 backdrop-blur-[1px]"
                   aria-hidden="true"
                 />
-                <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 rounded-lg border border-rose-400/55 bg-[#140206]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-200 shadow-[0_0_16px_rgba(244,63,94,0.4)]">
-                  <Lock className="h-2.5 w-2.5 text-red-300" aria-hidden="true" />
+                <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 rounded-lg border border-amber-400/55 bg-[#06160d]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-200 shadow-[0_0_16px_rgba(245,158,11,0.35)]">
+                  <Lock className="h-2.5 w-2.5 text-amber-300" aria-hidden="true" />
                   Rs. 500 Pro
                 </span>
               </>
             )}
 
             {/* Hover Play / Unlock Scrim */}
-            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-t from-[#120206]/85 via-[#120206]/25 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-t from-[#05140c]/85 via-[#05140c]/25 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100">
               <span
                 className={`flex h-11 w-11 items-center justify-center rounded-full ${
                   isLocked
-                    ? 'border border-rose-400/60 bg-[#140206]/95 text-red-300 shadow-[0_0_24px_rgba(244,63,94,0.55)]'
-                    : 'bg-red-600 text-white shadow-[0_0_24px_rgba(239,68,68,0.65)]'
+                    ? 'border border-amber-400/60 bg-[#06160d]/95 text-amber-300 shadow-[0_0_24px_rgba(245,158,11,0.45)]'
+                    : 'bg-emerald-600 text-white shadow-[0_0_24px_rgba(16,185,129,0.55)]'
                 }`}
               >
                 {isLocked ? (
@@ -200,8 +200,8 @@ const CartoonPosterCard: React.FC<CartoonPosterCardProps> = React.memo(
             title={inWatchlist ? 'In My List' : 'Add to My List'}
             className={`absolute top-2.5 right-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-xl border transition-colors ${
               inWatchlist
-                ? 'border-emerald-400/60 bg-emerald-500/90 text-[#140206] hover:bg-emerald-400'
-                : 'border-red-400/25 bg-[#140206]/80 text-white opacity-95 hover:border-red-400/60 hover:bg-red-600 hover:text-white'
+                ? 'border-emerald-400/60 bg-emerald-500/90 text-[#040f09] hover:bg-emerald-400'
+                : 'border-emerald-400/25 bg-[#06160d]/80 text-white opacity-95 hover:border-emerald-400/60 hover:bg-emerald-600 hover:text-white'
             }`}
           >
             {inWatchlist ? (
@@ -216,12 +216,12 @@ const CartoonPosterCard: React.FC<CartoonPosterCardProps> = React.memo(
         <button
           type="button"
           onClick={() => onSelect(item, isLocked)}
-          className="mt-2.5 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+          className="mt-2.5 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
         >
-          <p className="truncate text-xs font-semibold text-white transition-colors group-hover:text-rose-300 sm:text-[13px]">
+          <p className="truncate text-xs font-semibold text-white transition-colors group-hover:text-emerald-300 sm:text-[13px]">
             {item.title}
           </p>
-          <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-rose-200/70 tabular-nums">
+          <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-emerald-100/70 tabular-nums">
             <span>{item.year || 'Classic'}</span>
             {rating && (
               <>
@@ -287,7 +287,7 @@ const HorizontalCartoonRow: React.FC<HorizontalCartoonRowProps> = React.memo(
             <h2 className="truncate text-base font-bold tracking-tight text-white sm:text-lg">
               {title}
             </h2>
-            {subtitle && <p className="truncate text-xs text-rose-200/75">{subtitle}</p>}
+            {subtitle && <p className="truncate text-xs text-emerald-100/75">{subtitle}</p>}
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -295,7 +295,7 @@ const HorizontalCartoonRow: React.FC<HorizontalCartoonRowProps> = React.memo(
               <button
                 type="button"
                 onClick={onViewAll}
-                className="text-xs font-semibold text-rose-300 transition-colors hover:text-white whitespace-nowrap"
+                className="text-xs font-semibold text-emerald-300 transition-colors hover:text-white whitespace-nowrap"
               >
                 See all →
               </button>
@@ -305,7 +305,7 @@ const HorizontalCartoonRow: React.FC<HorizontalCartoonRowProps> = React.memo(
                 type="button"
                 onClick={() => scrollRow('left')}
                 aria-label={`Scroll ${title} left`}
-                className="flex h-8 w-8 items-center justify-center rounded-xl border border-red-400/20 bg-white/[0.05] text-rose-100 transition-colors hover:border-red-400/45 hover:bg-white/10 hover:text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-400/20 bg-white/[0.05] text-emerald-50 transition-colors hover:border-emerald-400/45 hover:bg-white/10 hover:text-white"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -313,7 +313,7 @@ const HorizontalCartoonRow: React.FC<HorizontalCartoonRowProps> = React.memo(
                 type="button"
                 onClick={() => scrollRow('right')}
                 aria-label={`Scroll ${title} right`}
-                className="flex h-8 w-8 items-center justify-center rounded-xl border border-red-400/20 bg-white/[0.05] text-rose-100 transition-colors hover:border-red-400/45 hover:bg-white/10 hover:text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-400/20 bg-white/[0.05] text-emerald-50 transition-colors hover:border-emerald-400/45 hover:bg-white/10 hover:text-white"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -596,15 +596,15 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                 setActiveCartoon(null);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="inline-flex h-10 items-center gap-2 rounded-xl border border-red-400/20 bg-white/[0.06] px-4 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/50 hover:bg-white/10"
+              className="inline-flex h-10 items-center gap-2 rounded-xl border border-emerald-400/20 bg-white/[0.06] px-4 text-xs font-semibold text-emerald-50 transition-colors hover:border-emerald-400/50 hover:bg-white/10"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Back to Cartoons</span>
             </button>
 
-            <span className="inline-flex items-center gap-1.5 text-xs text-rose-200/75">
+            <span className="inline-flex items-center gap-1.5 text-xs text-emerald-100/75">
               <Cloud
-                className={`h-3.5 w-3.5 ${isCloudSynced ? 'text-emerald-300' : 'text-rose-300/60'}`}
+                className={`h-3.5 w-3.5 ${isCloudSynced ? 'text-emerald-300' : 'text-emerald-300/60'}`}
                 aria-hidden="true"
               />
               <span>
@@ -614,7 +614,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
           </div>
 
           {/* Netflix-Style Cartoon Details Hero Card */}
-          <section className="relative overflow-hidden rounded-3xl border border-red-400/25 bg-[#19050a] shadow-[0_24px_64px_-24px_rgba(239,68,68,0.35)]">
+          <section className="relative overflow-hidden rounded-3xl border border-emerald-400/25 bg-[#071a10] shadow-[0_24px_64px_-24px_rgba(16,185,129,0.3)]">
             {backdropSrc && (
               <img
                 src={backdropSrc}
@@ -624,17 +624,17 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
               />
             )}
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120206] via-[#120206]/82 to-[#120206]/55"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05140c] via-[#05140c]/82 to-[#05140c]/55"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#120206]/95 via-[#120206]/75 to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#05140c]/95 via-[#05140c]/75 to-transparent"
               aria-hidden="true"
             />
 
             <div className="relative z-10 grid gap-6 p-6 sm:p-8 lg:grid-cols-[200px_1fr] lg:items-end lg:gap-8">
               {/* Poster */}
-              <div className="mx-auto w-[160px] shrink-0 overflow-hidden rounded-2xl border border-red-400/20 bg-[#24060d] shadow-2xl sm:w-[184px] lg:mx-0 lg:w-[200px]">
+              <div className="mx-auto w-[160px] shrink-0 overflow-hidden rounded-2xl border border-emerald-400/20 bg-[#0b2417] shadow-2xl sm:w-[184px] lg:mx-0 lg:w-[200px]">
                 <div className="aspect-[2/3] w-full">
                   {activeCartoon.thumbnailUrl && !detailPosterFailed ? (
                     <img
@@ -645,9 +645,9 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#310812] via-[#19050a] to-[#120206] p-4 text-center">
-                      <Tv className="h-9 w-9 text-red-400/65" aria-hidden="true" />
-                      <p className="mt-2 line-clamp-3 text-xs font-semibold text-rose-100">
+                    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0b2a19] via-[#071a10] to-[#05140c] p-4 text-center">
+                      <Tv className="h-9 w-9 text-emerald-400/65" aria-hidden="true" />
+                      <p className="mt-2 line-clamp-3 text-xs font-semibold text-emerald-50">
                         {activeCartoon.title}
                       </p>
                     </div>
@@ -657,7 +657,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
 
               {/* Metadata + Actions */}
               <div className="space-y-4">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-rose-100/85 tabular-nums">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-emerald-50/85 tabular-nums">
                   <span className="font-semibold text-emerald-300">
                     {activeCartoon.source === 'YouTube Embed'
                       ? 'YouTube Cartoon Stream'
@@ -691,7 +691,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                   {activeCartoon.title}
                 </h1>
 
-                <p className="max-w-2xl text-sm leading-relaxed text-rose-100/90">
+                <p className="max-w-2xl text-sm leading-relaxed text-emerald-50/90">
                   {activeCartoon.description}
                 </p>
 
@@ -701,7 +701,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                     onClick={() =>
                       playerAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                     }
-                    className="inline-flex h-11 items-center gap-2 rounded-xl bg-red-600 px-5 text-sm font-bold text-white shadow-[0_0_24px_rgba(239,68,68,0.45)] transition-colors hover:bg-red-500 whitespace-nowrap"
+                    className="inline-flex h-11 items-center gap-2 rounded-xl bg-emerald-600 px-5 text-sm font-bold text-white shadow-[0_0_24px_rgba(16,185,129,0.4)] transition-colors hover:bg-emerald-500 whitespace-nowrap"
                   >
                     <Play className="h-4 w-4 fill-current" aria-hidden="true" />
                     <span>Watch Below</span>
@@ -713,7 +713,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                     className={`inline-flex h-11 items-center gap-2 rounded-xl border px-4 text-sm font-semibold transition-colors whitespace-nowrap ${
                       inWatchlist
                         ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100 hover:bg-emerald-500/30'
-                        : 'border-red-400/25 bg-white/[0.08] text-white hover:border-red-400/55 hover:bg-white/[0.14]'
+                        : 'border-emerald-400/25 bg-white/[0.08] text-white hover:border-emerald-400/55 hover:bg-white/[0.14]'
                     }`}
                   >
                     {inWatchlist ? (
@@ -728,7 +728,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                     href={activeCartoon.externalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center gap-2 rounded-xl border border-red-400/40 bg-red-500/18 px-4 text-sm font-semibold text-rose-100 transition-colors hover:border-red-300 hover:bg-red-500/28 hover:text-white whitespace-nowrap"
+                    className="inline-flex h-11 items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/18 px-4 text-sm font-semibold text-emerald-50 transition-colors hover:border-emerald-300 hover:bg-emerald-500/28 hover:text-white whitespace-nowrap"
                   >
                     <span>Open in New Tab</span>
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -745,7 +745,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                 <h2 className="text-base font-bold tracking-tight text-white sm:text-lg">
                   Now Playing · {activeCartoon.title}
                 </h2>
-                <p className="text-xs text-rose-200/75">
+                <p className="text-xs text-emerald-100/75">
                   Unified ad-free HD cinema player with mirror switcher, Reload &amp; Open in New Tab
                 </p>
               </div>
@@ -782,7 +782,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
         {isBrowseHome && featuredCartoon && (
           <section
             aria-label="Featured Cartoon"
-            className="relative overflow-hidden rounded-3xl border border-red-400/25 bg-[#19050a] shadow-[0_24px_64px_-24px_rgba(239,68,68,0.35)]"
+            className="relative overflow-hidden rounded-3xl border border-emerald-400/25 bg-[#071a10] shadow-[0_24px_64px_-24px_rgba(16,185,129,0.3)]"
           >
             <div className="relative min-h-[380px] w-full sm:min-h-[450px] lg:min-h-[500px]">
               {featuredBackdrop && !heroImgFailed ? (
@@ -794,23 +794,23 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                   className="absolute inset-0 h-full w-full object-cover object-center"
                 />
               ) : (
-                <div className="absolute inset-0 bg-gradient-to-br from-[#310812] via-[#19050a] to-[#120206]" />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#0b2a19] via-[#071a10] to-[#05140c]" />
               )}
 
               {/* Measured Multi-Stop Scrim for WCAG AA Contrast */}
               <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120206] via-[#120206]/65 to-[#120206]/25"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05140c] via-[#05140c]/65 to-[#05140c]/25"
                 aria-hidden="true"
               />
               <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#120206]/95 via-[#120206]/72 to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#05140c]/95 via-[#05140c]/72 to-transparent"
                 aria-hidden="true"
               />
 
               <div className="relative z-10 flex min-h-[380px] flex-col justify-end p-6 sm:min-h-[450px] sm:p-10 lg:min-h-[500px]">
                 <div className="max-w-2xl space-y-3.5">
                   {/* Unboxed Metadata Line */}
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-rose-100/85 tabular-nums">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-emerald-50/85 tabular-nums">
                     <span className="font-semibold text-emerald-300">
                       Featured Cartoon · 50,000+ Catalog
                     </span>
@@ -842,7 +842,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                     {featuredCartoon.title}
                   </h1>
 
-                  <p className="line-clamp-3 max-w-xl text-sm leading-relaxed text-rose-100/90 sm:text-[15px]">
+                  <p className="line-clamp-3 max-w-xl text-sm leading-relaxed text-emerald-50/90 sm:text-[15px]">
                     {featuredCartoon.description}
                   </p>
 
@@ -854,7 +854,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                         <button
                           type="button"
                           onClick={() => handleSelectCartoon(featuredCartoon, heroLocked)}
-                          className="inline-flex h-11 items-center gap-2 rounded-xl bg-red-600 px-5 text-sm font-bold text-white shadow-[0_0_24px_rgba(239,68,68,0.45)] transition-colors hover:bg-red-500 whitespace-nowrap"
+                          className="inline-flex h-11 items-center gap-2 rounded-xl bg-emerald-600 px-5 text-sm font-bold text-white shadow-[0_0_24px_rgba(16,185,129,0.4)] transition-colors hover:bg-emerald-500 whitespace-nowrap"
                         >
                           {heroLocked ? (
                             <Lock className="h-4 w-4" aria-hidden="true" />
@@ -872,7 +872,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                       className={`inline-flex h-11 items-center gap-2 rounded-xl border px-4 text-sm font-semibold transition-colors whitespace-nowrap ${
                         featuredInList
                           ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100 hover:bg-emerald-500/30'
-                          : 'border-red-400/25 bg-white/[0.08] text-white hover:border-red-400/55 hover:bg-white/[0.14]'
+                          : 'border-emerald-400/25 bg-white/[0.08] text-white hover:border-emerald-400/55 hover:bg-white/[0.14]'
                       }`}
                     >
                       {featuredInList ? (
@@ -897,7 +897,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                           aria-label={`Show featured cartoon ${item.title}`}
                           className={`h-1.5 rounded-full transition-all ${
                             idx === heroIndex
-                              ? 'w-7 bg-red-400'
+                              ? 'w-7 bg-emerald-400'
                               : 'w-2 bg-white/30 hover:bg-white/60'
                           }`}
                         />
@@ -915,7 +915,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                           )
                         }
                         aria-label="Previous featured cartoon"
-                        className="flex h-8 w-8 items-center justify-center rounded-xl border border-red-400/25 bg-black/45 text-white hover:border-red-400/60 hover:bg-black/70"
+                        className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-400/25 bg-black/45 text-white hover:border-emerald-400/60 hover:bg-black/70"
                       >
                         <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -925,7 +925,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                           setHeroIndex((prev) => (prev + 1) % FEATURED_HERO_CARTOONS.length)
                         }
                         aria-label="Next featured cartoon"
-                        className="flex h-8 w-8 items-center justify-center rounded-xl border border-red-400/25 bg-black/45 text-white hover:border-red-400/60 hover:bg-black/70"
+                        className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-400/25 bg-black/45 text-white hover:border-emerald-400/60 hover:bg-black/70"
                       >
                         <ChevronRight className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -940,13 +940,13 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
         {/* 2. Search Bar, My List Button, Cloud Sync Status & Category Filter Tabs */}
         <section
           aria-label="Search and filter cartoons"
-          className="space-y-4 rounded-3xl border border-red-400/20 bg-[#19050a]/85 p-4 backdrop-blur-md sm:p-5"
+          className="space-y-4 rounded-3xl border border-emerald-400/20 bg-[#071a10]/85 p-4 backdrop-blur-md sm:p-5"
         >
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
             {/* Live Search Bar */}
             <div className="relative flex-1">
               <Search
-                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-rose-300/65"
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-emerald-300/65"
                 aria-hidden="true"
               />
               <input
@@ -955,14 +955,14 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search 50,000+ cartoons (Scooby-Doo, Looney Tunes, Popeye, Superman, Anime)…"
                 aria-label="Search cartoons"
-                className="h-11 w-full rounded-xl border border-red-400/20 bg-[#140206] pr-10 pl-10 text-sm text-white placeholder-rose-200/45 transition-colors focus:border-red-400 focus:outline-none"
+                className="h-11 w-full rounded-xl border border-emerald-400/20 bg-[#06160d] pr-10 pl-10 text-sm text-white placeholder-emerald-100/45 transition-colors focus:border-emerald-400 focus:outline-none"
               />
               {searchInput && (
                 <button
                   type="button"
                   onClick={() => setSearchInput('')}
                   aria-label="Clear cartoon search"
-                  className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-rose-200/70 hover:bg-white/10 hover:text-white"
+                  className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-emerald-100/70 hover:bg-white/10 hover:text-white"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -979,7 +979,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                 className={`inline-flex h-11 items-center gap-2 rounded-xl border px-4 text-xs font-semibold transition-colors whitespace-nowrap ${
                   activeCategory === 'my-list'
                     ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100'
-                    : 'border-red-400/20 bg-[#140206] text-rose-100 hover:border-red-400/45 hover:text-white'
+                    : 'border-emerald-400/20 bg-[#06160d] text-emerald-50 hover:border-emerald-400/45 hover:text-white'
                 }`}
               >
                 <Bookmark className="h-4 w-4 text-emerald-300" aria-hidden="true" />
@@ -992,10 +992,10 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
               <button
                 type="button"
                 onClick={onOpenAccount}
-                className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-red-400/20 bg-[#140206] px-3.5 text-xs font-medium text-rose-100/85 transition-colors hover:border-red-400/45 hover:text-white whitespace-nowrap"
+                className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-emerald-400/20 bg-[#06160d] px-3.5 text-xs font-medium text-emerald-50/85 transition-colors hover:border-emerald-400/45 hover:text-white whitespace-nowrap"
               >
                 <Cloud
-                  className={`h-4 w-4 ${isCloudSynced ? 'text-emerald-300' : 'text-rose-300/60'}`}
+                  className={`h-4 w-4 ${isCloudSynced ? 'text-emerald-300' : 'text-emerald-300/60'}`}
                   aria-hidden="true"
                 />
                 <span>{isCloudSynced ? 'Firebase Synced' : 'Sign in to Sync'}</span>
@@ -1014,8 +1014,8 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                   onClick={() => setActiveCategory(tab.id)}
                   className={`shrink-0 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                     active
-                      ? 'border-red-400 bg-red-600/25 text-white'
-                      : 'border-red-400/15 bg-white/[0.04] text-rose-100/80 hover:border-red-400/40 hover:text-white'
+                      ? 'border-emerald-400 bg-emerald-600/25 text-white'
+                      : 'border-emerald-400/15 bg-white/[0.04] text-emerald-50/80 hover:border-emerald-400/40 hover:text-white'
                   }`}
                 >
                   {tab.label}
@@ -1031,7 +1031,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
                 <h2 className="text-lg font-bold tracking-tight text-white">My List</h2>
-                <p className="text-xs text-rose-200/75">
+                <p className="text-xs text-emerald-100/75">
                   {isCloudSynced
                     ? 'Synced live with your Firebase account across devices'
                     : 'Saved locally on this device · Sign in to sync with Firebase'}
@@ -1040,24 +1040,24 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
               <button
                 type="button"
                 onClick={() => setActiveCategory('browse')}
-                className="text-xs font-semibold text-rose-300 hover:text-white"
+                className="text-xs font-semibold text-emerald-300 hover:text-white"
               >
                 ← Back to Browse All
               </button>
             </div>
 
             {watchlistCartoons.length === 0 ? (
-              <div className="flex flex-col items-center justify-center rounded-3xl border border-red-400/20 bg-[#19050a]/82 px-6 py-16 text-center">
-                <Bookmark className="h-9 w-9 text-rose-300/60" aria-hidden="true" />
+              <div className="flex flex-col items-center justify-center rounded-3xl border border-emerald-400/20 bg-[#071a10]/82 px-6 py-16 text-center">
+                <Bookmark className="h-9 w-9 text-emerald-300/60" aria-hidden="true" />
                 <p className="mt-3 text-base font-bold text-white">Your My List is empty</p>
-                <p className="mt-1 max-w-md text-xs text-rose-200/75">
+                <p className="mt-1 max-w-md text-xs text-emerald-100/75">
                   Tap the + button on any cartoon poster or featured showcase banner to save it to
                   your watchlist.
                 </p>
                 <button
                   type="button"
                   onClick={() => setActiveCategory('browse')}
-                  className="mt-5 inline-flex h-10 items-center rounded-xl bg-red-600 px-5 text-xs font-bold text-white hover:bg-red-500"
+                  className="mt-5 inline-flex h-10 items-center rounded-xl bg-emerald-600 px-5 text-xs font-bold text-white hover:bg-emerald-500"
                 >
                   Explore Cartoons
                 </button>
@@ -1168,7 +1168,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                         ? '50,000+ Archive & YouTube Catalog'
                         : activeTabMeta.label}
                   </h2>
-                  <p className="text-xs text-rose-200/75 tabular-nums">
+                  <p className="text-xs text-emerald-100/75 tabular-nums">
                     {isLoading
                       ? 'Querying Internet Archive & YouTube cartoons index…'
                       : `${totalFound.toLocaleString()}+ titles indexed · Page ${page} of ${totalPages.toLocaleString()} · Plays in unified in-app theater`}
@@ -1181,7 +1181,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                       type="button"
                       disabled={page <= 1}
                       onClick={() => void loadCatalogPage(Math.max(1, page - 1), 'replace')}
-                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-red-400/20 bg-white/[0.05] px-3 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/50 hover:text-white disabled:opacity-40"
+                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-emerald-400/20 bg-white/[0.05] px-3 text-xs font-semibold text-emerald-50 transition-colors hover:border-emerald-400/50 hover:text-white disabled:opacity-40"
                     >
                       <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Prev</span>
@@ -1190,7 +1190,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                       type="button"
                       disabled={page >= totalPages}
                       onClick={() => void loadCatalogPage(Math.min(totalPages, page + 1), 'replace')}
-                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-red-400/20 bg-white/[0.05] px-3 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/50 hover:text-white disabled:opacity-40"
+                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-emerald-400/20 bg-white/[0.05] px-3 text-xs font-semibold text-emerald-50 transition-colors hover:border-emerald-400/50 hover:text-white disabled:opacity-40"
                     >
                       <span>Next</span>
                       <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1209,10 +1209,10 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                   ))}
                 </div>
               ) : catalogItems.length === 0 ? (
-                <div className="flex flex-col items-center justify-center rounded-3xl border border-red-400/20 bg-[#19050a]/82 px-6 py-16 text-center">
-                  <Film className="h-9 w-9 text-rose-300/60" aria-hidden="true" />
+                <div className="flex flex-col items-center justify-center rounded-3xl border border-emerald-400/20 bg-[#071a10]/82 px-6 py-16 text-center">
+                  <Film className="h-9 w-9 text-emerald-300/60" aria-hidden="true" />
                   <p className="mt-3 text-base font-bold text-white">No cartoons matched</p>
-                  <p className="mt-1 text-xs text-rose-200/75">
+                  <p className="mt-1 text-xs text-emerald-100/75">
                     Try another cartoon title or switch back to Browse All.
                   </p>
                   <button
@@ -1222,7 +1222,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                       setDebouncedQuery('');
                       setActiveCategory('browse');
                     }}
-                    className="mt-5 inline-flex h-10 items-center rounded-xl bg-red-600 px-5 text-xs font-bold text-white hover:bg-red-500"
+                    className="mt-5 inline-flex h-10 items-center rounded-xl bg-emerald-600 px-5 text-xs font-bold text-white hover:bg-emerald-500"
                   >
                     Reset Filters
                   </button>
@@ -1250,7 +1250,7 @@ export const CartoonsPage: React.FC<CartoonsPageProps> = React.memo(
                         type="button"
                         onClick={() => void loadCatalogPage(page + 1, 'append')}
                         disabled={isLoadingMore}
-                        className="inline-flex h-10 items-center gap-2 rounded-xl border border-red-400/25 bg-white/[0.06] px-6 text-xs font-semibold text-white transition-colors hover:border-red-400/50 hover:bg-white/[0.12] disabled:opacity-60"
+                        className="inline-flex h-10 items-center gap-2 rounded-xl border border-emerald-400/25 bg-white/[0.06] px-6 text-xs font-semibold text-white transition-colors hover:border-emerald-400/50 hover:bg-white/[0.12] disabled:opacity-60"
                       >
                         {isLoadingMore && (
                           <RefreshCw className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />

@@ -446,19 +446,19 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[110] flex items-center justify-center overflow-y-auto bg-[#0d0104]/85 p-3 backdrop-blur-md sm:p-5"
+      className="fixed inset-0 z-[110] flex items-center justify-center overflow-y-auto bg-[#030d07]/85 p-3 backdrop-blur-md sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-label="Upgrade to Neon Pro"
     >
-      <div className="relative my-auto w-full max-w-xl overflow-hidden rounded-3xl border border-red-400/35 bg-[#160308] shadow-[0_0_60px_rgba(239,68,68,0.28)]">
+      <div className="relative my-auto w-full max-w-xl overflow-hidden rounded-3xl border border-emerald-400/35 bg-[#06160d] shadow-[0_0_60px_rgba(16,185,129,0.25)]">
         {/* Glow header accent */}
-        <div className="relative border-b border-red-500/20 bg-gradient-to-br from-red-600/25 via-[#19050a] to-rose-600/20 px-6 pb-5 pt-6">
+        <div className="relative border-b border-emerald-500/20 bg-gradient-to-br from-emerald-600/22 via-[#071a10] to-teal-600/18 px-6 pb-5 pt-6">
           <button
             type="button"
             onClick={onClose}
             aria-label="Close upgrade modal"
-            className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-xl border border-red-400/20 bg-[#120307]/85 text-rose-200 transition hover:border-red-400/50 hover:text-white"
+            className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-400/25 bg-[#05140c]/85 text-emerald-200 transition hover:border-emerald-400/50 hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -478,34 +478,34 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
             Rs. 500 Pro / VIP Package
           </h2>
           {reason ? (
-            <p className="mt-1 text-xs font-medium text-red-200">{reason}</p>
+            <p className="mt-1 text-xs font-medium text-emerald-200">{reason}</p>
           ) : (
-            <p className="mt-1 text-xs text-rose-100/80">
+            <p className="mt-1 text-xs text-emerald-100/80">
               Unlock full Movies, 50,000+ Cartoons, full Books with download &amp; translation, all
               215 countries, Live TV &amp; Radio with an ad-free VIP experience.
             </p>
           )}
 
           {/* Auto-Detected Country, Local Currency & Calculated Total Card */}
-          <div className="mt-4 grid grid-cols-1 gap-3 rounded-2xl border border-red-400/30 bg-[#120307]/88 px-4 py-3.5 sm:grid-cols-3 sm:items-center">
+          <div className="mt-4 grid grid-cols-1 gap-3 rounded-2xl border border-emerald-400/30 bg-[#05140c]/88 px-4 py-3.5 sm:grid-cols-3 sm:items-center">
             <div>
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-rose-200/70">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-emerald-200/70">
                 Detected Country
               </div>
               <div className="mt-0.5 flex items-center gap-1.5 text-sm font-bold text-white">
-                <Globe2 className="h-3.5 w-3.5 shrink-0 text-red-400" />
+                <Globe2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
                 <span className="truncate">{priceInfo.countryName}</span>
-                <span className="text-[11px] font-mono text-rose-200/70">({priceInfo.countryCode})</span>
+                <span className="text-[11px] font-mono text-emerald-200/70">({priceInfo.countryCode})</span>
               </div>
             </div>
 
             <div>
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-rose-200/70">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-emerald-200/70">
                 Local Currency
               </div>
-              <div className="mt-0.5 font-mono text-sm font-bold text-red-300">
+              <div className="mt-0.5 font-mono text-sm font-bold text-emerald-300">
                 {priceInfo.currencyCode}{' '}
-                <span className="text-xs text-rose-200/70">
+                <span className="text-xs text-emerald-200/70">
                   ({priceInfo.currencySymbol.trim()})
                 </span>
               </div>
@@ -519,7 +519,7 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
                 {priceInfo.formattedLocalAmount}
               </div>
               {!priceInfo.isSriLanka && (
-                <div className="text-[10px] font-medium text-rose-200/70">
+                <div className="text-[10px] font-medium text-emerald-200/70">
                   {priceInfo.basePriceLabel}
                 </div>
               )}
@@ -540,16 +540,16 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
             ].map((item) => (
               <div
                 key={item.label}
-                className="flex items-center gap-2 rounded-xl border border-red-500/18 bg-[#22050c]/80 px-3 py-2 text-rose-50"
+                className="flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-[#081d12]/80 px-3 py-2 text-emerald-50"
               >
-                <item.icon className="h-3.5 w-3.5 shrink-0 text-red-400" />
+                <item.icon className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
                 <span className="truncate font-medium">{item.label}</span>
               </div>
             ))}
           </div>
 
           {!isSignedIn && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-red-400/35 bg-red-500/12 px-3.5 py-2.5 text-xs text-rose-100">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-400/35 bg-emerald-500/12 px-3.5 py-2.5 text-xs text-emerald-100">
               <span>Sign in to autofill your verified email and sync your Firebase Pro / VIP status.</span>
               {onOpenAuth && (
                 <button
@@ -558,7 +558,7 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
                     onClose();
                     onOpenAuth();
                   }}
-                  className="rounded-lg bg-red-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-red-500"
+                  className="rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-500"
                 >
                   Sign In
                 </button>
@@ -567,14 +567,14 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
           )}
 
           {/* Payment Method Switcher */}
-          <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-red-500/20 bg-[#120307]/85 p-1">
+          <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-emerald-500/20 bg-[#05140c]/85 p-1">
             <button
               type="button"
               onClick={() => setPaymentTab('whatsapp')}
               className={`flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-bold transition whitespace-nowrap ${
                 paymentTab === 'whatsapp'
                   ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/45 shadow-[0_0_16px_rgba(16,185,129,0.2)]'
-                  : 'text-rose-200/70 hover:text-white'
+                  : 'text-emerald-200/70 hover:text-white'
               }`}
             >
               <MessageCircle className="h-3.5 w-3.5 shrink-0" />
@@ -585,8 +585,8 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
               onClick={() => setPaymentTab('payhere')}
               className={`flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-bold transition whitespace-nowrap ${
                 paymentTab === 'payhere'
-                  ? 'bg-red-500/25 text-red-200 ring-1 ring-red-400/50 shadow-[0_0_16px_rgba(239,68,68,0.25)]'
-                  : 'text-rose-200/70 hover:text-white'
+                  ? 'bg-emerald-500/25 text-emerald-200 ring-1 ring-emerald-400/50 shadow-[0_0_16px_rgba(16,185,129,0.25)]'
+                  : 'text-emerald-200/70 hover:text-white'
               }`}
             >
               <CreditCard className="h-3.5 w-3.5 shrink-0" />
@@ -597,8 +597,8 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
               onClick={() => setPaymentTab('airpay')}
               className={`flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-bold transition whitespace-nowrap ${
                 paymentTab === 'airpay'
-                  ? 'bg-rose-500/25 text-rose-200 ring-1 ring-rose-400/50 shadow-[0_0_16px_rgba(244,63,94,0.25)]'
-                  : 'text-rose-200/70 hover:text-white'
+                  ? 'bg-teal-500/25 text-teal-200 ring-1 ring-teal-400/50 shadow-[0_0_16px_rgba(20,184,166,0.25)]'
+                  : 'text-emerald-200/70 hover:text-white'
               }`}
             >
               <Zap className="h-3.5 w-3.5 shrink-0" />
@@ -608,7 +608,7 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
 
           {paymentTab === 'whatsapp' ? (
             /* WhatsApp Payment Request + 30-Minute Rotating Unique Receipt Code */
-            <div className="space-y-4 rounded-2xl border border-emerald-400/30 bg-[#1c040a]/85 p-4">
+            <div className="space-y-4 rounded-2xl border border-emerald-400/30 bg-[#081d12]/85 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <MessageCircle className="h-4 w-4 text-emerald-400" />
@@ -616,7 +616,7 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
                     WhatsApp Payment Request
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-md border border-red-400/35 bg-red-500/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-red-200">
+                <span className="inline-flex items-center gap-1 rounded-md border border-emerald-400/35 bg-emerald-500/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-200">
                   <Clock className="h-3 w-3" />
                   Rotates in {windowInfo.formattedCountdown}
                 </span>
@@ -625,9 +625,9 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
               {/* Autofilled Email + Optional Phone Number */}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 flex items-center justify-between text-[11px] font-semibold text-rose-100">
+                  <label className="mb-1 flex items-center justify-between text-[11px] font-semibold text-emerald-100">
                     <span className="inline-flex items-center gap-1">
-                      <Mail className="h-3 w-3 text-red-400" />
+                      <Mail className="h-3 w-3 text-emerald-400" />
                       Account Email
                     </span>
                     {userEmail && (
@@ -642,36 +642,36 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
                       if (!userEmail) setReceiptEmailInput(e.target.value);
                     }}
                     placeholder="you@example.com"
-                    className={`w-full rounded-xl border px-3 py-2 text-xs text-white placeholder:text-rose-200/40 focus:outline-none ${
+                    className={`w-full rounded-xl border px-3 py-2 text-xs text-white placeholder:text-emerald-200/40 focus:outline-none ${
                       userEmail
-                        ? 'border-emerald-400/30 bg-[#120307]/90 text-emerald-100'
-                        : 'border-red-400/20 bg-[#120307]/90 focus:border-red-400/60'
+                        ? 'border-emerald-400/30 bg-[#05140c]/90 text-emerald-100'
+                        : 'border-emerald-400/20 bg-[#05140c]/90 focus:border-emerald-400/60'
                     }`}
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 flex items-center justify-between text-[11px] font-semibold text-rose-100">
+                  <label className="mb-1 flex items-center justify-between text-[11px] font-semibold text-emerald-100">
                     <span className="inline-flex items-center gap-1">
-                      <Phone className="h-3 w-3 text-red-400" />
+                      <Phone className="h-3 w-3 text-emerald-400" />
                       Phone Number
                     </span>
-                    <span className="text-[10px] font-normal text-rose-200/70">Optional</span>
+                    <span className="text-[10px] font-normal text-emerald-200/70">Optional</span>
                   </label>
                   <input
                     type="tel"
                     value={phoneInput}
                     onChange={(e) => setPhoneInput(e.target.value.slice(0, 30))}
                     placeholder="Optional — e.g. +94 77 123 4567"
-                    className="w-full rounded-xl border border-red-400/20 bg-[#120307]/90 px-3 py-2 text-xs text-white placeholder:text-rose-200/40 focus:border-emerald-400/60 focus:outline-none"
+                    className="w-full rounded-xl border border-emerald-400/20 bg-[#05140c]/90 px-3 py-2 text-xs text-white placeholder:text-emerald-200/40 focus:border-emerald-400/60 focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* 30-Minute Rotating Unique Receipt Code Box */}
-              <div className="space-y-2.5 rounded-2xl border border-red-400/35 bg-[#120307]/90 p-3.5">
+              <div className="space-y-2.5 rounded-2xl border border-emerald-400/35 bg-[#05140c]/90 p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-red-300">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
                     Active 30-Min Unique Receipt Code
                   </span>
                   <span
@@ -679,9 +679,9 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
                       codeSyncState === 'submitted'
                         ? 'border border-emerald-400/35 bg-emerald-500/15 text-emerald-200'
                         : codeSyncState === 'recorded'
-                          ? 'border border-red-400/35 bg-red-500/15 text-red-200'
+                          ? 'border border-teal-400/35 bg-teal-500/15 text-teal-200'
                           : codeSyncState === 'syncing'
-                            ? 'border border-red-400/20 bg-[#19050a] text-rose-200'
+                            ? 'border border-emerald-400/20 bg-[#071a10] text-emerald-200'
                             : 'border border-amber-400/30 bg-amber-500/10 text-amber-200'
                     }`}
                   >
@@ -709,14 +709,14 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 rounded-xl border border-red-400/30 bg-red-950/35 px-3.5 py-2.5">
-                  <code className="font-mono text-base font-black tracking-widest text-red-200 sm:text-lg">
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-400/30 bg-emerald-950/35 px-3.5 py-2.5">
+                  <code className="font-mono text-base font-black tracking-widest text-emerald-200 sm:text-lg">
                     {receiptCode || 'NWC-••••-••••-••'}
                   </code>
                   <button
                     type="button"
                     onClick={() => void handleCopyCode()}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-red-400/40 bg-red-500/18 px-2.5 py-1.5 text-[11px] font-bold text-red-100 transition hover:bg-red-500/30"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-emerald-400/40 bg-emerald-500/18 px-2.5 py-1.5 text-[11px] font-bold text-emerald-100 transition hover:bg-emerald-500/30"
                   >
                     {copiedCode ? (
                       <>
@@ -766,14 +766,14 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
 
-                <div className="flex items-center justify-between gap-2 text-[10px] text-rose-200/70">
+                <div className="flex items-center justify-between gap-2 text-[10px] text-emerald-200/70">
                   <span>
                     Opens WhatsApp (+94 78 437 4948) with your country, total, email, phone &amp; unique code pre-filled.
                   </span>
                   <button
                     type="button"
                     onClick={() => void handleCopyWhatsAppMessage()}
-                    className="shrink-0 font-semibold text-red-300 underline-offset-2 hover:underline"
+                    className="shrink-0 font-semibold text-emerald-300 underline-offset-2 hover:underline"
                   >
                     {copiedMessage ? 'Message Copied!' : 'Copy Text'}
                   </button>
@@ -782,51 +782,51 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
             </div>
           ) : paymentTab === 'payhere' ? (
             /* PayHere Checkout Panel (preserved intact) */
-            <div className="space-y-3.5 rounded-2xl border border-red-400/28 bg-[#1c040a]/85 p-4">
+            <div className="space-y-3.5 rounded-2xl border border-emerald-400/28 bg-[#081d12]/85 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <CreditCard className="h-4 w-4 text-red-300" />
+                  <CreditCard className="h-4 w-4 text-emerald-300" />
                   <span className="text-xs font-bold uppercase tracking-wider text-white">
                     PayHere Checkout
                   </span>
                 </div>
-                <span className="rounded-md border border-red-400/20 bg-[#120307]/85 px-2 py-0.5 font-mono text-[10px] text-rose-200/70">
+                <span className="rounded-md border border-emerald-400/20 bg-[#05140c]/85 px-2 py-0.5 font-mono text-[10px] text-emerald-200/70">
                   {PAYHERE_CONFIG.sandbox ? 'SANDBOX' : 'LIVE'} · ID {PAYHERE_CONFIG.merchantId}
                 </span>
               </div>
 
               {/* Transparent Pass-Through Fee Breakdown */}
-              <div className="space-y-1.5 rounded-xl border border-red-500/18 bg-[#120307]/85 p-3 text-xs">
-                <div className="flex items-center justify-between text-rose-100">
+              <div className="space-y-1.5 rounded-xl border border-emerald-500/18 bg-[#05140c]/85 p-3 text-xs">
+                <div className="flex items-center justify-between text-emerald-100">
                   <span>Rs. 500 Pro / VIP Base Plan (30 Days)</span>
                   <span className="font-mono font-semibold text-white">
                     LKR {pricing.baseLkr.toFixed(2)}
                     {!priceInfo.isSriLanka && (
-                      <span className="ml-1.5 text-[11px] text-rose-200/70">
+                      <span className="ml-1.5 text-[11px] text-emerald-200/70">
                         (≈ {pricing.formattedLocalBase})
                       </span>
                     )}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-rose-200/70">
+                <div className="flex items-center justify-between text-emerald-200/70">
                   <span>Gateway Convenience Fee ({pricing.feeRatePercent}%)</span>
-                  <span className="font-mono text-rose-100">
+                  <span className="font-mono text-emerald-100">
                     LKR {pricing.feeLkr.toFixed(2)}
                     {!priceInfo.isSriLanka && (
-                      <span className="ml-1.5 text-[11px] text-rose-200/55">
+                      <span className="ml-1.5 text-[11px] text-emerald-200/55">
                         (≈ {pricing.formattedLocalFee})
                       </span>
                     )}
                   </span>
                 </div>
-                <div className="flex items-center justify-between border-t border-red-500/20 pt-2 text-sm font-extrabold text-white">
+                <div className="flex items-center justify-between border-t border-emerald-500/20 pt-2 text-sm font-extrabold text-white">
                   <span>Total Charged via PayHere</span>
-                  <span className="font-mono text-red-300">
+                  <span className="font-mono text-emerald-300">
                     {pricing.formattedChargeTotal}
                   </span>
                 </div>
                 {!priceInfo.isSriLanka && pricing.isChargedInLkr && (
-                  <p className="text-[11px] text-rose-200/70">
+                  <p className="text-[11px] text-emerald-200/70">
                     Approx. {pricing.formattedLocalTotal} in {priceInfo.currencyCode} · Billed in LKR via PayHere.
                   </p>
                 )}
@@ -834,7 +834,7 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
 
               {!userEmail && (
                 <div>
-                  <label className="mb-1 block text-[11px] font-medium text-rose-200/70">
+                  <label className="mb-1 block text-[11px] font-medium text-emerald-200/70">
                     Receipt Email Address
                   </label>
                   <input
@@ -842,17 +842,17 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
                     value={receiptEmailInput}
                     onChange={(e) => setReceiptEmailInput(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-red-400/20 bg-[#120307]/90 px-3 py-2 text-xs text-white placeholder:text-rose-200/40 focus:border-red-400/60 focus:outline-none"
+                    className="w-full rounded-xl border border-emerald-400/20 bg-[#05140c]/90 px-3 py-2 text-xs text-white placeholder:text-emerald-200/40 focus:border-emerald-400/60 focus:outline-none"
                   />
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold text-rose-200/70">
+              <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold text-emerald-200/70">
                 {['Visa', 'Mastercard', 'Amex', 'FriMi', 'eZ Cash', 'mCash', 'Genie', 'HelaPay'].map(
                   (methodLabel) => (
                     <span
                       key={methodLabel}
-                      className="rounded-md border border-red-400/18 bg-[#120307]/80 px-2 py-0.5 text-rose-100"
+                      className="rounded-md border border-emerald-400/18 bg-[#05140c]/80 px-2 py-0.5 text-emerald-100"
                     >
                       {methodLabel}
                     </span>
@@ -868,7 +868,7 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
               )}
 
               {paymentError && (
-                <p className="rounded-xl border border-red-500/45 bg-red-500/12 px-3 py-2 text-xs text-red-200">
+                <p className="rounded-xl border border-amber-500/45 bg-amber-500/12 px-3 py-2 text-xs text-amber-200">
                   {paymentError}
                 </p>
               )}
@@ -878,7 +878,7 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
                   type="button"
                   onClick={() => void handleStartPayHerePayment()}
                   disabled={isBusy}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 via-red-500 to-rose-500 px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_0_26px_rgba(239,68,68,0.45)] transition hover:brightness-110 disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_0_26px_rgba(16,185,129,0.4)] transition hover:brightness-110 disabled:opacity-60"
                 >
                   {isActivatingPro ? (
                     <>
@@ -904,47 +904,47 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
                     onClose();
                     onOpenAuth?.();
                   }}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 via-red-500 to-rose-500 px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_0_26px_rgba(239,68,68,0.45)] transition hover:brightness-110"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_0_26px_rgba(16,185,129,0.4)] transition hover:brightness-110"
                 >
                   <ShieldCheck className="h-4 w-4" />
                   Sign In to Pay {pricing.formattedChargeTotal} via PayHere
                 </button>
               )}
 
-              <div className="flex items-center justify-center gap-1.5 text-[10px] text-rose-200/60">
+              <div className="flex items-center justify-center gap-1.5 text-[10px] text-emerald-200/60">
                 <Lock className="h-3 w-3" />
                 Secure PayHere Checkout · Instant Pro unlock &amp; receipt · No card data stored here
               </div>
             </div>
           ) : (
             /* AirPay Payment Gateway Hook (Ready for Post-O/L Wiring) + Local Dev VIP Preview Toggle */
-            <div className="space-y-3.5 rounded-2xl border border-rose-400/35 bg-[#1c040a]/85 p-4">
+            <div className="space-y-3.5 rounded-2xl border border-teal-400/35 bg-[#081d12]/85 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Zap className="h-4 w-4 text-rose-300" />
+                  <Zap className="h-4 w-4 text-teal-300" />
                   <span className="text-xs font-bold uppercase tracking-wider text-white">
                     AirPay Gateway · Rs. 500 VIP
                   </span>
                 </div>
-                <span className="rounded-md border border-rose-400/35 bg-rose-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-rose-200">
+                <span className="rounded-md border border-teal-400/35 bg-teal-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-teal-200">
                   {AIRPAY_GATEWAY_CONFIG.enabled ? 'LIVE' : 'POST-O/L HOOK READY'}
                 </span>
               </div>
 
-              <div className="space-y-1.5 rounded-xl border border-red-500/18 bg-[#120307]/85 p-3 text-xs">
-                <div className="flex items-center justify-between text-rose-100">
+              <div className="space-y-1.5 rounded-xl border border-emerald-500/18 bg-[#05140c]/85 p-3 text-xs">
+                <div className="flex items-center justify-between text-emerald-100">
                   <span>Package</span>
                   <span className="font-semibold text-white">
                     {AIRPAY_GATEWAY_CONFIG.packageTitle}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-rose-100">
+                <div className="flex items-center justify-between text-emerald-100">
                   <span>Price &amp; Duration</span>
-                  <span className="font-mono font-bold text-red-300">
+                  <span className="font-mono font-bold text-emerald-300">
                     Rs. {AIRPAY_GATEWAY_CONFIG.amountLkr} / {AIRPAY_GATEWAY_CONFIG.durationDays} Days
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-rose-200/70">
+                <div className="flex items-center justify-between text-emerald-200/70">
                   <span>Firebase Pro Sync Hook</span>
                   <span className="font-mono text-[11px] text-emerald-300">
                     {isSignedIn ? `Ready (isPro · ${userUid?.slice(0, 8)}…)` : 'Sign in for cloud sync'}
@@ -953,8 +953,8 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
               </div>
 
               {airPayNotice && (
-                <div className="flex items-start gap-2 rounded-xl border border-red-400/35 bg-red-500/12 px-3 py-2 text-xs text-rose-100">
-                  <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-300" />
+                <div className="flex items-start gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/12 px-3 py-2 text-xs text-emerald-100">
+                  <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-300" />
                   <span>{airPayNotice}</span>
                 </div>
               )}
@@ -970,19 +970,19 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
                     `AirPay checkout draft prepared (${draft.orderId} · LKR ${draft.amountLkr}). Live AirPay merchant credentials & endpoint will be connected post-O/L in AIRPAY_GATEWAY_CONFIG — you can also use WhatsApp, PayHere, or a Redeem Code today.`
                   );
                 }}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 via-rose-500 to-amber-500 px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_0_24px_rgba(244,63,94,0.45)] transition hover:brightness-110"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-500 to-lime-500 px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_0_24px_rgba(16,185,129,0.38)] transition hover:brightness-110"
               >
                 <Zap className="h-4 w-4" />
                 <span>Pay Rs. 500 via AirPay (Post-O/L Hook)</span>
               </button>
 
               {onToggleDevVipPreview && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-500/18 bg-[#120307]/80 px-3 py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/18 bg-[#05140c]/80 px-3 py-2.5">
                   <div className="min-w-0">
                     <p className="text-[11px] font-bold text-white">
                       Local / Dev VIP Preview Toggle
                     </p>
-                    <p className="text-[10px] text-rose-200/70">
+                    <p className="text-[10px] text-emerald-200/70">
                       Test unlocked Movies, Cartoons &amp; Books locally before AirPay goes live
                     </p>
                   </div>
@@ -995,7 +995,7 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
                     className={`shrink-0 rounded-lg border px-3 py-1.5 text-[11px] font-bold transition ${
                       isDevVipPreview
                         ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30'
-                        : 'border-red-400/45 bg-red-500/18 text-red-200 hover:bg-red-500/28'
+                        : 'border-teal-400/45 bg-teal-500/18 text-teal-200 hover:bg-teal-500/28'
                     }`}
                   >
                     {isDevVipPreview ? 'Disable Dev VIP' : 'Enable Dev VIP'}
@@ -1008,13 +1008,13 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
           {/* Redeem Code Section — kept completely intact and unchanged */}
           <form
             onSubmit={handleRedeemSubmit}
-            className="rounded-2xl border border-red-400/30 bg-red-950/25 p-4"
+            className="rounded-2xl border border-emerald-400/30 bg-emerald-950/25 p-4"
           >
-            <div className="flex items-center gap-2 text-xs font-bold text-red-200">
-              <Gift className="h-4 w-4 text-red-400" />
+            <div className="flex items-center gap-2 text-xs font-bold text-emerald-200">
+              <Gift className="h-4 w-4 text-emerald-400" />
               Have a Redeem Code?
             </div>
-            <p className="mt-0.5 text-[11px] text-rose-200/70">
+            <p className="mt-0.5 text-[11px] text-emerald-200/70">
               Enter your Neon Pro promo code below to unlock 30 days instantly for free.
             </p>
             <div className="mt-3 flex gap-2">
@@ -1026,18 +1026,18 @@ export const UpgradeProModal: React.FC<UpgradeProModalProps> = ({
                   if (redeemError) setRedeemError(null);
                 }}
                 placeholder="Enter redeem code..."
-                className="flex-1 rounded-xl border border-red-400/30 bg-[#120307]/90 px-3 py-2 font-mono text-xs text-white placeholder:text-rose-200/40 focus:border-red-400 focus:outline-none"
+                className="flex-1 rounded-xl border border-emerald-400/30 bg-[#05140c]/90 px-3 py-2 font-mono text-xs text-white placeholder:text-emerald-200/40 focus:border-emerald-400 focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={isBusy}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 px-4 py-2 text-xs font-extrabold text-white shadow-[0_0_18px_rgba(239,68,68,0.4)] transition hover:brightness-110 disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 px-4 py-2 text-xs font-extrabold text-white shadow-[0_0_18px_rgba(16,185,129,0.4)] transition hover:brightness-110 disabled:opacity-60"
               >
                 {isRedeeming ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : 'Redeem'}
               </button>
             </div>
             {redeemError && (
-              <p className="mt-2 rounded-xl border border-red-500/40 bg-red-500/12 px-3 py-1.5 text-xs text-red-200">
+              <p className="mt-2 rounded-xl border border-amber-500/40 bg-amber-500/12 px-3 py-1.5 text-xs text-amber-200">
                 {redeemError}
               </p>
             )}

@@ -389,16 +389,16 @@ export const NativeMoviePlayer: React.FC<NativeMoviePlayerProps> = React.memo(
     return (
       <div className="space-y-3">
         {/* Source Switcher & Ad-Free Direct Playback Header */}
-        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-red-400/20 bg-[#19050a]/88 p-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-emerald-400/20 bg-[#071a10]/88 p-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-500/20 text-red-400">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
               <Film className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
               <h2 className="truncate text-sm font-bold text-white">
                 Ad-Free Native Cinema Player
               </h2>
-              <p className="truncate text-xs text-rose-200/70">
+              <p className="truncate text-xs text-emerald-200/70">
                 Direct {activeSource?.format === 'hls' ? 'HLS (.m3u8)' : 'MP4'} playback · Zero
                 pop-up ads or third-party embed walls
               </p>
@@ -419,13 +419,13 @@ export const NativeMoviePlayer: React.FC<NativeMoviePlayerProps> = React.memo(
                     }}
                     className={`inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold transition-colors whitespace-nowrap ${
                       isActive
-                        ? 'bg-red-600 text-white shadow-[0_0_16px_-4px_rgba(239,68,68,0.85)]'
-                        : 'border border-red-400/20 bg-[#24060d]/80 text-rose-100 hover:border-red-400/50 hover:text-white'
+                        ? 'bg-emerald-600 text-white shadow-[0_0_16px_-4px_rgba(16,185,129,0.75)]'
+                        : 'border border-emerald-400/20 bg-[#0b2417]/80 text-emerald-100 hover:border-emerald-400/50 hover:text-white'
                     }`}
                   >
                     <span>{src.label}</span>
                     {src.qualityLabel && (
-                      <span className={isActive ? 'text-rose-100' : 'text-rose-200/65'}>
+                      <span className={isActive ? 'text-emerald-100' : 'text-emerald-200/65'}>
                         · {src.qualityLabel}
                       </span>
                     )}
@@ -439,20 +439,20 @@ export const NativeMoviePlayer: React.FC<NativeMoviePlayerProps> = React.memo(
                 setErrorMessage(null);
                 setReloadNonce((n) => n + 1);
               }}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-red-400/20 bg-[#24060d]/80 px-3 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/50 hover:text-white whitespace-nowrap"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-emerald-400/20 bg-[#0b2417]/80 px-3 text-xs font-semibold text-emerald-100 transition-colors hover:border-emerald-400/50 hover:text-white whitespace-nowrap"
             >
-              <RefreshCw className="h-3.5 w-3.5 text-red-300" aria-hidden="true" />
+              <RefreshCw className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
               <span>Reload</span>
             </button>
           </div>
         </div>
 
-        {/* Dark Crimson Native HTML5 / HLS Video Stage */}
+        {/* Dark Botanical Native HTML5 / HLS Video Stage */}
         <div
           ref={containerRef}
           tabIndex={0}
           onKeyDown={handleKeyDown}
-          className="overflow-hidden rounded-3xl border border-red-400/35 bg-[#120206] shadow-[0_24px_64px_-22px_rgba(239,68,68,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+          className="overflow-hidden rounded-3xl border border-emerald-400/35 bg-[#05110a] shadow-[0_24px_64px_-22px_rgba(16,185,129,0.38)] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
         >
           <div className="relative aspect-video w-full bg-black">
             <video
@@ -504,11 +504,11 @@ export const NativeMoviePlayer: React.FC<NativeMoviePlayerProps> = React.memo(
                 aria-label={`Play ${title}`}
                 className="absolute inset-0 flex flex-col items-center justify-center bg-black/35 transition-colors hover:bg-black/25"
               >
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-red-600 text-white shadow-[0_0_36px_rgba(239,68,68,0.85)] transition-transform duration-200 hover:scale-105">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-600 text-white shadow-[0_0_36px_rgba(16,185,129,0.75)] transition-transform duration-200 hover:scale-105">
                   <Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" />
                 </span>
                 {!hasStarted && (
-                  <span className="mt-3 rounded-xl bg-[#120206]/85 px-3.5 py-1.5 text-xs font-semibold text-white">
+                  <span className="mt-3 rounded-xl bg-[#05110a]/85 px-3.5 py-1.5 text-xs font-semibold text-white">
                     Click to play {title}
                   </span>
                 )}
@@ -518,8 +518,8 @@ export const NativeMoviePlayer: React.FC<NativeMoviePlayerProps> = React.memo(
             {/* Buffering Spinner */}
             {isBuffering && !errorMessage && (
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/40">
-                <div className="inline-flex items-center gap-2.5 rounded-2xl border border-red-400/35 bg-[#19050a]/92 px-4 py-2.5 text-xs font-semibold text-red-200 shadow-xl">
-                  <RefreshCw className="h-4 w-4 animate-spin text-red-400" aria-hidden="true" />
+                <div className="inline-flex items-center gap-2.5 rounded-2xl border border-emerald-400/35 bg-[#071a10]/92 px-4 py-2.5 text-xs font-semibold text-emerald-200 shadow-xl">
+                  <RefreshCw className="h-4 w-4 animate-spin text-emerald-400" aria-hidden="true" />
                   <span>Buffering stream…</span>
                 </div>
               </div>
@@ -527,8 +527,8 @@ export const NativeMoviePlayer: React.FC<NativeMoviePlayerProps> = React.memo(
 
             {/* Error Overlay */}
             {errorMessage && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#120206]/92 p-6 text-center">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-rose-400/35 bg-rose-500/15 text-rose-300">
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#05110a]/92 p-6 text-center">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-400/35 bg-amber-500/15 text-amber-300">
                   <AlertTriangle className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <p className="mt-3 max-w-md text-sm font-semibold text-white">{errorMessage}</p>
@@ -538,7 +538,7 @@ export const NativeMoviePlayer: React.FC<NativeMoviePlayerProps> = React.memo(
                     setErrorMessage(null);
                     setReloadNonce((n) => n + 1);
                   }}
-                  className="mt-4 inline-flex h-10 items-center gap-2 rounded-xl bg-red-600 px-4 text-xs font-bold text-white hover:bg-red-500"
+                  className="mt-4 inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-600 px-4 text-xs font-bold text-white hover:bg-emerald-500"
                 >
                   <RefreshCw className="h-4 w-4" aria-hidden="true" />
                   <span>Retry Direct Stream</span>
@@ -547,23 +547,23 @@ export const NativeMoviePlayer: React.FC<NativeMoviePlayerProps> = React.memo(
             )}
           </div>
 
-          {/* Custom Dark-Crimson Controls Deck */}
-          <div className="space-y-3 border-t border-red-400/15 bg-[#19050a]/95 px-4 py-3.5 sm:px-5">
+          {/* Custom Dark-Botanical Controls Deck */}
+          <div className="space-y-3 border-t border-emerald-400/15 bg-[#071a10]/95 px-4 py-3.5 sm:px-5">
             {/* Seek Timeline Bar */}
             <div className="flex items-center gap-3">
-              <span className="w-12 shrink-0 text-right text-[11px] font-semibold text-rose-100 tabular-nums">
+              <span className="w-12 shrink-0 text-right text-[11px] font-semibold text-emerald-100 tabular-nums">
                 {formatClockTime(currentTime)}
               </span>
 
               <div className="relative flex flex-1 items-center">
-                <div className="pointer-events-none h-1.5 w-full overflow-hidden rounded-full bg-red-400/15">
+                <div className="pointer-events-none h-1.5 w-full overflow-hidden rounded-full bg-emerald-400/15">
                   <div
-                    className="h-full bg-red-400/30 transition-all"
+                    className="h-full bg-emerald-400/30 transition-all"
                     style={{ width: `${bufferedPercent}%` }}
                   />
                 </div>
                 <div
-                  className="pointer-events-none absolute top-1/2 left-0 h-1.5 -translate-y-1/2 rounded-full bg-red-500 shadow-[0_0_12px_rgba(239,68,68,0.85)]"
+                  className="pointer-events-none absolute top-1/2 left-0 h-1.5 -translate-y-1/2 rounded-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.75)]"
                   style={{ width: `${progressPercent}%` }}
                 />
                 <input
@@ -583,7 +583,7 @@ export const NativeMoviePlayer: React.FC<NativeMoviePlayerProps> = React.memo(
                 />
               </div>
 
-              <span className="w-12 shrink-0 text-[11px] font-medium text-rose-200/70 tabular-nums">
+              <span className="w-12 shrink-0 text-[11px] font-medium text-emerald-200/70 tabular-nums">
                 {duration > 0 ? formatClockTime(duration) : '--:--'}
               </span>
             </div>
@@ -596,7 +596,7 @@ export const NativeMoviePlayer: React.FC<NativeMoviePlayerProps> = React.memo(
                   type="button"
                   onClick={() => void handleTogglePlay()}
                   aria-label={isPlaying ? 'Pause movie' : 'Play movie'}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-red-600 px-3.5 text-xs font-bold text-white transition-colors hover:bg-red-500 whitespace-nowrap"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 text-xs font-bold text-white transition-colors hover:bg-emerald-500 whitespace-nowrap"
                 >
                   {isPlaying ? (
                     <>
@@ -616,9 +616,9 @@ export const NativeMoviePlayer: React.FC<NativeMoviePlayerProps> = React.memo(
                   onClick={() => handleSkip(-10)}
                   aria-label="Rewind 10 seconds"
                   title="Rewind 10s"
-                  className="inline-flex h-9 items-center gap-1 rounded-xl border border-red-400/20 bg-[#24060d]/80 px-2.5 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/50 hover:text-white"
+                  className="inline-flex h-9 items-center gap-1 rounded-xl border border-emerald-400/20 bg-[#0b2417]/80 px-2.5 text-xs font-semibold text-emerald-100 transition-colors hover:border-emerald-400/50 hover:text-white"
                 >
-                  <Rewind className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
+                  <Rewind className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                   <span className="hidden sm:inline tabular-nums">10s</span>
                 </button>
 
@@ -627,9 +627,9 @@ export const NativeMoviePlayer: React.FC<NativeMoviePlayerProps> = React.memo(
                   onClick={() => handleSkip(10)}
                   aria-label="Forward 10 seconds"
                   title="Forward 10s"
-                  className="inline-flex h-9 items-center gap-1 rounded-xl border border-red-400/20 bg-[#24060d]/80 px-2.5 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/50 hover:text-white"
+                  className="inline-flex h-9 items-center gap-1 rounded-xl border border-emerald-400/20 bg-[#0b2417]/80 px-2.5 text-xs font-semibold text-emerald-100 transition-colors hover:border-emerald-400/50 hover:text-white"
                 >
-                  <FastForward className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
+                  <FastForward className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                   <span className="hidden sm:inline tabular-nums">10s</span>
                 </button>
 
@@ -640,13 +640,13 @@ export const NativeMoviePlayer: React.FC<NativeMoviePlayerProps> = React.memo(
                   className={`inline-flex h-9 items-center justify-center rounded-xl border px-2.5 text-xs font-semibold transition-colors ${
                     isMuted
                       ? 'border-amber-400/45 bg-amber-500/18 text-amber-200'
-                      : 'border-red-400/20 bg-[#24060d]/80 text-rose-100 hover:border-red-400/50 hover:text-white'
+                      : 'border-emerald-400/20 bg-[#0b2417]/80 text-emerald-100 hover:border-emerald-400/50 hover:text-white'
                   }`}
                 >
                   {isMuted || volume === 0 ? (
                     <VolumeX className="h-4 w-4" aria-hidden="true" />
                   ) : (
-                    <Volume2 className="h-4 w-4 text-red-400" aria-hidden="true" />
+                    <Volume2 className="h-4 w-4 text-emerald-400" aria-hidden="true" />
                   )}
                 </button>
 
@@ -658,7 +658,7 @@ export const NativeMoviePlayer: React.FC<NativeMoviePlayerProps> = React.memo(
                   value={isMuted ? 0 : volume}
                   onChange={(e) => handleVolumeChange(Number(e.target.value))}
                   aria-label="Audio volume"
-                  className="hidden h-1.5 w-20 cursor-pointer accent-red-500 sm:block"
+                  className="hidden h-1.5 w-20 cursor-pointer accent-emerald-500 sm:block"
                 />
               </div>
 
@@ -669,7 +669,7 @@ export const NativeMoviePlayer: React.FC<NativeMoviePlayerProps> = React.memo(
                   onClick={handleCycleSpeed}
                   aria-label={`Playback speed ${playbackRate}x`}
                   title="Change playback speed"
-                  className="inline-flex h-9 items-center rounded-xl border border-red-400/20 bg-[#24060d]/80 px-3 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/50 hover:text-white tabular-nums whitespace-nowrap"
+                  className="inline-flex h-9 items-center rounded-xl border border-emerald-400/20 bg-[#0b2417]/80 px-3 text-xs font-semibold text-emerald-100 transition-colors hover:border-emerald-400/50 hover:text-white tabular-nums whitespace-nowrap"
                 >
                   {playbackRate}x
                 </button>
@@ -682,8 +682,8 @@ export const NativeMoviePlayer: React.FC<NativeMoviePlayerProps> = React.memo(
                     aria-pressed={captionsEnabled}
                     className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors whitespace-nowrap ${
                       captionsEnabled
-                        ? 'border-red-400/60 bg-red-500/25 text-red-100'
-                        : 'border-red-400/20 bg-[#24060d]/80 text-rose-200 hover:border-red-400/50 hover:text-white'
+                        ? 'border-emerald-400/60 bg-emerald-500/25 text-emerald-100'
+                        : 'border-emerald-400/20 bg-[#0b2417]/80 text-emerald-200 hover:border-emerald-400/50 hover:text-white'
                     }`}
                   >
                     <Captions className="h-4 w-4" aria-hidden="true" />
@@ -695,12 +695,12 @@ export const NativeMoviePlayer: React.FC<NativeMoviePlayerProps> = React.memo(
                   type="button"
                   onClick={() => void handleToggleFullscreen()}
                   aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-red-400/20 bg-[#24060d]/80 px-3 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/50 hover:text-white whitespace-nowrap"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-emerald-400/20 bg-[#0b2417]/80 px-3 text-xs font-semibold text-emerald-100 transition-colors hover:border-emerald-400/50 hover:text-white whitespace-nowrap"
                 >
                   {isFullscreen ? (
-                    <Minimize className="h-4 w-4 text-red-400" aria-hidden="true" />
+                    <Minimize className="h-4 w-4 text-emerald-400" aria-hidden="true" />
                   ) : (
-                    <Maximize className="h-4 w-4 text-red-400" aria-hidden="true" />
+                    <Maximize className="h-4 w-4 text-emerald-400" aria-hidden="true" />
                   )}
                   <span className="hidden sm:inline">
                     {isFullscreen ? 'Exit Full' : 'Fullscreen'}

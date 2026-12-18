@@ -93,11 +93,11 @@ export const CyberpunkCanvasBackdrop: React.FC<CyberpunkCanvasBackdropProps> = (
       const { primaryRgb, secondaryRgb, glowRgb } = paletteRef.current;
       ctx.clearRect(0, 0, width, height);
 
-      // Base deep crimson obsidian backdrop
-      ctx.fillStyle = '#120206';
+      // Base deep forest botanical backdrop
+      ctx.fillStyle = '#05110a';
       ctx.fillRect(0, 0, width, height);
 
-      // Subtle parallax neon atmospheric bloom
+      // Subtle parallax atmospheric bloom
       const px = (pointerRef.current.x - 0.5) * 44;
       const py = (pointerRef.current.y - 0.5) * 28;
 
@@ -111,7 +111,7 @@ export const CyberpunkCanvasBackdrop: React.FC<CyberpunkCanvasBackdropProps> = (
       );
       topBloom.addColorStop(0, `rgba(${primaryRgb}, ${0.18 * intensity})`);
       topBloom.addColorStop(0.5, `rgba(${primaryRgb}, ${0.05 * intensity})`);
-      topBloom.addColorStop(1, 'rgba(18, 2, 6, 0)');
+      topBloom.addColorStop(1, 'rgba(5, 17, 10, 0)');
       ctx.fillStyle = topBloom;
       ctx.fillRect(0, 0, width, height);
 
@@ -125,7 +125,7 @@ export const CyberpunkCanvasBackdrop: React.FC<CyberpunkCanvasBackdropProps> = (
       );
       rightBloom.addColorStop(0, `rgba(${secondaryRgb}, ${0.15 * intensity})`);
       rightBloom.addColorStop(0.55, `rgba(${secondaryRgb}, ${0.04 * intensity})`);
-      rightBloom.addColorStop(1, 'rgba(18, 2, 6, 0)');
+      rightBloom.addColorStop(1, 'rgba(5, 17, 10, 0)');
       ctx.fillStyle = rightBloom;
       ctx.fillRect(0, 0, width, height);
 

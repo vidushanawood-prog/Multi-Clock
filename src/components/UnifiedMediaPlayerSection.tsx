@@ -280,9 +280,9 @@ export const UnifiedMediaPlayerSection: React.FC<UnifiedMediaPlayerSectionProps>
   return (
     <div className="space-y-3.5">
       {/* Unified Source / Multi-Server Mirror Switcher + Popup Shield + Reload + Open in New Tab Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-red-400/20 bg-[#19050a]/88 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-emerald-400/20 bg-[#071a10]/88 px-4 py-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-rose-200/75">Stream Source:</span>
+          <span className="text-xs font-semibold text-emerald-200/75">Stream Source:</span>
 
           {resolvedSources.length > 0 && (
             <button
@@ -291,7 +291,7 @@ export const UnifiedMediaPlayerSection: React.FC<UnifiedMediaPlayerSectionProps>
               className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors whitespace-nowrap ${
                 activeTab === 'native'
                   ? 'border-emerald-400 bg-emerald-500/20 text-white'
-                  : 'border-red-400/20 bg-[#24060d]/70 text-rose-100 hover:border-emerald-400/45 hover:text-white'
+                  : 'border-emerald-400/20 bg-[#0b2417]/70 text-emerald-100 hover:border-emerald-400/45 hover:text-white'
               }`}
             >
               <Play className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
@@ -300,7 +300,7 @@ export const UnifiedMediaPlayerSection: React.FC<UnifiedMediaPlayerSectionProps>
           )}
 
           {isResolvingDirect && resolvedSources.length === 0 && (
-            <span className="inline-flex h-8 items-center gap-1.5 px-2 text-xs text-red-300 whitespace-nowrap">
+            <span className="inline-flex h-8 items-center gap-1.5 px-2 text-xs text-emerald-300 whitespace-nowrap">
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
               <span>Checking Direct HD…</span>
             </span>
@@ -313,7 +313,7 @@ export const UnifiedMediaPlayerSection: React.FC<UnifiedMediaPlayerSectionProps>
               className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors whitespace-nowrap ${
                 activeTab === 'direct-html5'
                   ? 'border-emerald-400 bg-emerald-500/20 text-white'
-                  : 'border-red-400/20 bg-[#24060d]/70 text-rose-100 hover:border-emerald-400/45 hover:text-white'
+                  : 'border-emerald-400/20 bg-[#0b2417]/70 text-emerald-100 hover:border-emerald-400/45 hover:text-white'
               }`}
             >
               <Video className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
@@ -327,11 +327,11 @@ export const UnifiedMediaPlayerSection: React.FC<UnifiedMediaPlayerSectionProps>
               onClick={() => setActiveTab('archive-embed')}
               className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors whitespace-nowrap ${
                 activeTab === 'archive-embed'
-                  ? 'border-red-400 bg-red-500/25 text-white'
-                  : 'border-red-400/20 bg-[#24060d]/70 text-rose-100 hover:border-red-400/50 hover:text-white'
+                  ? 'border-emerald-400 bg-emerald-500/25 text-white'
+                  : 'border-emerald-400/20 bg-[#0b2417]/70 text-emerald-100 hover:border-emerald-400/50 hover:text-white'
               }`}
             >
-              <Film className="h-3.5 w-3.5 text-red-300" aria-hidden="true" />
+              <Film className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
               <span>Archive Embed</span>
             </button>
           )}
@@ -343,11 +343,11 @@ export const UnifiedMediaPlayerSection: React.FC<UnifiedMediaPlayerSectionProps>
               onClick={() => setActiveTab(mirror.id)}
               className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors whitespace-nowrap ${
                 activeTab === mirror.id
-                  ? 'border-rose-400 bg-rose-500/25 text-white'
-                  : 'border-red-400/20 bg-[#24060d]/70 text-rose-100 hover:border-rose-400/50 hover:text-white'
+                  ? 'border-teal-400 bg-teal-500/25 text-white'
+                  : 'border-emerald-400/20 bg-[#0b2417]/70 text-emerald-100 hover:border-teal-400/50 hover:text-white'
               }`}
             >
-              <Server className="h-3.5 w-3.5 text-rose-300" aria-hidden="true" />
+              <Server className="h-3.5 w-3.5 text-teal-300" aria-hidden="true" />
               <span>{mirror.label}</span>
             </button>
           ))}
@@ -358,11 +358,11 @@ export const UnifiedMediaPlayerSection: React.FC<UnifiedMediaPlayerSectionProps>
               onClick={() => setActiveTab('youtube-embed')}
               className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors whitespace-nowrap ${
                 activeTab === 'youtube-embed'
-                  ? 'border-red-400 bg-red-600/25 text-white'
-                  : 'border-red-400/20 bg-[#24060d]/70 text-rose-100 hover:border-red-400/50 hover:text-white'
+                  ? 'border-emerald-400 bg-emerald-600/25 text-white'
+                  : 'border-emerald-400/20 bg-[#0b2417]/70 text-emerald-100 hover:border-emerald-400/50 hover:text-white'
               }`}
             >
-              <Tv className="h-3.5 w-3.5 text-red-300" aria-hidden="true" />
+              <Tv className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
               <span>YouTube Embed</span>
             </button>
           )}
@@ -388,7 +388,7 @@ export const UnifiedMediaPlayerSection: React.FC<UnifiedMediaPlayerSectionProps>
             <button
               type="button"
               onClick={() => void handleToggleStageFullscreen()}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-red-400/20 bg-[#24060d]/80 px-3 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/55 hover:text-white whitespace-nowrap"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-emerald-400/20 bg-[#0b2417]/80 px-3 text-xs font-semibold text-emerald-100 transition-colors hover:border-emerald-400/55 hover:text-white whitespace-nowrap"
             >
               <span>{isStageFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}</span>
             </button>
@@ -400,9 +400,9 @@ export const UnifiedMediaPlayerSection: React.FC<UnifiedMediaPlayerSectionProps>
               setDirectVideoError(false);
               setReloadNonce((n) => n + 1);
             }}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-red-400/20 bg-[#24060d]/80 px-3 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/55 hover:text-white whitespace-nowrap"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-emerald-400/20 bg-[#0b2417]/80 px-3 text-xs font-semibold text-emerald-100 transition-colors hover:border-emerald-400/55 hover:text-white whitespace-nowrap"
           >
-            <RefreshCw className="h-3.5 w-3.5 text-red-300" aria-hidden="true" />
+            <RefreshCw className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
             <span>Reload</span>
           </button>
 
@@ -410,7 +410,7 @@ export const UnifiedMediaPlayerSection: React.FC<UnifiedMediaPlayerSectionProps>
             href={openInNewTabUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-red-400/45 bg-red-500/18 px-3.5 text-xs font-bold text-red-100 transition-colors hover:border-red-300/75 hover:bg-red-500/28 hover:text-white whitespace-nowrap"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-emerald-400/45 bg-emerald-500/18 px-3.5 text-xs font-bold text-emerald-100 transition-colors hover:border-emerald-300/75 hover:bg-emerald-500/28 hover:text-white whitespace-nowrap"
           >
             <span>Open in New Tab</span>
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -429,7 +429,7 @@ export const UnifiedMediaPlayerSection: React.FC<UnifiedMediaPlayerSectionProps>
           autoPlay={autoPlay}
         />
       ) : activeTab === 'direct-html5' && media.directVideoUrl && !directVideoError ? (
-        <div className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-red-400/35 bg-black shadow-[0_24px_64px_-22px_rgba(239,68,68,0.45)]">
+        <div className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-emerald-400/35 bg-black shadow-[0_24px_64px_-22px_rgba(16,185,129,0.38)]">
           <div className="aspect-video w-full bg-black">
             <video
               key={`html5-${media.id}-${reloadNonce}`}
@@ -454,7 +454,7 @@ export const UnifiedMediaPlayerSection: React.FC<UnifiedMediaPlayerSectionProps>
             ref={iframeStageRef}
             onMouseEnter={() => setIsPointerInStage(true)}
             onMouseLeave={() => setIsPointerInStage(false)}
-            className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-red-400/35 bg-black shadow-[0_24px_64px_-22px_rgba(239,68,68,0.45)]"
+            className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-emerald-400/35 bg-black shadow-[0_24px_64px_-22px_rgba(16,185,129,0.38)]"
           >
             <div className="relative aspect-video w-full bg-black">
               <iframe
@@ -487,7 +487,7 @@ export const UnifiedMediaPlayerSection: React.FC<UnifiedMediaPlayerSectionProps>
                 href={openInNewTabUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-bold text-red-300 hover:text-white whitespace-nowrap"
+                className="inline-flex items-center gap-1 font-bold text-emerald-300 hover:text-white whitespace-nowrap"
               >
                 <span>Open in New Tab</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -496,19 +496,19 @@ export const UnifiedMediaPlayerSection: React.FC<UnifiedMediaPlayerSectionProps>
           )}
         </div>
       ) : (
-        <div className="mx-auto flex max-w-5xl flex-col items-center justify-center rounded-3xl border border-red-400/20 bg-[#19050a]/88 px-6 py-14 text-center">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-center rounded-3xl border border-emerald-400/20 bg-[#071a10]/88 px-6 py-14 text-center">
           <AlertCircle className="h-9 w-9 text-amber-300" aria-hidden="true" />
           <p className="mt-3 text-sm font-bold text-white">
             Direct embed restricted by external provider
           </p>
-          <p className="mt-1 max-w-md text-xs text-rose-200/70">
+          <p className="mt-1 max-w-md text-xs text-emerald-200/70">
             Launch this video directly in a new tab for uninterrupted playback.
           </p>
           <a
             href={openInNewTabUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex h-10 items-center gap-2 rounded-xl bg-red-600 px-5 text-xs font-bold text-white hover:bg-red-500"
+            className="mt-4 inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-600 px-5 text-xs font-bold text-white hover:bg-emerald-500"
           >
             <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
             <span>Open in New Tab</span>

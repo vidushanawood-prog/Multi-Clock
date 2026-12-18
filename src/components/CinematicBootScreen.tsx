@@ -136,8 +136,8 @@ export const CinematicBootScreen: React.FC<CinematicBootScreenProps> = ({
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = p.cyan
-          ? `rgba(244, 63, 94, ${p.alpha})`
-          : `rgba(239, 68, 68, ${p.alpha})`;
+          ? `rgba(20, 184, 166, ${p.alpha})`
+          : `rgba(16, 185, 129, ${p.alpha})`;
         ctx.fill();
       }
       if (!prefersReducedMotion) {
@@ -168,7 +168,7 @@ export const CinematicBootScreen: React.FC<CinematicBootScreenProps> = ({
       role="status"
       aria-live="polite"
       aria-label="Initializing Meridian Command Center"
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#140206]/65 px-4 text-slate-100 transition-all duration-500 ease-out ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#05110a]/65 px-4 text-slate-100 transition-all duration-500 ease-out ${
         exiting ? 'scale-105 opacity-0' : 'scale-100 opacity-100'
       }`}
     >
@@ -184,23 +184,23 @@ export const CinematicBootScreen: React.FC<CinematicBootScreenProps> = ({
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage: isAccessGranted
-            ? 'radial-gradient(circle at 50% 44%, rgba(16, 185, 129, 0.2), transparent 58%), radial-gradient(circle at 50% 50%, rgba(239, 68, 68, 0.14), transparent 70%)'
-            : 'radial-gradient(circle at 50% 44%, rgba(239, 68, 68, 0.24), transparent 58%), radial-gradient(circle at 50% 50%, rgba(190, 18, 60, 0.18), transparent 72%)',
+            ? 'radial-gradient(circle at 50% 44%, rgba(16, 185, 129, 0.24), transparent 58%), radial-gradient(circle at 50% 50%, rgba(132, 204, 22, 0.14), transparent 70%)'
+            : 'radial-gradient(circle at 50% 44%, rgba(16, 185, 129, 0.22), transparent 58%), radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.18), transparent 72%)',
         }}
       />
 
       {/* Main Boot Stage */}
       <div className="relative z-10 flex w-full max-w-2xl flex-col items-center">
         {/* Operator Identity Header */}
-        <div className="mb-7 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs text-rose-200/70">
+        <div className="mb-7 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs text-emerald-200/70">
           <span className="inline-flex items-center gap-1.5 font-semibold text-white">
-            <Globe2 className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
+            <Globe2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
             Meridian Command Center
           </span>
-          <span aria-hidden="true" className="text-red-400/40">
+          <span aria-hidden="true" className="text-emerald-400/40">
             ·
           </span>
-          <span className="tabular-clock text-red-300">{operatorEmail}</span>
+          <span className="tabular-clock text-emerald-300">{operatorEmail}</span>
         </div>
 
         {/* Centerpiece Radar & Orbital Progress Ring */}
@@ -216,12 +216,12 @@ export const CinematicBootScreen: React.FC<CinematicBootScreenProps> = ({
               cy="120"
               r="112"
               fill="none"
-              stroke="rgba(244, 63, 94, 0.26)"
+              stroke="rgba(16, 185, 129, 0.26)"
               strokeWidth="1"
               strokeDasharray="4 6"
             />
-            <circle cx="120" cy="8" r="3" fill="#ef4444" />
-            <circle cx="232" cy="120" r="2.2" fill="#fb7185" />
+            <circle cx="120" cy="8" r="3" fill="#10b981" />
+            <circle cx="232" cy="120" r="2.2" fill="#2dd4bf" />
           </svg>
 
           {/* Counter-Rotating Inner Radar Sweep Ring */}
@@ -235,7 +235,7 @@ export const CinematicBootScreen: React.FC<CinematicBootScreenProps> = ({
               cy="120"
               r="98"
               fill="none"
-              stroke="rgba(239, 68, 68, 0.24)"
+              stroke="rgba(20, 184, 166, 0.24)"
               strokeWidth="1.25"
               strokeDasharray="36 22 10 22"
             />
@@ -248,7 +248,7 @@ export const CinematicBootScreen: React.FC<CinematicBootScreenProps> = ({
             style={{
               background: isAccessGranted
                 ? 'conic-gradient(from 0deg, rgba(52, 211, 153, 0.28) 0deg, transparent 70deg, transparent 360deg)'
-                : 'conic-gradient(from 0deg, rgba(239, 68, 68, 0.32) 0deg, transparent 70deg, transparent 360deg)',
+                : 'conic-gradient(from 0deg, rgba(16, 185, 129, 0.3) 0deg, transparent 70deg, transparent 360deg)',
             }}
           />
 
@@ -260,17 +260,17 @@ export const CinematicBootScreen: React.FC<CinematicBootScreenProps> = ({
           >
             <defs>
               <linearGradient id="bootArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#ef4444" />
-                <stop offset="65%" stopColor="#f43f5e" />
-                <stop offset="100%" stopColor="#fbbf24" />
+                <stop offset="0%" stopColor="#10b981" />
+                <stop offset="65%" stopColor="#14b8a6" />
+                <stop offset="100%" stopColor="#a3e635" />
               </linearGradient>
             </defs>
             <circle
               cx="100"
               cy="100"
               r={ringRadius}
-              fill="rgba(22, 4, 9, 0.82)"
-              stroke="rgba(239, 68, 68, 0.18)"
+              fill="rgba(5, 20, 12, 0.82)"
+              stroke="rgba(16, 185, 129, 0.18)"
               strokeWidth="5"
             />
             <circle
@@ -294,9 +294,9 @@ export const CinematicBootScreen: React.FC<CinematicBootScreenProps> = ({
               }`}
             >
               {progressPercent}
-              <span className="text-xl font-semibold text-red-400">%</span>
+              <span className="text-xl font-semibold text-emerald-400">%</span>
             </span>
-            <span className="tabular-clock mt-1 text-[11px] font-medium text-rose-200/70">
+            <span className="tabular-clock mt-1 text-[11px] font-medium text-emerald-200/70">
               {isAccessGranted ? 'ACCESS GRANTED' : `T-${remainingSec.toFixed(1)}s`}
             </span>
           </div>
@@ -304,12 +304,12 @@ export const CinematicBootScreen: React.FC<CinematicBootScreenProps> = ({
 
         {/* Horizontal Progress Rail */}
         <div className="mt-7 w-full max-w-xl">
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#19050a] ring-1 ring-red-500/20">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#081d12] ring-1 ring-emerald-500/20">
             <div
               className={`h-full rounded-full transition-colors duration-300 ${
                 isAccessGranted
                   ? 'bg-emerald-400 shadow-[0_0_16px_rgba(52,211,153,0.8)]'
-                  : 'bg-gradient-to-r from-red-600 via-rose-500 to-amber-400 shadow-[0_0_16px_rgba(239,68,68,0.8)]'
+                  : 'bg-gradient-to-r from-emerald-600 via-teal-500 to-lime-400 shadow-[0_0_16px_rgba(16,185,129,0.8)]'
               }`}
               style={{ width: `${(progressRatio * 100).toFixed(2)}%` }}
             />
@@ -317,7 +317,7 @@ export const CinematicBootScreen: React.FC<CinematicBootScreenProps> = ({
         </div>
 
         {/* Live Step-by-Step System Boot Logs (0-2.5s, 2.5-5.0s, 5.0-7.5s, 7.5-10.0s) */}
-        <div className="mt-6 w-full max-w-xl rounded-2xl border border-red-500/25 bg-[#19050a]/85 p-4 backdrop-blur-xl sm:p-5">
+        <div className="mt-6 w-full max-w-xl rounded-2xl border border-emerald-500/25 bg-[#081d12]/85 p-4 backdrop-blur-xl sm:p-5">
           <div className="space-y-2.5">
             {BOOT_STEPS.map((step) => {
               const isCompleted =
@@ -329,10 +329,10 @@ export const CinematicBootScreen: React.FC<CinematicBootScreenProps> = ({
                   key={step.id}
                   className={`flex items-start gap-3 rounded-xl px-3 py-2 text-xs transition-opacity duration-300 sm:text-[13px] ${
                     isActive
-                      ? 'bg-red-500/[0.14] text-white'
+                      ? 'bg-emerald-500/[0.14] text-white'
                       : isCompleted
-                        ? 'text-rose-100'
-                        : 'text-rose-200/50 opacity-50'
+                        ? 'text-emerald-100'
+                        : 'text-emerald-200/50 opacity-50'
                   }`}
                 >
                   <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center">
@@ -344,11 +344,11 @@ export const CinematicBootScreen: React.FC<CinematicBootScreenProps> = ({
                       />
                     ) : isActive ? (
                       <Loader2
-                        className="h-3.5 w-3.5 animate-spin text-red-400"
+                        className="h-3.5 w-3.5 animate-spin text-emerald-400"
                         aria-hidden="true"
                       />
                     ) : (
-                      <span className="h-1.5 w-1.5 rounded-full bg-red-400/40" aria-hidden="true" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/40" aria-hidden="true" />
                     )}
                   </span>
 
@@ -363,7 +363,7 @@ export const CinematicBootScreen: React.FC<CinematicBootScreenProps> = ({
                     )}
                   </span>
 
-                  <span className="tabular-clock shrink-0 text-[11px] text-rose-200/60">
+                  <span className="tabular-clock shrink-0 text-[11px] text-emerald-200/60">
                     {isCompleted
                       ? 'OK'
                       : isActive

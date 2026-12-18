@@ -62,12 +62,12 @@ function normalizeInitialCategory(raw?: string): BookCategoryId {
 
 function getFallbackCoverGradient(seed: string): string {
   const palettes = [
-    'from-[#3f0b17] via-[#1c050a] to-[#120206]',
-    'from-[#4a0e1b] via-[#22060d] to-[#120206]',
-    'from-[#360814] via-[#190409] to-[#110205]',
-    'from-[#441022] via-[#1e060e] to-[#120206]',
-    'from-[#3a0a12] via-[#1b0509] to-[#120206]',
-    'from-[#4f1419] via-[#24070b] to-[#120206]',
+    'from-[#123d28] via-[#081f13] to-[#05140c]',
+    'from-[#15442b] via-[#0a2316] to-[#05140c]',
+    'from-[#0f3623] via-[#071a10] to-[#040f09]',
+    'from-[#134033] via-[#09211a] to-[#05140c]',
+    'from-[#184326] via-[#0b2213] to-[#05140c]',
+    'from-[#1b4a2f] via-[#0c2618] to-[#05140c]',
   ];
   let hash = 0;
   for (let i = 0; i < seed.length; i++) {
@@ -142,17 +142,17 @@ const BookCoverArtwork: React.FC<BookCoverArtworkProps> = React.memo(({ book, cl
     <div
       className={`relative flex h-full w-full flex-col justify-between bg-gradient-to-br ${gradient} p-4 text-left ${className}`}
     >
-      <div className="flex items-center justify-between gap-2 text-[10px] font-medium text-red-300/85">
+      <div className="flex items-center justify-between gap-2 text-[10px] font-medium text-emerald-300/85">
         <span className="truncate">{book.category}</span>
         <span className="shrink-0 tabular-nums">{book.year}</span>
       </div>
       <div className="my-auto space-y-2 py-2">
-        <BookOpen className="h-6 w-6 text-red-400/80" aria-hidden="true" />
+        <BookOpen className="h-6 w-6 text-emerald-400/80" aria-hidden="true" />
         <p className="line-clamp-4 text-xs font-bold leading-snug text-white sm:text-[13px]">
           {book.title}
         </p>
       </div>
-      <p className="truncate border-t border-white/10 pt-2 text-[11px] text-rose-200/80">
+      <p className="truncate border-t border-white/10 pt-2 text-[11px] text-emerald-100/80">
         {book.author}
       </p>
     </div>
@@ -179,36 +179,36 @@ const BookCoverCard: React.FC<BookCoverCardProps> = React.memo(
             : 'w-full [contain-intrinsic-size:325px]'
         }`}
       >
-        <div className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl border border-red-400/20 bg-[#19050a] shadow-md transition-transform duration-200 ease-out will-change-transform group-hover:scale-[1.03] group-hover:border-red-400/55">
+        <div className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl border border-emerald-400/20 bg-[#071a10] shadow-md transition-transform duration-200 ease-out will-change-transform group-hover:scale-[1.03] group-hover:border-emerald-400/55">
           <button
             type="button"
             onClick={() => onOpen(book, isLocked)}
             aria-label={`Open ${book.title} by ${book.author}`}
-            className="block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+            className="block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
             <BookCoverArtwork book={book} />
 
-            {/* Live-TV-Matched Neon Lock Overlay & Rs. 500 Pro / VIP Badge */}
+            {/* Live-TV-Matched Lock Overlay & Rs. 500 Pro / VIP Badge */}
             {isLocked && (
               <>
                 <div
-                  className="pointer-events-none absolute inset-0 z-[5] bg-[#140206]/55 backdrop-blur-[1px]"
+                  className="pointer-events-none absolute inset-0 z-[5] bg-[#06160d]/55 backdrop-blur-[1px]"
                   aria-hidden="true"
                 />
-                <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 rounded-lg border border-rose-400/55 bg-[#140206]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-200 shadow-[0_0_16px_rgba(244,63,94,0.4)]">
-                  <Lock className="h-2.5 w-2.5 text-red-300" aria-hidden="true" />
+                <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 rounded-lg border border-amber-400/55 bg-[#06160d]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-200 shadow-[0_0_16px_rgba(245,158,11,0.35)]">
+                  <Lock className="h-2.5 w-2.5 text-amber-300" aria-hidden="true" />
                   Rs. 500 Pro
                 </span>
               </>
             )}
 
             {/* Hover Read / Unlock Scrim */}
-            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-t from-[#120206]/88 via-[#120206]/30 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-t from-[#05140c]/88 via-[#05140c]/30 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100">
               <span
                 className={`flex h-11 w-11 items-center justify-center rounded-full ${
                   isLocked
-                    ? 'border border-rose-400/60 bg-[#140206]/95 text-red-300 shadow-[0_0_24px_rgba(244,63,94,0.55)]'
-                    : 'bg-red-600 text-white shadow-[0_0_24px_rgba(220,38,38,0.65)]'
+                    ? 'border border-amber-400/60 bg-[#06160d]/95 text-amber-300 shadow-[0_0_24px_rgba(245,158,11,0.45)]'
+                    : 'bg-emerald-600 text-white shadow-[0_0_24px_rgba(16,185,129,0.55)]'
                 }`}
               >
                 {isLocked ? (
@@ -236,7 +236,7 @@ const BookCoverCard: React.FC<BookCoverCardProps> = React.memo(
             className={`absolute top-2.5 right-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-xl border transition-colors ${
               inWatchlist
                 ? 'border-emerald-400/60 bg-emerald-500/90 text-slate-950 hover:bg-emerald-400'
-                : 'border-red-300/25 bg-[#140206]/85 text-white opacity-95 hover:border-red-400/60 hover:bg-red-600 hover:text-white'
+                : 'border-emerald-300/25 bg-[#06160d]/85 text-white opacity-95 hover:border-emerald-400/60 hover:bg-emerald-600 hover:text-white'
             }`}
           >
             {inWatchlist ? (
@@ -251,16 +251,16 @@ const BookCoverCard: React.FC<BookCoverCardProps> = React.memo(
         <button
           type="button"
           onClick={() => onOpen(book, isLocked)}
-          className="mt-2.5 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+          className="mt-2.5 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
         >
-          <p className="truncate text-xs font-semibold text-white transition-colors group-hover:text-red-300 sm:text-[13px]">
+          <p className="truncate text-xs font-semibold text-white transition-colors group-hover:text-emerald-300 sm:text-[13px]">
             {book.title}
           </p>
-          <p className="mt-0.5 truncate text-[11px] text-rose-200/80">{book.author}</p>
-          <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-rose-200/60 tabular-nums">
+          <p className="mt-0.5 truncate text-[11px] text-emerald-100/80">{book.author}</p>
+          <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-emerald-100/60 tabular-nums">
             <span>{book.year}</span>
             <span aria-hidden="true">·</span>
-            <span className="truncate text-red-300/90">{book.language}</span>
+            <span className="truncate text-emerald-300/90">{book.language}</span>
           </div>
         </button>
       </div>
@@ -312,7 +312,7 @@ const HorizontalBookRow: React.FC<HorizontalBookRowProps> = React.memo(
             <h2 className="truncate text-base font-bold tracking-tight text-white sm:text-lg">
               {title}
             </h2>
-            {subtitle && <p className="truncate text-xs text-rose-200/65">{subtitle}</p>}
+            {subtitle && <p className="truncate text-xs text-emerald-100/65">{subtitle}</p>}
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -320,7 +320,7 @@ const HorizontalBookRow: React.FC<HorizontalBookRowProps> = React.memo(
               <button
                 type="button"
                 onClick={onViewAll}
-                className="text-xs font-semibold text-red-300 transition-colors hover:text-white whitespace-nowrap"
+                className="text-xs font-semibold text-emerald-300 transition-colors hover:text-white whitespace-nowrap"
               >
                 See all →
               </button>
@@ -330,7 +330,7 @@ const HorizontalBookRow: React.FC<HorizontalBookRowProps> = React.memo(
                 type="button"
                 onClick={() => scrollRow('left')}
                 aria-label={`Scroll ${title} left`}
-                className="flex h-8 w-8 items-center justify-center rounded-xl border border-red-400/20 bg-[#24060d]/70 text-rose-200 transition-colors hover:border-red-400/50 hover:bg-red-500/20 hover:text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-400/20 bg-[#0b2417]/70 text-emerald-100 transition-colors hover:border-emerald-400/50 hover:bg-emerald-500/20 hover:text-white"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -338,7 +338,7 @@ const HorizontalBookRow: React.FC<HorizontalBookRowProps> = React.memo(
                 type="button"
                 onClick={() => scrollRow('right')}
                 aria-label={`Scroll ${title} right`}
-                className="flex h-8 w-8 items-center justify-center rounded-xl border border-red-400/20 bg-[#24060d]/70 text-rose-200 transition-colors hover:border-red-400/50 hover:bg-red-500/20 hover:text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-400/20 bg-[#0b2417]/70 text-emerald-100 transition-colors hover:border-emerald-400/50 hover:bg-emerald-500/20 hover:text-white"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -699,15 +699,15 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                 setShowReader(false);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="inline-flex h-10 items-center gap-2 rounded-xl border border-red-400/20 bg-[#19050a]/80 px-4 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/50 hover:bg-red-500/15"
+              className="inline-flex h-10 items-center gap-2 rounded-xl border border-emerald-400/20 bg-[#071a10]/80 px-4 text-xs font-semibold text-emerald-50 transition-colors hover:border-emerald-400/50 hover:bg-emerald-500/15"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Back to Books</span>
             </button>
 
-            <span className="inline-flex items-center gap-1.5 text-xs text-rose-200/70">
+            <span className="inline-flex items-center gap-1.5 text-xs text-emerald-100/70">
               <Cloud
-                className={`h-3.5 w-3.5 ${isCloudSynced ? 'text-emerald-300' : 'text-rose-300/50'}`}
+                className={`h-3.5 w-3.5 ${isCloudSynced ? 'text-emerald-300' : 'text-emerald-300/50'}`}
                 aria-hidden="true"
               />
               <span>
@@ -717,15 +717,15 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
           </div>
 
           {/* Rich Book Detail Hero Card */}
-          <section className="relative overflow-hidden rounded-3xl border border-red-400/30 bg-[#19050a] shadow-[0_24px_64px_-24px_rgba(220,38,38,0.38)]">
+          <section className="relative overflow-hidden rounded-3xl border border-emerald-400/30 bg-[#071a10] shadow-[0_24px_64px_-24px_rgba(16,185,129,0.3)]">
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#3d0a16]/55 via-[#19050a]/92 to-[#120206]"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0e2c1c]/55 via-[#071a10]/92 to-[#05140c]"
               aria-hidden="true"
             />
 
             <div className="relative z-10 grid gap-6 p-6 sm:p-8 lg:grid-cols-[220px_1fr] lg:items-start lg:gap-8">
               {/* Book Cover */}
-              <div className="mx-auto w-[176px] shrink-0 overflow-hidden rounded-2xl border border-red-400/25 bg-[#24060d] shadow-2xl sm:w-[200px] lg:mx-0 lg:w-[220px]">
+              <div className="mx-auto w-[176px] shrink-0 overflow-hidden rounded-2xl border border-emerald-400/25 bg-[#0b2417] shadow-2xl sm:w-[200px] lg:mx-0 lg:w-[220px]">
                 <div className="aspect-[2/3] w-full">
                   <BookCoverArtwork book={activeBook} />
                 </div>
@@ -734,14 +734,14 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
               {/* Metadata + Primary Actions */}
               <div className="min-w-0 space-y-4">
                 {/* Unboxed Metadata Line */}
-                <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-rose-200/80 tabular-nums">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-emerald-100/80 tabular-nums">
                   <span className="font-semibold text-emerald-300">Internet Archive Library</span>
                   <span aria-hidden="true">·</span>
                   <span>{activeBook.category}</span>
                   <span aria-hidden="true">·</span>
                   <span>{activeBook.year}</span>
                   <span aria-hidden="true">·</span>
-                  <span className="text-red-300">{displayLanguage}</span>
+                  <span className="text-emerald-300">{displayLanguage}</span>
                   {bookMeta?.pageCount && (
                     <>
                       <span aria-hidden="true">·</span>
@@ -754,12 +754,12 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                   <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl [text-wrap:balance]">
                     {activeBook.title}
                   </h1>
-                  <p className="mt-1.5 text-sm font-medium text-red-300">
+                  <p className="mt-1.5 text-sm font-medium text-emerald-300">
                     By {activeBook.author}
                   </p>
                 </div>
 
-                <p className="max-w-3xl text-sm leading-relaxed text-rose-100/90">
+                <p className="max-w-3xl text-sm leading-relaxed text-emerald-50/90">
                   {displayDescription}
                 </p>
 
@@ -771,7 +771,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                       setShowTranslatorReader(true);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 px-5 text-sm font-bold text-white shadow-[0_0_24px_rgba(220,38,38,0.48)] transition-opacity hover:opacity-95 whitespace-nowrap"
+                    className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 px-5 text-sm font-bold text-white shadow-[0_0_24px_rgba(16,185,129,0.42)] transition-opacity hover:opacity-95 whitespace-nowrap"
                   >
                     <Languages className="h-4 w-4" aria-hidden="true" />
                     <span>Read &amp; Auto-Translate</span>
@@ -788,9 +788,9 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                         });
                       }, 80);
                     }}
-                    className="inline-flex h-11 items-center gap-2 rounded-xl border border-red-400/45 bg-red-500/15 px-4 text-sm font-semibold text-rose-100 transition-colors hover:border-red-300 hover:bg-red-500/25 hover:text-white whitespace-nowrap"
+                    className="inline-flex h-11 items-center gap-2 rounded-xl border border-emerald-400/45 bg-emerald-500/15 px-4 text-sm font-semibold text-emerald-50 transition-colors hover:border-emerald-300 hover:bg-emerald-500/25 hover:text-white whitespace-nowrap"
                   >
-                    <BookOpen className="h-4 w-4 text-red-300" aria-hidden="true" />
+                    <BookOpen className="h-4 w-4 text-emerald-300" aria-hidden="true" />
                     <span>{showReader ? 'Jump to BookReader' : 'Scanned Reader'}</span>
                   </button>
 
@@ -815,7 +815,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                     className={`inline-flex h-11 items-center gap-2 rounded-xl border px-4 text-sm font-semibold transition-colors whitespace-nowrap ${
                       inWatchlist
                         ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100 hover:bg-emerald-500/30'
-                        : 'border-red-300/25 bg-[#24060d]/75 text-white hover:border-red-400/55 hover:bg-red-500/20'
+                        : 'border-emerald-300/25 bg-[#0b2417]/75 text-white hover:border-emerald-400/55 hover:bg-emerald-500/20'
                     }`}
                   >
                     {inWatchlist ? (
@@ -830,7 +830,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                     href={activeBook.readerPageUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center gap-2 rounded-xl border border-rose-400/40 bg-rose-500/12 px-4 text-sm font-semibold text-rose-200 transition-colors hover:border-rose-300 hover:bg-rose-500/22 hover:text-white whitespace-nowrap"
+                    className="inline-flex h-11 items-center gap-2 rounded-xl border border-teal-400/40 bg-teal-500/12 px-4 text-sm font-semibold text-teal-100 transition-colors hover:border-teal-300 hover:bg-teal-500/22 hover:text-white whitespace-nowrap"
                   >
                     <span>Open on Archive.org</span>
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -847,12 +847,12 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
               aria-label={`Book Reader for ${activeBook.title}`}
               className="space-y-3"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-red-400/20 bg-[#19050a]/90 px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-emerald-400/20 bg-[#071a10]/90 px-4 py-3">
                 <div className="min-w-0">
                   <h2 className="truncate text-sm font-bold text-white">
                     In-App Book Reader · {activeBook.title}
                   </h2>
-                  <p className="text-xs text-rose-200/65">
+                  <p className="text-xs text-emerald-100/65">
                     Powered by Internet Archive BookReader · Use Open in New Tab if external
                     framing is restricted
                   </p>
@@ -862,9 +862,9 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                   <button
                     type="button"
                     onClick={() => setReaderReloadNonce((n) => n + 1)}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-red-300/20 bg-[#24060d]/70 px-3 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/50 hover:text-white whitespace-nowrap"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-emerald-300/20 bg-[#0b2417]/70 px-3 text-xs font-semibold text-emerald-50 transition-colors hover:border-emerald-400/50 hover:text-white whitespace-nowrap"
                   >
-                    <RefreshCw className="h-3.5 w-3.5 text-red-300" aria-hidden="true" />
+                    <RefreshCw className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
                     <span>Reload Reader</span>
                   </button>
 
@@ -872,7 +872,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                     href={activeBook.readerPageUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-rose-400/40 bg-rose-500/15 px-3.5 text-xs font-bold text-rose-200 transition-colors hover:border-rose-300/70 hover:bg-rose-500/25 hover:text-white whitespace-nowrap"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-teal-400/40 bg-teal-500/15 px-3.5 text-xs font-bold text-teal-100 transition-colors hover:border-teal-300/70 hover:bg-teal-500/25 hover:text-white whitespace-nowrap"
                   >
                     <span>Open Reader in New Tab</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -881,7 +881,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                   <button
                     type="button"
                     onClick={() => setShowReader(false)}
-                    className="inline-flex h-8 items-center gap-1 rounded-lg border border-red-300/20 bg-[#24060d]/70 px-2.5 text-xs font-semibold text-rose-200 hover:border-rose-400/50 hover:text-white"
+                    className="inline-flex h-8 items-center gap-1 rounded-lg border border-emerald-300/20 bg-[#0b2417]/70 px-2.5 text-xs font-semibold text-emerald-100 hover:border-emerald-400/50 hover:text-white"
                   >
                     <X className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Hide</span>
@@ -889,7 +889,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-3xl border border-red-400/35 bg-[#120206] shadow-[0_24px_64px_-22px_rgba(220,38,38,0.35)]">
+              <div className="overflow-hidden rounded-3xl border border-emerald-400/35 bg-[#05140c] shadow-[0_24px_64px_-22px_rgba(16,185,129,0.3)]">
                 <iframe
                   key={`reader-${activeBook.identifier}-${readerReloadNonce}`}
                   src={activeBook.readerEmbedUrl}
@@ -900,7 +900,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                   }}
                   allowFullScreen
                   referrerPolicy="strict-origin-when-cross-origin"
-                  className="h-[580px] w-full border-0 bg-[#120206] sm:h-[720px]"
+                  className="h-[580px] w-full border-0 bg-[#05140c] sm:h-[720px]"
                 />
               </div>
 
@@ -917,7 +917,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                     href={activeBook.readerPageUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-bold text-red-300 hover:text-white whitespace-nowrap"
+                    className="inline-flex items-center gap-1 font-bold text-emerald-300 hover:text-white whitespace-nowrap"
                   >
                     <span>Open in New Tab</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -930,38 +930,38 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
           {/* Archival Metadata Grid + Direct Download Links */}
           <section className="grid gap-6 lg:grid-cols-2">
             {/* Editorial Metadata Definition List */}
-            <div className="rounded-3xl border border-red-400/20 bg-[#19050a]/85 p-5 sm:p-6">
+            <div className="rounded-3xl border border-emerald-400/20 bg-[#071a10]/85 p-5 sm:p-6">
               <h2 className="text-base font-bold tracking-tight text-white">Book Metadata</h2>
               <dl className="mt-4 divide-y divide-white/[0.07] text-xs sm:text-sm">
                 <div className="flex items-start justify-between gap-4 py-2.5">
-                  <dt className="shrink-0 text-rose-200/65">Author / Creator</dt>
+                  <dt className="shrink-0 text-emerald-200/70">Author / Creator</dt>
                   <dd className="text-right font-medium text-white">{activeBook.author}</dd>
                 </div>
                 <div className="flex items-start justify-between gap-4 py-2.5">
-                  <dt className="shrink-0 text-rose-200/65">Publication Year</dt>
+                  <dt className="shrink-0 text-emerald-200/70">Publication Year</dt>
                   <dd className="text-right font-medium text-white tabular-nums">
                     {activeBook.year}
                   </dd>
                 </div>
                 <div className="flex items-start justify-between gap-4 py-2.5">
-                  <dt className="shrink-0 text-rose-200/65">Language</dt>
-                  <dd className="text-right font-medium text-red-300">{displayLanguage}</dd>
+                  <dt className="shrink-0 text-emerald-200/70">Language</dt>
+                  <dd className="text-right font-medium text-emerald-300">{displayLanguage}</dd>
                 </div>
                 <div className="flex items-start justify-between gap-4 py-2.5">
-                  <dt className="shrink-0 text-rose-200/65">Category / Subjects</dt>
-                  <dd className="text-right font-medium text-rose-100">
+                  <dt className="shrink-0 text-emerald-200/70">Category / Subjects</dt>
+                  <dd className="text-right font-medium text-emerald-100">
                     {displaySubjects.slice(0, 5).join(' · ') || activeBook.category}
                   </dd>
                 </div>
                 {bookMeta?.publisher && (
                   <div className="flex items-start justify-between gap-4 py-2.5">
-                    <dt className="shrink-0 text-rose-200/65">Publisher</dt>
-                    <dd className="text-right font-medium text-rose-100">{bookMeta.publisher}</dd>
+                    <dt className="shrink-0 text-emerald-200/70">Publisher</dt>
+                    <dd className="text-right font-medium text-emerald-100">{bookMeta.publisher}</dd>
                   </div>
                 )}
                 {bookMeta?.pageCount && (
                   <div className="flex items-start justify-between gap-4 py-2.5">
-                    <dt className="shrink-0 text-rose-200/65">Page Count</dt>
+                    <dt className="shrink-0 text-emerald-200/70">Page Count</dt>
                     <dd className="text-right font-medium text-white tabular-nums">
                       {bookMeta.pageCount.toLocaleString()} pages
                     </dd>
@@ -969,13 +969,13 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                 )}
                 {bookMeta?.isbn && (
                   <div className="flex items-start justify-between gap-4 py-2.5">
-                    <dt className="shrink-0 text-rose-200/65">ISBN</dt>
-                    <dd className="text-right font-mono text-xs text-rose-100">{bookMeta.isbn}</dd>
+                    <dt className="shrink-0 text-emerald-200/70">ISBN</dt>
+                    <dd className="text-right font-mono text-xs text-emerald-100">{bookMeta.isbn}</dd>
                   </div>
                 )}
                 <div className="flex items-start justify-between gap-4 py-2.5">
-                  <dt className="shrink-0 text-rose-200/65">Archive Identifier</dt>
-                  <dd className="truncate text-right font-mono text-xs text-red-300">
+                  <dt className="shrink-0 text-emerald-200/70">Archive Identifier</dt>
+                  <dd className="truncate text-right font-mono text-xs text-emerald-300">
                     {activeBook.identifier}
                   </dd>
                 </div>
@@ -983,18 +983,18 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
             </div>
 
             {/* Direct Downloads & Reader Links */}
-            <div className="rounded-3xl border border-red-400/20 bg-[#19050a]/85 p-5 sm:p-6">
+            <div className="rounded-3xl border border-emerald-400/20 bg-[#071a10]/85 p-5 sm:p-6">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <h2 className="text-base font-bold tracking-tight text-white">
                     Available Formats &amp; Downloads
                   </h2>
-                  <p className="mt-0.5 text-xs text-rose-200/65">
+                  <p className="mt-0.5 text-xs text-emerald-200/70">
                     Direct public-domain files hosted on archive.org
                   </p>
                 </div>
                 {isLoadingMeta && (
-                  <span className="inline-flex items-center gap-1.5 text-xs text-red-300">
+                  <span className="inline-flex items-center gap-1.5 text-xs text-emerald-300">
                     <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                     <span>Checking files…</span>
                   </span>
@@ -1008,11 +1008,11 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                 </p>
               )}
 
-              <p className="mt-3 rounded-xl border border-red-400/20 bg-[#140206]/80 px-3.5 py-2 text-[11px] text-rose-200/70">
+              <p className="mt-3 rounded-xl border border-emerald-400/20 bg-[#06160d]/80 px-3.5 py-2 text-[11px] text-emerald-200/75">
                 Files open directly from Internet Archive in a new tab for safe cross-origin
                 downloading. If a direct file link is restricted, use{' '}
-                <strong className="text-rose-100">All Download Formats</strong> or{' '}
-                <strong className="text-rose-100">Open on Archive.org</strong>.
+                <strong className="text-emerald-100">All Download Formats</strong> or{' '}
+                <strong className="text-emerald-100">Open on Archive.org</strong>.
               </p>
 
               <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
@@ -1022,7 +1022,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                     href={dl.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-3 rounded-xl border border-red-400/18 bg-[#140206]/90 px-4 py-3 transition-colors hover:border-emerald-400/50 hover:bg-emerald-500/10"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-emerald-400/20 bg-[#06160d]/90 px-4 py-3 transition-colors hover:border-emerald-400/50 hover:bg-emerald-500/10"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
                       <FileText
@@ -1031,12 +1031,12 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                       />
                       <div className="min-w-0">
                         <p className="truncate text-xs font-bold text-white">{dl.label}</p>
-                        <p className="text-[11px] text-rose-200/65 tabular-nums">
+                        <p className="text-[11px] text-emerald-200/70 tabular-nums">
                           {dl.sizeLabel ? `${dl.format} · ${dl.sizeLabel}` : dl.format}
                         </p>
                       </div>
                     </div>
-                    <Download className="h-4 w-4 shrink-0 text-rose-200/60" aria-hidden="true" />
+                    <Download className="h-4 w-4 shrink-0 text-emerald-200/65" aria-hidden="true" />
                   </a>
                 ))}
 
@@ -1044,16 +1044,16 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                   href={activeBook.detailsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-3 rounded-xl border border-red-400/18 bg-[#140206]/90 px-4 py-3 transition-colors hover:border-red-400/50 hover:bg-red-500/10"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-emerald-400/20 bg-[#06160d]/90 px-4 py-3 transition-colors hover:border-emerald-400/50 hover:bg-emerald-500/10"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <Globe className="h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
+                    <Globe className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
                     <div className="min-w-0">
                       <p className="truncate text-xs font-bold text-white">Archive Item Page</p>
-                      <p className="text-[11px] text-rose-200/65">Full catalog &amp; citations</p>
+                      <p className="text-[11px] text-emerald-200/70">Full catalog &amp; citations</p>
                     </div>
                   </div>
-                  <ExternalLink className="h-4 w-4 shrink-0 text-rose-200/60" aria-hidden="true" />
+                  <ExternalLink className="h-4 w-4 shrink-0 text-emerald-200/65" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -1087,7 +1087,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
         {isBrowseHome && featuredBook && (
           <section
             aria-label="Featured Book"
-            className="relative overflow-hidden rounded-3xl border border-red-400/30 bg-[#19050a] shadow-[0_24px_64px_-24px_rgba(220,38,38,0.38)]"
+            className="relative overflow-hidden rounded-3xl border border-emerald-400/30 bg-[#071a10] shadow-[0_24px_64px_-24px_rgba(16,185,129,0.35)]"
           >
             {/* Ambient blurred cover backdrop + WCAG AA multi-stop scrim */}
             <img
@@ -1101,11 +1101,11 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
               className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-25 blur-2xl"
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120206] via-[#120206]/72 to-[#120206]/35"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05140c] via-[#05140c]/72 to-[#05140c]/35"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#120206]/95 via-[#120206]/80 to-[#120206]/45"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#05140c]/95 via-[#05140c]/80 to-[#05140c]/45"
               aria-hidden="true"
             />
 
@@ -1113,14 +1113,14 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
               <div className="grid items-center gap-8 md:grid-cols-[1fr_200px] lg:grid-cols-[1fr_230px]">
                 <div className="max-w-2xl space-y-3.5">
                   {/* Unboxed Metadata Line */}
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-rose-200/80 tabular-nums">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-emerald-200/80 tabular-nums">
                     <span className="font-semibold text-emerald-300">
                       Featured Book · Open Digital Library
                     </span>
                     <span aria-hidden="true">·</span>
                     <span>{featuredBook.year}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="text-red-300">{featuredBook.language}</span>
+                    <span className="text-teal-300">{featuredBook.language}</span>
                     <span aria-hidden="true">·</span>
                     <span>{featuredBook.category}</span>
                   </div>
@@ -1129,12 +1129,12 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                     <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl [text-wrap:balance]">
                       {featuredBook.title}
                     </h1>
-                    <p className="mt-1.5 text-sm font-medium text-red-300">
+                    <p className="mt-1.5 text-sm font-medium text-emerald-300">
                       By {featuredBook.author}
                     </p>
                   </div>
 
-                  <p className="line-clamp-3 max-w-xl text-sm leading-relaxed text-rose-100/90 sm:text-[15px]">
+                  <p className="line-clamp-3 max-w-xl text-sm leading-relaxed text-emerald-50/90 sm:text-[15px]">
                     {featuredBook.description}
                   </p>
 
@@ -1143,7 +1143,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                     <button
                       type="button"
                       onClick={() => handleOpenBook(featuredBook, false, false, true)}
-                      className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 px-5 text-sm font-bold text-white shadow-[0_0_24px_rgba(220,38,38,0.48)] transition-opacity hover:opacity-95 whitespace-nowrap"
+                      className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 px-5 text-sm font-bold text-white shadow-[0_0_24px_rgba(16,185,129,0.42)] transition-opacity hover:opacity-95 whitespace-nowrap"
                     >
                       <Languages className="h-4 w-4" aria-hidden="true" />
                       <span>Read &amp; Auto-Translate</span>
@@ -1152,7 +1152,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                     <button
                       type="button"
                       onClick={() => handleOpenBook(featuredBook, false, false, false)}
-                      className="inline-flex h-11 items-center gap-2 rounded-xl border border-red-300/25 bg-[#24060d]/70 px-4 text-sm font-semibold text-white transition-colors hover:border-red-400/55 hover:bg-red-500/20 whitespace-nowrap"
+                      className="inline-flex h-11 items-center gap-2 rounded-xl border border-emerald-300/25 bg-[#0b2417]/75 px-4 text-sm font-semibold text-white transition-colors hover:border-emerald-400/55 hover:bg-emerald-500/20 whitespace-nowrap"
                     >
                       <Download className="h-4 w-4 text-emerald-300" aria-hidden="true" />
                       <span>Details &amp; Download</span>
@@ -1164,7 +1164,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                       className={`inline-flex h-11 items-center gap-2 rounded-xl border px-4 text-sm font-semibold transition-colors whitespace-nowrap ${
                         featuredInList
                           ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100 hover:bg-emerald-500/30'
-                          : 'border-red-300/25 bg-[#24060d]/65 text-white hover:border-red-400/55 hover:bg-red-500/20'
+                          : 'border-emerald-300/25 bg-[#0b2417]/70 text-white hover:border-emerald-400/55 hover:bg-emerald-500/20'
                       }`}
                     >
                       {featuredInList ? (
@@ -1182,7 +1182,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                   type="button"
                   onClick={() => handleOpenBook(featuredBook, false, false)}
                   aria-label={`Inspect ${featuredBook.title}`}
-                  className="hidden aspect-[2/3] w-full overflow-hidden rounded-2xl border border-red-400/35 bg-[#24060d] shadow-[0_24px_48px_-14px_rgba(0,0,0,0.85)] transition-transform duration-200 hover:scale-[1.03] md:block"
+                  className="hidden aspect-[2/3] w-full overflow-hidden rounded-2xl border border-emerald-400/35 bg-[#0b2417] shadow-[0_24px_48px_-14px_rgba(0,0,0,0.85)] transition-transform duration-200 hover:scale-[1.03] md:block"
                 >
                   <BookCoverArtwork book={featuredBook} />
                 </button>
@@ -1200,7 +1200,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                         aria-label={`Show featured book ${book.title}`}
                         className={`h-1.5 rounded-full transition-all ${
                           idx === heroIndex
-                            ? 'w-7 bg-red-500'
+                            ? 'w-7 bg-emerald-400'
                             : 'w-2 bg-white/30 hover:bg-white/60'
                         }`}
                       />
@@ -1217,7 +1217,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                         )
                       }
                       aria-label="Previous featured book"
-                      className="flex h-8 w-8 items-center justify-center rounded-xl border border-red-300/20 bg-[#140206]/70 text-white hover:border-red-400/50 hover:bg-[#19050a]"
+                      className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-300/20 bg-[#06160d]/75 text-white hover:border-emerald-400/50 hover:bg-[#071a10]"
                     >
                       <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -1227,7 +1227,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                         setHeroIndex((prev) => (prev + 1) % FEATURED_HERO_BOOKS.length)
                       }
                       aria-label="Next featured book"
-                      className="flex h-8 w-8 items-center justify-center rounded-xl border border-red-300/20 bg-[#140206]/70 text-white hover:border-red-400/50 hover:bg-[#19050a]"
+                      className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-300/20 bg-[#06160d]/75 text-white hover:border-emerald-400/50 hover:bg-[#071a10]"
                     >
                       <ChevronRight className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -1241,13 +1241,13 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
         {/* 2. Search Bar, Language Selector, My List & Category Filter Tabs */}
         <section
           aria-label="Search and filter books"
-          className="space-y-4 rounded-3xl border border-red-400/20 bg-[#19050a]/85 p-4 backdrop-blur-md sm:p-5"
+          className="space-y-4 rounded-3xl border border-emerald-400/20 bg-[#071a10]/85 p-4 backdrop-blur-md sm:p-5"
         >
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
             {/* Instant Search Bar */}
             <div className="relative flex-1">
               <Search
-                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-rose-300/65"
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-emerald-300/65"
                 aria-hidden="true"
               />
               <input
@@ -1256,14 +1256,14 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search millions of Archive.org books (Sherlock Holmes, Jules Verne, Astronomy, Sinhala, Comics)…"
                 aria-label="Search books"
-                className="h-11 w-full rounded-xl border border-red-400/20 bg-[#140206] pr-10 pl-10 text-sm text-white placeholder-rose-200/45 transition-colors focus:border-red-400 focus:outline-none"
+                className="h-11 w-full rounded-xl border border-emerald-400/20 bg-[#06160d] pr-10 pl-10 text-sm text-white placeholder-emerald-200/45 transition-colors focus:border-emerald-400 focus:outline-none"
               />
               {searchInput && (
                 <button
                   type="button"
                   onClick={() => setSearchInput('')}
                   aria-label="Clear book search"
-                  className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-rose-200/70 hover:bg-red-500/20 hover:text-white"
+                  className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-emerald-200/70 hover:bg-emerald-500/20 hover:text-white"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -1272,8 +1272,8 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
 
             {/* Language Filter + My List + Firebase Cloud Sync */}
             <div className="flex flex-wrap items-center gap-2">
-              <label className="relative inline-flex h-11 items-center rounded-xl border border-red-400/20 bg-[#140206] px-3 text-xs text-rose-100 focus-within:border-red-400">
-                <Globe className="mr-2 h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
+              <label className="relative inline-flex h-11 items-center rounded-xl border border-emerald-400/20 bg-[#06160d] px-3 text-xs text-emerald-100 focus-within:border-emerald-400">
+                <Globe className="mr-2 h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
                 <span className="sr-only">Filter by book language</span>
                 <select
                   value={selectedLanguage}
@@ -1285,7 +1285,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                     <option
                       key={lang.id}
                       value={lang.id}
-                      className="bg-[#19050a] text-white"
+                      className="bg-[#071a10] text-white"
                     >
                       {lang.label}
                     </option>
@@ -1301,7 +1301,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                 className={`inline-flex h-11 items-center gap-2 rounded-xl border px-4 text-xs font-semibold transition-colors whitespace-nowrap ${
                   activeCategory === 'my-list'
                     ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100'
-                    : 'border-red-400/20 bg-[#140206] text-rose-100 hover:border-red-400/50 hover:text-white'
+                    : 'border-emerald-400/20 bg-[#06160d] text-emerald-100 hover:border-emerald-400/50 hover:text-white'
                 }`}
               >
                 <Bookmark className="h-4 w-4 text-emerald-300" aria-hidden="true" />
@@ -1314,10 +1314,10 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
               <button
                 type="button"
                 onClick={onOpenAccount}
-                className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-red-400/20 bg-[#140206] px-3.5 text-xs font-medium text-rose-200 transition-colors hover:border-red-400/50 hover:text-white whitespace-nowrap"
+                className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-emerald-400/20 bg-[#06160d] px-3.5 text-xs font-medium text-emerald-200 transition-colors hover:border-emerald-400/50 hover:text-white whitespace-nowrap"
               >
                 <Cloud
-                  className={`h-4 w-4 ${isCloudSynced ? 'text-emerald-300' : 'text-rose-300/50'}`}
+                  className={`h-4 w-4 ${isCloudSynced ? 'text-emerald-300' : 'text-emerald-300/50'}`}
                   aria-hidden="true"
                 />
                 <span>{isCloudSynced ? 'Firebase Synced' : 'Sign in to Sync'}</span>
@@ -1336,8 +1336,8 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                   onClick={() => setActiveCategory(tab.id)}
                   className={`shrink-0 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                     active
-                      ? 'border-red-400 bg-red-600 text-white'
-                      : 'border-red-400/15 bg-[#24060d]/55 text-rose-200 hover:border-red-400/40 hover:text-white'
+                      ? 'border-emerald-400 bg-emerald-600 text-white'
+                      : 'border-emerald-400/15 bg-[#0b2417]/60 text-emerald-200 hover:border-emerald-400/40 hover:text-white'
                   }`}
                 >
                   {tab.label}
@@ -1353,7 +1353,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
                 <h2 className="text-lg font-bold tracking-tight text-white">My Saved Books</h2>
-                <p className="text-xs text-rose-200/65">
+                <p className="text-xs text-emerald-200/70">
                   {isCloudSynced
                     ? 'Synced live with your Firebase account across devices'
                     : 'Saved locally on this device · Sign in to sync with Firebase'}
@@ -1362,24 +1362,24 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
               <button
                 type="button"
                 onClick={() => setActiveCategory('browse')}
-                className="text-xs font-semibold text-red-300 hover:text-white"
+                className="text-xs font-semibold text-emerald-300 hover:text-white"
               >
                 ← Back to Browse All
               </button>
             </div>
 
             {watchlistBooks.length === 0 ? (
-              <div className="flex flex-col items-center justify-center rounded-3xl border border-red-400/20 bg-[#19050a]/85 px-6 py-16 text-center">
-                <Bookmark className="h-9 w-9 text-rose-300/55" aria-hidden="true" />
+              <div className="flex flex-col items-center justify-center rounded-3xl border border-emerald-400/20 bg-[#071a10]/85 px-6 py-16 text-center">
+                <Bookmark className="h-9 w-9 text-emerald-300/55" aria-hidden="true" />
                 <p className="mt-3 text-base font-bold text-white">No saved books yet</p>
-                <p className="mt-1 max-w-md text-xs text-rose-200/70">
+                <p className="mt-1 max-w-md text-xs text-emerald-200/70">
                   Tap the + button on any book cover or detail page to build your personal digital
                   reading shelf.
                 </p>
                 <button
                   type="button"
                   onClick={() => setActiveCategory('browse')}
-                  className="mt-5 inline-flex h-10 items-center rounded-xl bg-red-600 px-5 text-xs font-bold text-white hover:bg-red-500"
+                  className="mt-5 inline-flex h-10 items-center rounded-xl bg-emerald-600 px-5 text-xs font-bold text-white hover:bg-emerald-500"
                 >
                   Explore Books
                 </button>
@@ -1512,7 +1512,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                         ? 'Open Archive Digital Library'
                         : activeTabMeta.label}
                   </h2>
-                  <p className="text-xs text-rose-200/65 tabular-nums">
+                  <p className="text-xs text-emerald-200/70 tabular-nums">
                     {isLoading
                       ? `Querying Internet Archive (${activeLanguageLabel})…`
                       : `${totalFound.toLocaleString()}+ books indexed · ${activeLanguageLabel} · Page ${page} of ${totalPages.toLocaleString()}`}
@@ -1525,7 +1525,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                       type="button"
                       disabled={page <= 1}
                       onClick={() => void loadBooksPage(Math.max(1, page - 1), 'replace')}
-                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-red-400/20 bg-[#24060d]/70 px-3 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/50 hover:text-white disabled:opacity-40"
+                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-emerald-400/20 bg-[#0b2417]/75 px-3 text-xs font-semibold text-emerald-100 transition-colors hover:border-emerald-400/50 hover:text-white disabled:opacity-40"
                     >
                       <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Prev</span>
@@ -1534,7 +1534,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                       type="button"
                       disabled={page >= totalPages}
                       onClick={() => void loadBooksPage(Math.min(totalPages, page + 1), 'replace')}
-                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-red-400/20 bg-[#24060d]/70 px-3 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/50 hover:text-white disabled:opacity-40"
+                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-emerald-400/20 bg-[#0b2417]/75 px-3 text-xs font-semibold text-emerald-100 transition-colors hover:border-emerald-400/50 hover:text-white disabled:opacity-40"
                     >
                       <span>Next</span>
                       <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1560,10 +1560,10 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                   ))}
                 </div>
               ) : catalogBooks.length === 0 ? (
-                <div className="flex flex-col items-center justify-center rounded-3xl border border-red-400/20 bg-[#19050a]/85 px-6 py-16 text-center">
-                  <BookOpen className="h-9 w-9 text-rose-300/55" aria-hidden="true" />
+                <div className="flex flex-col items-center justify-center rounded-3xl border border-emerald-400/20 bg-[#071a10]/85 px-6 py-16 text-center">
+                  <BookOpen className="h-9 w-9 text-emerald-300/55" aria-hidden="true" />
                   <p className="mt-3 text-base font-bold text-white">No matching books found</p>
-                  <p className="mt-1 text-xs text-rose-200/70">
+                  <p className="mt-1 text-xs text-emerald-200/70">
                     Try another search term, switch language back to All Languages, or browse all
                     categories.
                   </p>
@@ -1575,7 +1575,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                       setSelectedLanguage('all');
                       setActiveCategory('browse');
                     }}
-                    className="mt-5 inline-flex h-10 items-center rounded-xl bg-red-600 px-5 text-xs font-bold text-white hover:bg-red-500"
+                    className="mt-5 inline-flex h-10 items-center rounded-xl bg-emerald-600 px-5 text-xs font-bold text-white hover:bg-emerald-500"
                   >
                     Reset Filters
                   </button>
@@ -1603,7 +1603,7 @@ export const BooksPage: React.FC<BooksPageProps> = React.memo(
                         type="button"
                         onClick={() => void loadBooksPage(page + 1, 'append')}
                         disabled={isLoadingMore}
-                        className="inline-flex h-10 items-center gap-2 rounded-xl border border-red-400/25 bg-[#24060d]/80 px-6 text-xs font-semibold text-white transition-colors hover:border-red-400/55 hover:bg-red-500/20 disabled:opacity-60"
+                        className="inline-flex h-10 items-center gap-2 rounded-xl border border-emerald-400/25 bg-[#0b2417]/80 px-6 text-xs font-semibold text-white transition-colors hover:border-emerald-400/55 hover:bg-emerald-500/20 disabled:opacity-60"
                       >
                         {isLoadingMore && (
                           <RefreshCw className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />

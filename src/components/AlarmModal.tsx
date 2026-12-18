@@ -94,14 +94,14 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
       aria-labelledby="alarm-modal-title"
     >
       <div
-        className="fixed inset-0 bg-[#0d0104]/75 backdrop-blur-sm"
+        className="fixed inset-0 bg-[#020a05]/75 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="relative z-10 flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-3xl border border-rose-200/80 bg-white/95 shadow-2xl backdrop-blur-2xl dark:border-red-500/25 dark:bg-[#19050a]/95">
+      <div className="relative z-10 flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-3xl border border-emerald-200/80 bg-white/95 shadow-2xl backdrop-blur-2xl dark:border-emerald-500/25 dark:bg-[#071a10]/95">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-200/80 px-6 py-4 dark:border-red-500/20">
+        <div className="flex items-center justify-between border-b border-slate-200/80 px-6 py-4 dark:border-emerald-500/20">
           <div className="flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-300">
               <Bell className="h-4 w-4" aria-hidden="true" />
@@ -113,7 +113,7 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
               >
                 World Alarms &amp; Hourly Chime
               </h2>
-              <p className="text-xs text-slate-500 dark:text-rose-200/70">
+              <p className="text-xs text-slate-500 dark:text-emerald-200/70">
                 Schedule alarms in any country&apos;s local timezone using Web Audio chimes.
               </p>
             </div>
@@ -122,7 +122,7 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close alarms dialog"
-            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-rose-200/70 dark:hover:bg-red-500/15 dark:hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-emerald-200/70 dark:hover:bg-emerald-500/15 dark:hover:text-white"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -131,12 +131,12 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
         {/* Scrollable Body */}
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
           {/* Hourly Chime Toggle Section */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/80 px-4 py-3.5 dark:border-red-500/18 dark:bg-[#120307]/80">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/80 px-4 py-3.5 dark:border-emerald-500/18 dark:bg-[#05140c]/80">
             <div>
               <p className="text-sm font-semibold text-slate-900 dark:text-white">
                 Hourly Chime
               </p>
-              <p className="text-xs text-slate-500 dark:text-rose-200/70">
+              <p className="text-xs text-slate-500 dark:text-emerald-200/70">
                 Play a gentle synthesized chime at the top of every hour (:00).
               </p>
             </div>
@@ -144,7 +144,7 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
               <button
                 type="button"
                 onClick={() => playHourlyChime()}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-red-400/20 dark:bg-red-950/40 dark:text-rose-100 dark:hover:bg-red-900/50"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-emerald-400/20 dark:bg-emerald-950/40 dark:text-emerald-100 dark:hover:bg-emerald-900/50"
               >
                 <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
                 Test
@@ -158,10 +158,10 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
                   onToggleHourlyChime(next);
                   if (next) playHourlyChime();
                 }}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                   hourlyChimeEnabled
-                    ? 'bg-red-600'
-                    : 'bg-slate-300 dark:bg-[#3a0b16]'
+                    ? 'bg-emerald-600'
+                    : 'bg-slate-300 dark:bg-[#0b2a19]'
                 }`}
               >
                 <span
@@ -174,7 +174,7 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
           </div>
 
           {/* Add New World Alarm Form */}
-          <form onSubmit={handleCreate} className="space-y-3 border-t border-slate-200/80 pt-5 dark:border-red-500/18">
+          <form onSubmit={handleCreate} className="space-y-3 border-t border-slate-200/80 pt-5 dark:border-emerald-500/18">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                 New Timezone Alarm
@@ -182,7 +182,7 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
               <button
                 type="button"
                 onClick={() => playAlarmChime()}
-                className="inline-flex items-center gap-1 text-xs font-medium text-red-600 hover:underline dark:text-red-400"
+                className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 hover:underline dark:text-emerald-400"
               >
                 <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
                 Preview Alarm Sound
@@ -194,7 +194,7 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
               <button
                 type="button"
                 onClick={() => setShowPicker((v) => !v)}
-                className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-2.5 text-left text-sm dark:border-red-500/20 dark:bg-[#120307]/85"
+                className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-2.5 text-left text-sm dark:border-emerald-500/20 dark:bg-[#05140c]/85"
               >
                 <span className="flex min-w-0 items-center gap-2.5">
                   <img
@@ -208,19 +208,19 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
                   <span className="truncate font-semibold text-slate-900 dark:text-white">
                     {selectedCountry.name}
                   </span>
-                  <span className="truncate text-xs text-slate-500 dark:text-rose-200/70">
+                  <span className="truncate text-xs text-slate-500 dark:text-emerald-200/70">
                     ({selectedCountry.capital})
                   </span>
                 </span>
-                <span className="text-xs font-medium text-red-600 dark:text-red-400">
+                <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
                   Change
                 </span>
               </button>
 
               {showPicker && (
-                <div className="mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg dark:border-red-500/25 dark:bg-[#140206]">
-                  <div className="flex items-center gap-2 border-b border-slate-200/80 px-3 py-2 dark:border-red-500/15">
-                    <Search className="h-4 w-4 text-rose-300/70" aria-hidden="true" />
+                <div className="mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg dark:border-emerald-500/25 dark:bg-[#05110a]">
+                  <div className="flex items-center gap-2 border-b border-slate-200/80 px-3 py-2 dark:border-emerald-500/15">
+                    <Search className="h-4 w-4 text-emerald-300/70" aria-hidden="true" />
                     <input
                       type="text"
                       value={countrySearch}
@@ -240,7 +240,7 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
                           setShowPicker(false);
                           setCountrySearch('');
                         }}
-                        className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100 dark:text-rose-100 dark:hover:bg-red-500/15"
+                        className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100 dark:text-emerald-100 dark:hover:bg-emerald-500/15"
                       >
                         <span className="flex min-w-0 items-center gap-2">
                           <img
@@ -252,9 +252,9 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
                             className="h-3 w-4.5 rounded-[2px] object-cover"
                           />
                           <span className="truncate font-medium">{c.name}</span>
-                          <span className="truncate text-xs text-rose-200/60">{c.capital}</span>
+                          <span className="truncate text-xs text-emerald-200/60">{c.capital}</span>
                         </span>
-                        <span className="tabular-clock text-xs text-rose-200/60">{c.timezone}</span>
+                        <span className="tabular-clock text-xs text-emerald-200/60">{c.timezone}</span>
                       </button>
                     ))}
                   </div>
@@ -270,7 +270,7 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
                   onChange={(e) => setAlarmTime(e.target.value)}
                   required
                   aria-label="Alarm time in target timezone"
-                  className="tabular-clock h-11 w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 text-sm font-semibold text-slate-900 dark:border-red-500/20 dark:bg-[#120307]/85 dark:text-white dark:[color-scheme:dark]"
+                  className="tabular-clock h-11 w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 text-sm font-semibold text-slate-900 dark:border-emerald-500/20 dark:bg-[#05140c]/85 dark:text-white dark:[color-scheme:dark]"
                 />
               </div>
               <div className="sm:col-span-5">
@@ -281,13 +281,13 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
                   placeholder="Label (e.g., Tokyo Open)"
                   maxLength={40}
                   aria-label="Alarm label"
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 text-sm text-slate-900 placeholder:text-slate-400 dark:border-red-500/20 dark:bg-[#120307]/85 dark:text-white dark:placeholder:text-rose-200/40"
+                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 text-sm text-slate-900 placeholder:text-slate-400 dark:border-emerald-500/20 dark:bg-[#05140c]/85 dark:text-white dark:placeholder:text-emerald-200/40"
                 />
               </div>
               <div className="sm:col-span-3">
                 <button
                   type="submit"
-                  className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-red-600 px-3 text-xs font-semibold text-white shadow-[0_0_18px_-4px_rgba(239,68,68,0.65)] transition-colors hover:bg-red-500"
+                  className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 text-xs font-semibold text-white shadow-[0_0_18px_-4px_rgba(16,185,129,0.65)] transition-colors hover:bg-emerald-500"
                 >
                   <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                   Add Alarm
@@ -297,16 +297,16 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
           </form>
 
           {/* Saved Alarms List */}
-          <div className="border-t border-slate-200/80 pt-5 dark:border-red-500/18">
+          <div className="border-t border-slate-200/80 pt-5 dark:border-emerald-500/18">
             <h3 className="mb-3 text-sm font-semibold text-slate-900 dark:text-white">
               Scheduled Alarms ({alarms.length})
             </h3>
             {alarms.length === 0 ? (
-              <p className="py-4 text-center text-xs text-slate-500 dark:text-rose-200/70">
+              <p className="py-4 text-center text-xs text-slate-500 dark:text-emerald-200/70">
                 No world alarms scheduled yet. Add an alarm above tied to any country&apos;s local time.
               </p>
             ) : (
-              <div className="divide-y divide-slate-200/70 dark:divide-red-500/12">
+              <div className="divide-y divide-slate-200/70 dark:divide-emerald-500/12">
                 {alarms.map((alarm) => {
                   const country = byIso.get(alarm.countryIso);
                   if (!country) return null;
@@ -336,16 +336,16 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
                               className={`tabular-clock text-base font-bold ${
                                 alarm.enabled
                                   ? 'text-slate-950 dark:text-white'
-                                  : 'text-slate-400 line-through dark:text-rose-300/40'
+                                  : 'text-slate-400 line-through dark:text-emerald-300/40'
                               }`}
                             >
                               {displayAlarmTime}
                             </span>
-                            <span className="truncate text-xs font-medium text-slate-700 dark:text-rose-100">
+                            <span className="truncate text-xs font-medium text-slate-700 dark:text-emerald-100">
                               {alarm.label}
                             </span>
                           </div>
-                          <p className="tabular-clock text-[11px] text-slate-500 dark:text-rose-200/70">
+                          <p className="tabular-clock text-[11px] text-slate-500 dark:text-emerald-200/70">
                             {country.name} · Now {liveClock.hours}:{liveClock.minutes}
                             {!is24Hour && liveClock.dayPeriod ? ` ${liveClock.dayPeriod}` : ''}
                           </p>
@@ -361,8 +361,8 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
                           onClick={() => onToggleAlarm(alarm.id)}
                           className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
                             alarm.enabled
-                              ? 'bg-red-600'
-                              : 'bg-slate-300 dark:bg-[#3a0b16]'
+                              ? 'bg-emerald-600'
+                              : 'bg-slate-300 dark:bg-[#0b2a19]'
                           }`}
                         >
                           <span
@@ -375,7 +375,7 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
                           type="button"
                           onClick={() => onDeleteAlarm(alarm.id)}
                           aria-label={`Delete alarm ${alarm.label}`}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-red-500/15 hover:text-red-400"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-amber-500/15 hover:text-amber-300"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -389,11 +389,11 @@ export const AlarmModal: React.FC<AlarmModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end border-t border-slate-200/80 bg-slate-50/75 px-6 py-3.5 dark:border-red-500/18 dark:bg-[#120307]/85">
+        <div className="flex items-center justify-end border-t border-slate-200/80 bg-slate-50/75 px-6 py-3.5 dark:border-emerald-500/18 dark:bg-[#05140c]/85">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl bg-slate-900 px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-red-600 dark:text-white dark:hover:bg-red-500"
+            className="rounded-xl bg-slate-900 px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-emerald-600 dark:text-white dark:hover:bg-emerald-500"
           >
             Done
           </button>

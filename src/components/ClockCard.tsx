@@ -128,8 +128,8 @@ export const ClockCard: React.FC<ClockCardProps> = React.memo(
               text: 'text-amber-700 dark:text-amber-300',
             }
           : {
-              dot: 'bg-rose-500 dark:bg-rose-400',
-              text: 'text-rose-700 dark:text-rose-300',
+              dot: 'bg-slate-400 dark:bg-emerald-300/40',
+              text: 'text-slate-600 dark:text-emerald-200/65',
             };
 
     return (
@@ -144,12 +144,12 @@ export const ClockCard: React.FC<ClockCardProps> = React.memo(
         tabIndex={0}
         role="button"
         aria-label={`Inspect ${country.name} (${country.capital}) details`}
-        className={`group relative cursor-pointer overflow-hidden rounded-2xl border p-5 text-left transition-transform duration-200 ease-out hover:-translate-y-0.5 [content-visibility:auto] [contain-intrinsic-size:236px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+        className={`group relative cursor-pointer overflow-hidden rounded-2xl border p-5 text-left transition-transform duration-200 ease-out hover:-translate-y-0.5 [content-visibility:auto] [contain-intrinsic-size:236px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
           isFocusedOnGlobe
-            ? 'bg-white/95 border-red-500/80 shadow-[0_6px_24px_-6px_rgba(220,38,38,0.28)] dark:bg-[#2a0610]/95 dark:border-red-400/70 dark:shadow-[0_12px_30px_-10px_rgba(239,68,68,0.42)]'
+            ? 'bg-white/95 border-emerald-500/80 shadow-[0_6px_24px_-6px_rgba(16,185,129,0.28)] dark:bg-[#0c2618]/95 dark:border-emerald-400/70 dark:shadow-[0_12px_30px_-10px_rgba(16,185,129,0.42)]'
             : isPinned
-              ? 'bg-white/95 border-rose-300/90 shadow-[0_4px_18px_-6px_rgba(225,29,72,0.16)] dark:bg-[#22050d]/92 dark:border-red-500/38'
-              : 'bg-white/92 border-rose-200/80 shadow-[0_2px_10px_-4px_rgba(69,10,10,0.08)] hover:border-rose-300/90 dark:bg-[#170409]/88 dark:border-red-500/18 dark:shadow-none dark:hover:border-red-400/38'
+              ? 'bg-white/95 border-emerald-300/90 shadow-[0_4px_18px_-6px_rgba(16,185,129,0.16)] dark:bg-[#0a2115]/92 dark:border-emerald-500/38'
+              : 'bg-white/92 border-emerald-200/80 shadow-[0_2px_10px_-4px_rgba(5,17,10,0.08)] hover:border-emerald-300/90 dark:bg-[#071a10]/88 dark:border-emerald-500/18 dark:shadow-none dark:hover:border-emerald-400/38'
         }`}
       >
         {/* Lightweight Day / Night corner tint (zero GPU blur layer cost) */}
@@ -158,7 +158,7 @@ export const ClockCard: React.FC<ClockCardProps> = React.memo(
           className={`pointer-events-none absolute inset-0 opacity-65 transition-opacity duration-200 group-hover:opacity-100 ${
             clock.isDaytime
               ? 'bg-[radial-gradient(circle_at_95%_5%,rgba(251,191,36,0.14),transparent_48%)]'
-              : 'bg-[radial-gradient(circle_at_95%_5%,rgba(225,29,72,0.22),transparent_50%)]'
+              : 'bg-[radial-gradient(circle_at_95%_5%,rgba(20,184,166,0.20),transparent_50%)]'
           }`}
         />
 
@@ -190,7 +190,7 @@ export const ClockCard: React.FC<ClockCardProps> = React.memo(
               <h3 className="truncate text-[15px] font-semibold tracking-tight text-slate-900 dark:text-white">
                 {country.name}
               </h3>
-              <p className="truncate text-xs text-slate-500 dark:text-rose-200/70">
+              <p className="truncate text-xs text-slate-500 dark:text-emerald-200/70">
                 {country.capital}
               </p>
             </div>
@@ -201,9 +201,9 @@ export const ClockCard: React.FC<ClockCardProps> = React.memo(
             {isLocked && (
               <span
                 title="Neon Pro required to unlock all 215 countries"
-                className="mr-1 inline-flex items-center gap-1 rounded-lg border border-red-400/50 bg-red-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-100 shadow-[0_0_12px_rgba(239,68,68,0.35)]"
+                className="mr-1 inline-flex items-center gap-1 rounded-lg border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-100 shadow-[0_0_12px_rgba(16,185,129,0.35)]"
               >
-                <Lock className="h-2.5 w-2.5 text-red-300" aria-hidden="true" />
+                <Lock className="h-2.5 w-2.5 text-emerald-300" aria-hidden="true" />
                 Pro
               </span>
             )}
@@ -212,10 +212,10 @@ export const ClockCard: React.FC<ClockCardProps> = React.memo(
               onClick={handleGlobe}
               aria-label={`Focus 3D globe on ${country.name}`}
               title="Focus on 3D Globe"
-              className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+              className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                 isFocusedOnGlobe
-                  ? 'text-red-600 bg-red-500/15 dark:text-red-400'
-                  : 'text-slate-400 hover:bg-rose-100 hover:text-rose-800 dark:text-rose-200/65 dark:hover:bg-red-500/15 dark:hover:text-white'
+                  ? 'text-emerald-600 bg-emerald-500/15 dark:text-emerald-400'
+                  : 'text-slate-400 hover:bg-emerald-100 hover:text-emerald-800 dark:text-emerald-200/65 dark:hover:bg-emerald-500/15 dark:hover:text-white'
               }`}
             >
               <Compass className="h-3.5 w-3.5" aria-hidden="true" />
@@ -226,10 +226,10 @@ export const ClockCard: React.FC<ClockCardProps> = React.memo(
               onClick={handleCopy}
               aria-label={`Copy time for ${country.name}`}
               title="Copy date & time"
-              className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+              className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                 isCopied
                   ? 'text-emerald-600 bg-emerald-500/10 dark:text-emerald-400'
-                  : 'text-slate-400 hover:bg-rose-100 hover:text-rose-800 dark:text-rose-200/65 dark:hover:bg-red-500/15 dark:hover:text-white'
+                  : 'text-slate-400 hover:bg-emerald-100 hover:text-emerald-800 dark:text-emerald-200/65 dark:hover:bg-emerald-500/15 dark:hover:text-white'
               }`}
             >
               {isCopied ? (
@@ -249,10 +249,10 @@ export const ClockCard: React.FC<ClockCardProps> = React.memo(
               }
               aria-pressed={isPinned}
               title={isPinned ? 'Unpin favorite' : 'Pin to top'}
-              className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+              className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                 isPinned
                   ? 'text-amber-500 hover:bg-amber-500/10 dark:text-amber-400'
-                  : 'text-slate-400 hover:bg-rose-100 hover:text-rose-800 dark:text-rose-200/65 dark:hover:bg-red-500/15 dark:hover:text-white'
+                  : 'text-slate-400 hover:bg-emerald-100 hover:text-emerald-800 dark:text-emerald-200/65 dark:hover:bg-emerald-500/15 dark:hover:text-white'
               }`}
             >
               <Star
@@ -281,18 +281,18 @@ export const ClockCard: React.FC<ClockCardProps> = React.memo(
                   {clock.hours}:{clock.minutes}
                 </span>
                 {!is24Hour && clock.dayPeriod && (
-                  <span className="text-[11px] font-semibold text-red-600 dark:text-red-400">
+                  <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
                     {clock.dayPeriod}
                   </span>
                 )}
               </div>
-              <p className="mt-1 truncate text-xs text-slate-600 dark:text-rose-100/80">
+              <p className="mt-1 truncate text-xs text-slate-600 dark:text-emerald-100/80">
                 {clock.shortDate}
                 {showDayDelta && (
                   <span
                     className={`ml-1 font-medium ${
                       clock.dayDeltaLabel === 'Tomorrow'
-                        ? 'text-red-600 dark:text-red-400'
+                        ? 'text-emerald-600 dark:text-emerald-400'
                         : 'text-amber-600 dark:text-amber-400'
                     }`}
                   >
@@ -315,16 +315,16 @@ export const ClockCard: React.FC<ClockCardProps> = React.memo(
               <div className="flex items-baseline gap-1.5">
                 <div className="tabular-clock flex items-baseline text-[1.9rem] leading-none font-semibold tracking-tight text-slate-950 dark:text-white">
                   <span>{clock.hours}</span>
-                  <span className="mx-[1px] text-slate-400 dark:text-red-300/45">:</span>
+                  <span className="mx-[1px] text-slate-400 dark:text-emerald-300/45">:</span>
                   <span>{clock.minutes}</span>
                   {!isCompareMode && (
-                    <span className="ml-0.5 text-[1.1rem] font-medium text-slate-400 dark:text-rose-200/70">
+                    <span className="ml-0.5 text-[1.1rem] font-medium text-slate-400 dark:text-emerald-200/70">
                       :{clock.seconds}
                     </span>
                   )}
                 </div>
                 {!is24Hour && clock.dayPeriod && (
-                  <span className="tabular-clock text-xs font-semibold tracking-wide text-red-600 dark:text-red-400">
+                  <span className="tabular-clock text-xs font-semibold tracking-wide text-emerald-600 dark:text-emerald-400">
                     {clock.dayPeriod}
                   </span>
                 )}
@@ -341,17 +341,17 @@ export const ClockCard: React.FC<ClockCardProps> = React.memo(
             </div>
 
             {/* Date Line */}
-            <div className="relative mt-2 flex items-center gap-1.5 text-[12.5px] text-slate-600 dark:text-rose-100/80">
+            <div className="relative mt-2 flex items-center gap-1.5 text-[12.5px] text-slate-600 dark:text-emerald-100/80">
               <span className="truncate">{clock.fullDate}</span>
               {showDayDelta && (
                 <>
-                  <span aria-hidden="true" className="text-slate-300 dark:text-red-400/40">
+                  <span aria-hidden="true" className="text-slate-300 dark:text-emerald-400/40">
                     ·
                   </span>
                   <span
                     className={`shrink-0 font-medium ${
                       clock.dayDeltaLabel === 'Tomorrow'
-                        ? 'text-red-600 dark:text-red-400'
+                        ? 'text-emerald-600 dark:text-emerald-400'
                         : 'text-amber-600 dark:text-amber-400'
                     }`}
                   >
@@ -364,25 +364,25 @@ export const ClockCard: React.FC<ClockCardProps> = React.memo(
         )}
 
         {/* Weather & Currency LKR Rate Strip */}
-        <div className="relative mt-3.5 flex items-center justify-between gap-2 border-t border-slate-200/65 pt-2.5 text-[11.5px] dark:border-red-500/15">
-          <div className="flex min-w-0 items-center gap-1.5 text-slate-600 dark:text-rose-100/85">
+        <div className="relative mt-3.5 flex items-center justify-between gap-2 border-t border-slate-200/65 pt-2.5 text-[11.5px] dark:border-emerald-500/15">
+          <div className="flex min-w-0 items-center gap-1.5 text-slate-600 dark:text-emerald-100/85">
             {weather ? (
               <>
                 <WeatherIcon kind={weather.icon} className="h-3.5 w-3.5 shrink-0" />
                 <span className="tabular-clock shrink-0 font-semibold text-slate-800 dark:text-white">
                   {formatTemperature(weather.tempC, tempUnit)}
                 </span>
-                <span className="truncate text-slate-500 dark:text-rose-200/65">
+                <span className="truncate text-slate-500 dark:text-emerald-200/65">
                   {weather.label}
                 </span>
               </>
             ) : (
-              <span className="text-slate-400 dark:text-rose-200/45">Weather…</span>
+              <span className="text-slate-400 dark:text-emerald-200/45">Weather…</span>
             )}
           </div>
 
           <span
-            className="tabular-clock shrink-0 text-slate-500 dark:text-rose-200/75"
+            className="tabular-clock shrink-0 text-slate-500 dark:text-emerald-200/75"
             title={`${country.currency} (${country.currencySymbol}) exchange reference`}
           >
             {lkrRateLabel}
@@ -390,9 +390,9 @@ export const ClockCard: React.FC<ClockCardProps> = React.memo(
         </div>
 
         {/* Season & Daylight Duration Bar */}
-        <div className="relative mt-3 border-t border-slate-200/65 pt-2.5 dark:border-red-500/15">
-          <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-rose-200/70">
-            <span className="font-medium text-slate-700 dark:text-rose-100">
+        <div className="relative mt-3 border-t border-slate-200/65 pt-2.5 dark:border-emerald-500/15">
+          <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-emerald-200/70">
+            <span className="font-medium text-slate-700 dark:text-emerald-100">
               {seasonInfo.season}
             </span>
             <span className="tabular-clock flex items-center gap-2">
@@ -401,36 +401,36 @@ export const ClockCard: React.FC<ClockCardProps> = React.memo(
                 {daylight.sunriseStr}
               </span>
               <span className="inline-flex items-center gap-0.5" title="Sunset">
-                <Sunset className="h-3 w-3 text-rose-500 dark:text-rose-400" aria-hidden="true" />
+                <Sunset className="h-3 w-3 text-teal-500 dark:text-teal-400" aria-hidden="true" />
                 {daylight.sunsetStr}
               </span>
             </span>
-            <span className="tabular-clock shrink-0 font-medium text-slate-600 dark:text-rose-100/85" title="Total daylight duration">
+            <span className="tabular-clock shrink-0 font-medium text-slate-600 dark:text-emerald-100/85" title="Total daylight duration">
               {daylight.daylightHoursStr}
             </span>
           </div>
           <div
-            className="relative mt-1.5 h-1 w-full overflow-hidden rounded-full bg-slate-200/90 dark:bg-red-950/75"
+            className="relative mt-1.5 h-1 w-full overflow-hidden rounded-full bg-slate-200/90 dark:bg-emerald-950/75"
             title={`Daylight progress: ${daylight.progressPercent}%`}
           >
             <div
               style={{ width: `${daylight.progressPercent}%` }}
               className={`h-full rounded-full transition-all duration-300 ${
                 daylight.isAfterSunriseBeforeSunset
-                  ? 'bg-gradient-to-r from-amber-400 via-rose-500 to-red-500'
-                  : 'bg-rose-500/65 dark:bg-red-500/60'
+                  ? 'bg-gradient-to-r from-amber-400 via-lime-400 to-emerald-500'
+                  : 'bg-teal-500/65 dark:bg-emerald-500/60'
               }`}
             />
           </div>
         </div>
 
         {/* Bottom Metadata Footer: UTC Offset + IANA + Day/Night */}
-        <div className="relative mt-2.5 flex items-center justify-between gap-2 border-t border-slate-200/65 pt-2.5 text-[11.5px] dark:border-red-500/15">
-          <div className="flex min-w-0 items-center gap-1.5 text-slate-500 dark:text-rose-200/70">
-            <span className="tabular-clock shrink-0 font-medium text-slate-700 dark:text-rose-100">
+        <div className="relative mt-2.5 flex items-center justify-between gap-2 border-t border-slate-200/65 pt-2.5 text-[11.5px] dark:border-emerald-500/15">
+          <div className="flex min-w-0 items-center gap-1.5 text-slate-500 dark:text-emerald-200/70">
+            <span className="tabular-clock shrink-0 font-medium text-slate-700 dark:text-emerald-100">
               {clock.utcOffset}
             </span>
-            <span aria-hidden="true" className="text-slate-300 dark:text-red-400/40">
+            <span aria-hidden="true" className="text-slate-300 dark:text-emerald-400/40">
               ·
             </span>
             <span className="truncate" title={country.timezone}>
@@ -442,7 +442,7 @@ export const ClockCard: React.FC<ClockCardProps> = React.memo(
             className={`flex shrink-0 items-center gap-1 font-medium ${
               clock.isDaytime
                 ? 'text-amber-600 dark:text-amber-300'
-                : 'text-rose-600 dark:text-rose-300'
+                : 'text-teal-600 dark:text-teal-300'
             }`}
             title={clock.isDaytime ? 'Daytime (6:00 AM – 6:00 PM)' : 'Nighttime (6:00 PM – 6:00 AM)'}
           >

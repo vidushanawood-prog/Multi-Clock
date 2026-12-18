@@ -98,7 +98,7 @@ export const NeonFireCelebration: React.FC<NeonFireCelebrationProps> = ({
 
     let animId = 0;
     const particles: FireParticle[] = [];
-    const neonHues = [0, 8, 18, 345, 355]; // crimson, scarlet, fiery orange-red
+    const neonHues = [142, 158, 120, 88, 46]; // botanical emerald, teal, lime, warm gold
 
     const resize = () => {
       canvas.width = window.innerWidth;
@@ -146,7 +146,7 @@ export const NeonFireCelebration: React.FC<NeonFireCelebrationProps> = ({
 
     const tick = () => {
       ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = 'rgba(20, 2, 6, 0.22)';
+      ctx.fillStyle = 'rgba(4, 15, 9, 0.22)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       spawnFlames();
@@ -170,15 +170,15 @@ export const NeonFireCelebration: React.FC<NeonFireCelebrationProps> = ({
           p.vx *= 0.985;
           ctx.beginPath();
           ctx.arc(p.x, p.y, Math.max(1, p.size * alpha), 0, Math.PI * 2);
-          ctx.fillStyle = `hsla(${p.hue}, 100%, 68%, ${alpha})`;
+          ctx.fillStyle = `hsla(${p.hue}, 85%, 64%, ${alpha})`;
           ctx.fill();
         } else {
           p.vx += Math.sin(p.life * 0.15 + p.x * 0.01) * 0.12;
           const radius = Math.max(2, p.size * (1 - progress * 0.72));
           const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius);
-          grad.addColorStop(0, `hsla(${p.hue}, 100%, 82%, ${alpha * 0.9})`);
-          grad.addColorStop(0.5, `hsla(${p.hue}, 100%, 55%, ${alpha * 0.45})`);
-          grad.addColorStop(1, `hsla(${p.hue}, 100%, 40%, 0)`);
+          grad.addColorStop(0, `hsla(${p.hue}, 85%, 78%, ${alpha * 0.9})`);
+          grad.addColorStop(0.5, `hsla(${p.hue}, 85%, 50%, ${alpha * 0.45})`);
+          grad.addColorStop(1, `hsla(${p.hue}, 85%, 35%, 0)`);
           ctx.fillStyle = grad;
           ctx.beginPath();
           ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
@@ -201,32 +201,32 @@ export const NeonFireCelebration: React.FC<NeonFireCelebrationProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[140] flex items-center justify-center overflow-hidden bg-[#120206]/92 p-4"
+      className="fixed inset-0 z-[140] flex items-center justify-center overflow-hidden bg-[#040f09]/92 p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Pro Plan Activated Celebration"
     >
       <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 h-full w-full" />
 
-      <div className="relative z-10 w-full max-w-2xl rounded-3xl border border-red-400/55 bg-[#19050a]/85 p-7 text-center shadow-[0_0_90px_rgba(239,68,68,0.5),0_0_120px_rgba(244,63,94,0.3)] backdrop-blur-md sm:p-10">
+      <div className="relative z-10 w-full max-w-2xl rounded-3xl border border-emerald-400/55 bg-[#071a10]/85 p-7 text-center shadow-[0_0_90px_rgba(16,185,129,0.45),0_0_120px_rgba(132,204,22,0.25)] backdrop-blur-md sm:p-10">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close celebration"
-          className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-red-400/25 bg-[#24060d]/85 text-rose-200 transition hover:border-red-400/60 hover:text-white"
+          className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-400/25 bg-[#0b2417]/85 text-emerald-200 transition hover:border-emerald-400/60 hover:text-white"
         >
           <X className="h-4 w-4" />
         </button>
 
-        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-3xl border border-red-400/60 bg-gradient-to-br from-red-500/35 via-rose-600/30 to-amber-500/30 text-red-200 shadow-[0_0_40px_rgba(239,68,68,0.65)]">
+        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-3xl border border-emerald-400/60 bg-gradient-to-br from-emerald-500/35 via-teal-600/30 to-amber-500/30 text-emerald-200 shadow-[0_0_40px_rgba(16,185,129,0.55)]">
           <Crown className="h-8 w-8 text-amber-300" />
         </div>
 
-        <h2 className="bg-gradient-to-r from-red-300 via-white to-rose-300 bg-clip-text text-2xl font-black tracking-tight text-transparent drop-shadow-[0_0_24px_rgba(239,68,68,0.65)] sm:text-4xl">
-          🔥 YOUR PRO PLAN IS ACTIVATED! 🔥
+        <h2 className="bg-gradient-to-r from-emerald-300 via-white to-lime-300 bg-clip-text text-2xl font-black tracking-tight text-transparent drop-shadow-[0_0_24px_rgba(16,185,129,0.55)] sm:text-4xl">
+          ✨ YOUR PRO PLAN IS ACTIVATED! ✨
         </h2>
 
-        <p className="mx-auto mt-3 max-w-xl text-sm font-semibold leading-relaxed text-rose-100 sm:text-base">
+        <p className="mx-auto mt-3 max-w-xl text-sm font-semibold leading-relaxed text-emerald-100 sm:text-base">
           All 215 Countries, Live TV, Radio, Entertainment &amp; Movies Unlocked for 30 Days
         </p>
 
@@ -234,7 +234,7 @@ export const NeonFireCelebration: React.FC<NeonFireCelebrationProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-red-600 via-rose-500 to-amber-500 px-6 py-3 text-sm font-black text-white shadow-[0_0_32px_rgba(239,68,68,0.55)] transition hover:scale-[1.02] hover:brightness-110"
+            className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-500 to-lime-500 px-6 py-3 text-sm font-black text-white shadow-[0_0_32px_rgba(16,185,129,0.48)] transition hover:scale-[1.02] hover:brightness-110"
           >
             <Sparkles className="h-4 w-4" />
             Explore Everything Unlocked
@@ -247,7 +247,7 @@ export const NeonFireCelebration: React.FC<NeonFireCelebrationProps> = ({
                 onClose();
                 onViewReceipt();
               }}
-              className="inline-flex items-center gap-2 rounded-2xl border border-red-400/45 bg-[#24060d]/90 px-5 py-3 text-sm font-bold text-red-200 transition hover:bg-red-500/20"
+              className="inline-flex items-center gap-2 rounded-2xl border border-emerald-400/45 bg-[#0b2417]/90 px-5 py-3 text-sm font-bold text-emerald-200 transition hover:bg-emerald-500/20"
             >
               <Receipt className="h-4 w-4" />
               View Receipt

@@ -149,10 +149,10 @@ const ChannelLogoBadge = React.memo(
       <div
         className={`flex ${boxClass} shrink-0 items-center justify-center overflow-hidden border ${
           isSelected
-            ? 'border-red-400/60 bg-red-500/20'
+            ? 'border-emerald-400/60 bg-emerald-500/20'
             : channel.category === 'sri-lanka'
               ? 'border-amber-400/35 bg-amber-500/12'
-              : 'border-red-400/15 bg-[#140206]/90'
+              : 'border-emerald-400/15 bg-[#06160d]/90'
         }`}
       >
         {showLogo ? (
@@ -170,10 +170,10 @@ const ChannelLogoBadge = React.memo(
             category={channel.category}
             className={`h-4 w-4 ${
               isSelected
-                ? 'text-red-300'
+                ? 'text-emerald-300'
                 : channel.category === 'sri-lanka'
                   ? 'text-amber-300'
-                  : 'text-rose-200/60'
+                  : 'text-emerald-200/65'
             }`}
           />
         )}
@@ -313,10 +313,10 @@ const VirtualChannelList: React.FC<VirtualChannelListProps> = React.memo(
                     style={{ height: `${VIRTUAL_ROW_HEIGHT}px` }}
                     className={`flex w-full items-center gap-3 px-4 text-left transition-colors ${
                       isSelected
-                        ? 'bg-red-500/22 text-white'
+                        ? 'bg-emerald-500/22 text-white'
                         : isUnavailable
-                          ? 'bg-transparent text-rose-200/40 hover:bg-red-500/[0.06]'
-                          : 'bg-transparent text-rose-100 hover:bg-red-500/[0.1]'
+                          ? 'bg-transparent text-emerald-200/40 hover:bg-emerald-500/[0.06]'
+                          : 'bg-transparent text-emerald-100 hover:bg-emerald-500/[0.1]'
                     }`}
                   >
                     <ChannelLogoBadge
@@ -331,16 +331,16 @@ const VirtualChannelList: React.FC<VirtualChannelListProps> = React.memo(
                       <div className="flex items-center gap-2">
                         <p
                           className={`truncate text-xs font-bold sm:text-[13px] ${
-                            isUnavailable ? 'text-rose-200/40 line-through' : 'text-white'
+                            isUnavailable ? 'text-emerald-200/40 line-through' : 'text-white'
                           }`}
                         >
                           {ch.name}
                         </p>
                       </div>
-                      <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-rose-200/65">
+                      <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-emerald-200/65">
                         <span
                           className={`truncate font-medium ${
-                            ch.category === 'sri-lanka' ? 'text-amber-300/90' : 'text-rose-200/65'
+                            ch.category === 'sri-lanka' ? 'text-amber-300/90' : 'text-emerald-200/65'
                           }`}
                         >
                           {CATEGORY_LABELS[ch.category]}
@@ -354,7 +354,7 @@ const VirtualChannelList: React.FC<VirtualChannelListProps> = React.memo(
                         {isUnavailable ? (
                           <>
                             <span aria-hidden="true">·</span>
-                            <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-rose-400">
+                            <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-orange-400">
                               <XCircle className="h-3 w-3" aria-hidden="true" />
                               Unavailable
                             </span>
@@ -374,18 +374,18 @@ const VirtualChannelList: React.FC<VirtualChannelListProps> = React.memo(
                     </div>
 
                     {locked ? (
-                      <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-rose-300">
-                        <Lock className="h-3 w-3 text-red-300" aria-hidden="true" />
+                      <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-amber-300">
+                        <Lock className="h-3 w-3 text-amber-300" aria-hidden="true" />
                         <span>Pro</span>
                       </span>
                     ) : (
                       <span
                         className={`shrink-0 text-[11px] font-semibold ${
                           isSelected
-                            ? 'text-red-300'
+                            ? 'text-emerald-300'
                             : isUnavailable
-                              ? 'text-rose-200/45'
-                              : 'text-rose-200/80'
+                              ? 'text-emerald-200/45'
+                              : 'text-emerald-200/80'
                         }`}
                       >
                         {isSelected ? 'Playing' : 'Watch'}
@@ -407,7 +407,7 @@ const VirtualChannelList: React.FC<VirtualChannelListProps> = React.memo(
               }
             }}
             aria-label="Scroll channel list back to top"
-            className="absolute right-4 bottom-4 inline-flex h-9 items-center gap-1.5 rounded-xl border border-red-400/40 bg-[#140206]/92 px-3 text-xs font-semibold text-rose-200 shadow-lg backdrop-blur-md transition-colors hover:bg-[#24060d] hover:text-white"
+            className="absolute right-4 bottom-4 inline-flex h-9 items-center gap-1.5 rounded-xl border border-emerald-400/40 bg-[#06160d]/92 px-3 text-xs font-semibold text-emerald-200 shadow-lg backdrop-blur-md transition-colors hover:bg-[#0b2417] hover:text-white"
           >
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Top</span>
@@ -1538,14 +1538,14 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
     return (
       <div className="space-y-5">
         {/* 1. Entertainment Live Top Header Strip — Immediately displays "20,000+ LIVE CHANNELS" */}
-        <section className="flex flex-col justify-between gap-4 rounded-3xl border border-red-400/30 bg-[#19050a]/90 p-5 sm:flex-row sm:items-center sm:p-6">
+        <section className="flex flex-col justify-between gap-4 rounded-3xl border border-emerald-400/30 bg-[#071a10]/90 p-5 sm:flex-row sm:items-center sm:p-6">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="inline-flex items-center rounded-lg border border-red-400/45 bg-red-500/18 px-2.5 py-1 font-mono text-[11px] font-extrabold tracking-wider text-rose-200 tabular-nums shadow-[0_0_20px_-6px_rgba(244,63,94,0.65)]">
+              <span className="inline-flex items-center rounded-lg border border-emerald-400/45 bg-emerald-500/18 px-2.5 py-1 font-mono text-[11px] font-extrabold tracking-wider text-emerald-200 tabular-nums shadow-[0_0_20px_-6px_rgba(16,185,129,0.55)]">
                 {TARGET_CHANNEL_BADGE_TEXT}
               </span>
-              <span className="font-semibold text-red-300">Entertainment Live TV</span>
-              <span aria-hidden="true" className="text-rose-300/40">
+              <span className="font-semibold text-emerald-300">Entertainment Live TV</span>
+              <span aria-hidden="true" className="text-emerald-300/40">
                 ·
               </span>
               <span className="tabular-nums text-emerald-300">
@@ -1553,17 +1553,17 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
               </span>
               {channels.length > INITIAL_SEED_CHANNELS.length && (
                 <>
-                  <span aria-hidden="true" className="text-rose-300/40">
+                  <span aria-hidden="true" className="text-emerald-300/40">
                     ·
                   </span>
-                  <span className="tabular-nums text-rose-200/65">
+                  <span className="tabular-nums text-emerald-200/70">
                     {channels.length.toLocaleString()} indexed
                   </span>
                 </>
               )}
               {isScanningHealth && (
                 <>
-                  <span aria-hidden="true" className="text-rose-300/40">
+                  <span aria-hidden="true" className="text-emerald-300/40">
                     ·
                   </span>
                   <span className="tabular-nums text-amber-300">
@@ -1577,14 +1577,14 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
               {selectedChannel ? selectedChannel.name : 'Entertainment Live Broadcast'}
             </h1>
 
-            <p className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-rose-200/70 sm:text-sm">
+            <p className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-emerald-200/70 sm:text-sm">
               {selectedChannel ? (
                 <>
                   <span
                     className={
                       selectedChannel.category === 'sri-lanka'
                         ? 'font-semibold text-amber-300'
-                        : 'text-rose-100'
+                        : 'text-emerald-100'
                     }
                   >
                     {selectedChannel.categories
@@ -1625,7 +1625,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
               type="button"
               onClick={handleNextWorkingChannel}
               disabled={channels.length <= 1}
-              className="inline-flex h-10 items-center gap-2 rounded-xl bg-red-600 px-4 text-xs font-bold text-white transition-colors hover:bg-red-500 disabled:opacity-50 whitespace-nowrap"
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-600 px-4 text-xs font-bold text-white transition-colors hover:bg-emerald-500 disabled:opacity-50 whitespace-nowrap"
             >
               <SkipForward className="h-4 w-4" aria-hidden="true" />
               <span>Next Working</span>
@@ -1635,10 +1635,10 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
               type="button"
               onClick={() => void fetchPlaylists(true)}
               disabled={isLoadingPlaylist}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-red-400/20 bg-[#24060d]/70 px-3.5 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/50 hover:bg-red-500/20 hover:text-white disabled:opacity-60 whitespace-nowrap"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-emerald-400/20 bg-[#0b2417]/75 px-3.5 text-xs font-semibold text-emerald-100 transition-colors hover:border-emerald-400/50 hover:bg-emerald-500/20 hover:text-white disabled:opacity-60 whitespace-nowrap"
             >
               <RefreshCw
-                className={`h-3.5 w-3.5 text-red-300 ${isLoadingPlaylist ? 'animate-spin' : ''}`}
+                className={`h-3.5 w-3.5 text-emerald-300 ${isLoadingPlaylist ? 'animate-spin' : ''}`}
                 aria-hidden="true"
               />
               <span>Refresh</span>
@@ -1664,26 +1664,26 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(tab.id)}
-                  className={`inline-flex h-10 items-center gap-2 rounded-xl px-3.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 ${
+                  className={`inline-flex h-10 items-center gap-2 rounded-xl px-3.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
                     isActive
                       ? isSl
                         ? 'bg-amber-400 text-slate-950'
-                        : 'bg-red-600 text-white shadow-[0_0_18px_-6px_rgba(220,38,38,0.8)]'
+                        : 'bg-emerald-600 text-white shadow-[0_0_18px_-6px_rgba(16,185,129,0.75)]'
                       : isSl
                         ? 'border border-amber-400/35 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20'
-                        : 'border border-red-400/20 bg-[#19050a]/85 text-rose-100 hover:border-red-400/50 hover:bg-[#24060d] hover:text-white'
+                        : 'border border-emerald-400/20 bg-[#071a10]/85 text-emerald-100 hover:border-emerald-400/50 hover:bg-[#0b2417] hover:text-white'
                   }`}
                 >
                   <CategoryIcon
                     category={tab.id}
                     className={`h-3.5 w-3.5 ${
-                      isActive ? (isSl ? 'text-slate-950' : 'text-white') : isSl ? 'text-amber-300' : 'text-red-300'
+                      isActive ? (isSl ? 'text-slate-950' : 'text-white') : isSl ? 'text-amber-300' : 'text-emerald-300'
                     }`}
                   />
                   <span>{tab.label}</span>
                   <span
                     className={`tabular-nums text-[11px] font-medium ${
-                      isActive ? (isSl ? 'text-slate-900/80' : 'text-rose-100/85') : 'text-rose-200/60'
+                      isActive ? (isSl ? 'text-slate-900/80' : 'text-emerald-100/90') : 'text-emerald-200/60'
                     }`}
                   >
                     {tab.id === 'all' && channels.length < 20000
@@ -1701,13 +1701,13 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
           {/* Left: Sleek Category Filter Sidebar (Desktop xl+) */}
           <aside
             aria-label="Category filter sidebar"
-            className="hidden flex-col overflow-hidden rounded-3xl border border-red-400/20 bg-[#19050a]/90 xl:flex"
+            className="hidden flex-col overflow-hidden rounded-3xl border border-emerald-400/20 bg-[#071a10]/90 xl:flex"
           >
             <div className="border-b border-white/[0.08] px-4 py-3.5">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-rose-200">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-emerald-200">
                 Categories
               </h2>
-              <p className="mt-0.5 tabular-nums text-[11px] text-rose-200/65">
+              <p className="mt-0.5 tabular-nums text-[11px] text-emerald-200/70">
                 {loadedPlaylistsCount > 0
                   ? `${loadedPlaylistsCount}/${totalPlaylistsCount} global IPTV feeds`
                   : 'Syncing 9 IPTV networks…'}
@@ -1728,21 +1728,21 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveCategory(tab.id)}
-                    className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 ${
+                    className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
                       isActive
                         ? isSl
                           ? 'bg-amber-400 text-slate-950'
-                          : 'bg-red-600 text-white shadow-[0_0_20px_-8px_rgba(220,38,38,0.85)]'
+                          : 'bg-emerald-600 text-white shadow-[0_0_20px_-8px_rgba(16,185,129,0.75)]'
                         : isSl
                           ? 'border border-amber-400/25 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20'
-                          : 'text-rose-100 hover:bg-red-500/12 hover:text-white'
+                          : 'text-emerald-100 hover:bg-emerald-500/12 hover:text-white'
                     }`}
                   >
                     <span className="flex min-w-0 items-center gap-2">
                       <CategoryIcon
                         category={tab.id}
                         className={`h-3.5 w-3.5 shrink-0 ${
-                          isActive ? (isSl ? 'text-slate-950' : 'text-white') : isSl ? 'text-amber-300' : 'text-red-300'
+                          isActive ? (isSl ? 'text-slate-950' : 'text-white') : isSl ? 'text-amber-300' : 'text-emerald-300'
                         }`}
                       />
                       <span className="truncate">{tab.label}</span>
@@ -1752,10 +1752,10 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                         isActive
                           ? isSl
                             ? 'font-bold text-slate-950/85'
-                            : 'font-bold text-rose-100/90'
+                            : 'font-bold text-emerald-100/90'
                           : liveCount > 0
                             ? 'text-emerald-300'
-                            : 'text-rose-200/45'
+                            : 'text-emerald-200/45'
                       }`}
                     >
                       {tab.id === 'all' && channels.length < 20000
@@ -1774,7 +1774,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                 className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-[11px] font-semibold transition-colors ${
                   liveOnly
                     ? 'border-emerald-400/50 bg-emerald-500/18 text-emerald-200'
-                    : 'border-red-400/20 bg-[#140206]/80 text-rose-100 hover:border-emerald-400/35 hover:text-white'
+                    : 'border-emerald-400/20 bg-[#06160d]/80 text-emerald-100 hover:border-emerald-400/35 hover:text-white'
                 }`}
               >
                 <span>Working Live Only</span>
@@ -1786,8 +1786,8 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                 onClick={() => setHideOffline((v) => !v)}
                 className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-[11px] font-semibold transition-colors ${
                   hideOffline
-                    ? 'border-red-400/50 bg-red-500/18 text-rose-200'
-                    : 'border-red-400/20 bg-[#140206]/80 text-rose-100 hover:border-red-400/40 hover:text-white'
+                    ? 'border-amber-400/50 bg-amber-500/18 text-amber-200'
+                    : 'border-emerald-400/20 bg-[#06160d]/80 text-emerald-100 hover:border-emerald-400/40 hover:text-white'
                 }`}
               >
                 <span>Hide Unavailable</span>
@@ -1801,7 +1801,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
             <section
               aria-label="Live HLS video player"
               ref={playerFrameRef}
-              className="overflow-hidden rounded-3xl border border-red-400/35 bg-[#120206] shadow-[0_24px_64px_-22px_rgba(220,38,38,0.42)]"
+              className="overflow-hidden rounded-3xl border border-emerald-400/35 bg-[#05140c] shadow-[0_24px_64px_-22px_rgba(16,185,129,0.35)]"
             >
               <div className="relative aspect-video w-full bg-black">
                 {isEmbedMode && selectedChannel?.officialEmbedUrl ? (
@@ -1815,14 +1815,14 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                     className="h-full w-full border-0 bg-black"
                   />
                 ) : isOfficialPortalMode && selectedChannel?.officialWatchUrl ? (
-                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#330812] via-[#19050a] to-[#120206] p-6 text-center">
+                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0b2a19] via-[#071a10] to-[#05140c] p-6 text-center">
                     <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-400/40 bg-amber-500/15 text-amber-300">
                       <Tv className="h-7 w-7" aria-hidden="true" />
                     </div>
                     <h2 className="mt-3 text-lg font-bold text-white sm:text-xl">
                       {selectedChannel.name} · Official Sri Lanka Broadcast
                     </h2>
-                    <p className="mt-1.5 max-w-md text-xs leading-relaxed text-rose-100/80 sm:text-sm">
+                    <p className="mt-1.5 max-w-md text-xs leading-relaxed text-emerald-100/80 sm:text-sm">
                       This Sri Lankan network streams directly through its official broadcaster portal.
                       Launch the official live feed below or switch to an instant in-app Sri Lanka HLS feed.
                     </p>
@@ -1842,7 +1842,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                           const directSl = SRI_LANKA_CURATED_CHANNELS.find((c) => Boolean(c.url));
                           if (directSl) selectChannel(directSl, true);
                         }}
-                        className="inline-flex h-10 items-center gap-2 rounded-xl border border-red-400/20 bg-[#24060d]/80 px-4 text-xs font-semibold text-rose-100 transition-colors hover:bg-red-500/20"
+                        className="inline-flex h-10 items-center gap-2 rounded-xl border border-emerald-400/20 bg-[#0b2417]/80 px-4 text-xs font-semibold text-emerald-100 transition-colors hover:bg-emerald-500/20"
                       >
                         <Play className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Play Rupavahini / Hiru In-App</span>
@@ -1862,7 +1862,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                     {/* Top HUD Scrim Overlay */}
                     <div className="pointer-events-none absolute top-3 right-3 left-3 flex items-start justify-between gap-2 sm:top-4 sm:right-4 sm:left-4">
                       {selectedChannel && (
-                        <div className="inline-flex max-w-[74%] items-center gap-2 rounded-xl border border-red-400/25 bg-[#140206]/85 px-3 py-1.5 text-xs text-white backdrop-blur-md">
+                        <div className="inline-flex max-w-[74%] items-center gap-2 rounded-xl border border-emerald-400/25 bg-[#06160d]/85 px-3 py-1.5 text-xs text-white backdrop-blur-md">
                           <span
                             className={`h-2 w-2 shrink-0 rounded-full ${
                               status === 'playing'
@@ -1870,13 +1870,13 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                                 : status === 'connecting' || status === 'buffering'
                                   ? 'animate-pulse bg-amber-400'
                                   : status === 'error'
-                                    ? 'bg-rose-500'
-                                    : 'bg-rose-300/60'
+                                    ? 'bg-orange-500'
+                                    : 'bg-emerald-300/60'
                             }`}
                             aria-hidden="true"
                           />
                           <span className="truncate font-semibold">{selectedChannel.name}</span>
-                          <span className="hidden text-[11px] text-rose-300 sm:inline">
+                          <span className="hidden text-[11px] text-emerald-300 sm:inline">
                             {status === 'buffering'
                               ? '· Buffering / Stream unstable'
                               : `· ${CATEGORY_LABELS[selectedChannel.category]}`}
@@ -1898,14 +1898,14 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
 
                     {/* Connecting State */}
                     {status === 'connecting' && selectedChannel && (
-                      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-[#120206]/80 px-4 text-center">
-                        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-red-400/40 bg-red-500/18 text-red-300">
+                      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-[#05140c]/80 px-4 text-center">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-400/40 bg-emerald-500/18 text-emerald-300">
                           <Radio className="h-7 w-7 animate-pulse" aria-hidden="true" />
                         </div>
                         <p className="mt-3 text-sm font-semibold text-white">
                           Tuning into {selectedChannel.name}…
                         </p>
-                        <p className="mt-1 text-xs text-rose-200/65">
+                        <p className="mt-1 text-xs text-emerald-200/70">
                           Connecting to live HLS broadcast
                         </p>
                       </div>
@@ -1913,7 +1913,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
 
                     {/* Non-Blocking Buffering / Stream Unstable Banner */}
                     {status === 'buffering' && selectedChannel && (
-                      <div className="absolute right-3 bottom-3 left-3 z-10 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-amber-400/40 bg-[#140206]/92 px-4 py-3 text-xs text-rose-100 shadow-xl backdrop-blur-md">
+                      <div className="absolute right-3 bottom-3 left-3 z-10 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-amber-400/40 bg-[#06160d]/92 px-4 py-3 text-xs text-emerald-100 shadow-xl backdrop-blur-md">
                         <div className="flex min-w-0 items-center gap-2.5">
                           <RefreshCw
                             className="h-4 w-4 shrink-0 animate-spin text-amber-400"
@@ -1923,7 +1923,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                             <p className="font-semibold text-amber-200">
                               Buffering / Stream unstable
                             </p>
-                            <p className="truncate text-[11px] text-rose-200/80">
+                            <p className="truncate text-[11px] text-emerald-200/80">
                               {unstableDetail || 'Holding buffer and checking stream stability…'}
                             </p>
                           </div>
@@ -1931,7 +1931,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                         <button
                           type="button"
                           onClick={handleNextWorkingChannel}
-                          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-red-600 px-3 text-xs font-bold text-white transition-colors hover:bg-red-500 whitespace-nowrap"
+                          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-emerald-600 px-3 text-xs font-bold text-white transition-colors hover:bg-emerald-500 whitespace-nowrap"
                         >
                           <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Next Channel</span>
@@ -1941,20 +1941,20 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
 
                     {/* Unavailable / CORS-Blocked Auto-Skip Overlay */}
                     {status === 'error' && selectedChannel && (
-                      <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#330812] via-[#19050a] to-[#120206] p-6 text-center">
-                        <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-rose-400/35 bg-rose-500/15 text-rose-300">
+                      <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#0b2a19] via-[#071a10] to-[#05140c] p-6 text-center">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-orange-400/35 bg-orange-500/15 text-orange-300">
                           <AlertTriangle className="h-6 w-6" aria-hidden="true" />
                         </span>
                         <h2 className="mt-3 text-lg font-bold text-white">
                           {selectedChannel.name} is Unavailable
                         </h2>
-                        <p className="mt-1.5 max-w-md text-xs leading-relaxed text-rose-100/80 sm:text-sm">
+                        <p className="mt-1.5 max-w-md text-xs leading-relaxed text-emerald-100/80 sm:text-sm">
                           {errorReason ||
                             'This public stream failed to load or is blocked by broadcaster CORS.'}
                         </p>
 
                         {failedBanner?.autoSkipping && failedBanner.nextName && (
-                          <p className="mt-2.5 text-xs font-semibold text-red-300">
+                          <p className="mt-2.5 text-xs font-semibold text-emerald-300">
                             Auto-switching to {failedBanner.nextName}…
                           </p>
                         )}
@@ -1963,7 +1963,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                           <button
                             type="button"
                             onClick={handleNextWorkingChannel}
-                            className="inline-flex h-10 items-center gap-2 rounded-xl bg-red-600 px-4 text-xs font-bold text-white transition-colors hover:bg-red-500"
+                            className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-600 px-4 text-xs font-bold text-white transition-colors hover:bg-emerald-500"
                           >
                             <SkipForward className="h-4 w-4" aria-hidden="true" />
                             <span>Switch to Next Working Channel</span>
@@ -1984,7 +1984,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                           <button
                             type="button"
                             onClick={handleRetryCurrent}
-                            className="inline-flex h-10 items-center gap-2 rounded-xl border border-red-400/25 bg-[#24060d]/75 px-4 text-xs font-semibold text-rose-100 transition-colors hover:bg-red-500/20"
+                            className="inline-flex h-10 items-center gap-2 rounded-xl border border-emerald-400/25 bg-[#0b2417]/75 px-4 text-xs font-semibold text-emerald-100 transition-colors hover:bg-emerald-500/20"
                           >
                             <RefreshCw className="h-4 w-4" aria-hidden="true" />
                             <span>Retry</span>
@@ -1997,7 +1997,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
               </div>
 
               {/* Player Controls Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#19050a]/95 px-4 py-3 sm:px-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#071a10]/95 px-4 py-3 sm:px-5">
                 <div className="flex items-center gap-2">
                   {!isEmbedMode && !isOfficialPortalMode ? (
                     <>
@@ -2005,7 +2005,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                         type="button"
                         onClick={handleTogglePlay}
                         aria-label={status === 'playing' ? 'Pause stream' : 'Play stream'}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-red-600 px-3.5 text-xs font-bold text-white transition-colors hover:bg-red-500 whitespace-nowrap"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 text-xs font-bold text-white transition-colors hover:bg-emerald-500 whitespace-nowrap"
                       >
                         {status === 'playing' ? (
                           <>
@@ -2027,7 +2027,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                         className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors whitespace-nowrap ${
                           isMuted
                             ? 'border-amber-400/45 bg-amber-500/18 text-amber-200 hover:bg-amber-500/28'
-                            : 'border-red-400/20 bg-[#24060d]/70 text-rose-100 hover:bg-red-500/20 hover:text-white'
+                            : 'border-emerald-400/20 bg-[#0b2417]/75 text-emerald-100 hover:bg-emerald-500/20 hover:text-white'
                         }`}
                       >
                         {isMuted ? (
@@ -2037,7 +2037,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                           </>
                         ) : (
                           <>
-                            <Volume2 className="h-4 w-4 text-red-400" aria-hidden="true" />
+                            <Volume2 className="h-4 w-4 text-emerald-400" aria-hidden="true" />
                             <span className="hidden sm:inline">Mute</span>
                           </>
                         )}
@@ -2052,7 +2052,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                           value={isMuted ? 0 : volume}
                           onChange={(e) => handleVolumeChange(Number(e.target.value))}
                           aria-label="Stream volume"
-                          className="h-1.5 w-24 cursor-pointer accent-red-500"
+                          className="h-1.5 w-24 cursor-pointer accent-emerald-500"
                         />
                       </div>
                     </>
@@ -2077,8 +2077,8 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                     onClick={() => setAutoSkipEnabled((v) => !v)}
                     className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors whitespace-nowrap ${
                       autoSkipEnabled
-                        ? 'border-red-400/45 bg-red-500/18 text-rose-200 hover:bg-red-500/28'
-                        : 'border-red-400/20 bg-[#24060d]/70 text-rose-200 hover:bg-red-500/15'
+                        ? 'border-emerald-400/45 bg-emerald-500/18 text-emerald-200 hover:bg-emerald-500/28'
+                        : 'border-emerald-400/20 bg-[#0b2417]/75 text-emerald-200 hover:bg-emerald-500/15'
                     }`}
                   >
                     <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
@@ -2090,7 +2090,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                       type="button"
                       onClick={handleRetryCurrent}
                       aria-label="Reload current stream"
-                      className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-red-400/20 bg-[#24060d]/70 px-3 text-xs font-semibold text-rose-100 transition-colors hover:bg-red-500/15 hover:text-white"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-emerald-400/20 bg-[#0b2417]/75 px-3 text-xs font-semibold text-emerald-100 transition-colors hover:bg-emerald-500/15 hover:text-white"
                     >
                       <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                       <span className="hidden sm:inline">Reload</span>
@@ -2101,12 +2101,12 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                     type="button"
                     onClick={handleToggleFullscreen}
                     aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-red-400/20 bg-[#24060d]/70 px-3 text-xs font-semibold text-rose-100 transition-colors hover:bg-red-500/15 hover:text-white"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-emerald-400/20 bg-[#0b2417]/75 px-3 text-xs font-semibold text-emerald-100 transition-colors hover:bg-emerald-500/15 hover:text-white"
                   >
                     {isFullscreen ? (
-                      <Minimize className="h-4 w-4 text-red-400" aria-hidden="true" />
+                      <Minimize className="h-4 w-4 text-emerald-400" aria-hidden="true" />
                     ) : (
-                      <Maximize className="h-4 w-4 text-red-400" aria-hidden="true" />
+                      <Maximize className="h-4 w-4 text-emerald-400" aria-hidden="true" />
                     )}
                     <span className="hidden sm:inline">
                       {isFullscreen ? 'Exit Full' : 'Fullscreen'}
@@ -2117,13 +2117,13 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
             </section>
 
             {/* Compact Aggregator & Auto-Sort Summary Strip */}
-            <section className="flex flex-col justify-between gap-2 rounded-2xl border border-red-400/20 bg-[#19050a]/85 px-4 py-3 text-xs text-rose-100 sm:flex-row sm:items-center">
+            <section className="flex flex-col justify-between gap-2 rounded-2xl border border-emerald-400/20 bg-[#071a10]/85 px-4 py-3 text-xs text-emerald-100 sm:flex-row sm:items-center">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold text-white">Priority Live Sorting</span>
-                <span aria-hidden="true" className="text-rose-300/40">
+                <span aria-hidden="true" className="text-emerald-300/40">
                   ·
                 </span>
-                <span className="tabular-nums text-rose-200/65">
+                <span className="tabular-nums text-emerald-200/70">
                   {loadedPlaylistsCount > 0
                     ? `${loadedPlaylistsCount}/${totalPlaylistsCount} repositories merged (IPTV-Org, Free-TV, Pluto, Samsung, Plex, Roku, Tubi, SL)`
                     : 'Verified Sri Lanka & Global spotlights ready'}
@@ -2138,7 +2138,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
             <section aria-label="Quick switch verified live channels" className="space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 text-sm font-bold text-white">
-                  <Tv className="h-4 w-4 text-red-400" aria-hidden="true" />
+                  <Tv className="h-4 w-4 text-emerald-400" aria-hidden="true" />
                   <span>
                     {activeCategory === 'all'
                       ? 'Featured Working Channels'
@@ -2168,10 +2168,10 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                       onClick={() => selectChannel(ch, true)}
                       className={`flex items-center gap-2.5 rounded-2xl border p-3 text-left transition-colors ${
                         isActive
-                          ? 'border-red-400/65 bg-red-500/20 text-white'
+                          ? 'border-emerald-400/65 bg-emerald-500/20 text-white'
                           : locked
-                            ? 'border-red-400/12 bg-[#140206]/65 text-rose-200/60 hover:border-rose-400/45 hover:bg-[#24060d]/80'
-                            : 'border-red-400/18 bg-[#19050a]/85 text-rose-100 hover:border-red-400/45 hover:bg-[#24060d]'
+                            ? 'border-amber-400/20 bg-[#06160d]/70 text-emerald-200/65 hover:border-amber-400/45 hover:bg-[#0b2417]/80'
+                            : 'border-emerald-400/18 bg-[#071a10]/85 text-emerald-100 hover:border-emerald-400/45 hover:bg-[#0b2417]'
                       }`}
                     >
                       <ChannelLogoBadge
@@ -2186,12 +2186,12 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                           <p className="truncate text-xs font-bold">{ch.name}</p>
                           {locked && (
                             <Lock
-                              className="h-3 w-3 shrink-0 text-rose-300"
+                              className="h-3 w-3 shrink-0 text-amber-300"
                               aria-hidden="true"
                             />
                           )}
                         </div>
-                        <p className="truncate text-[11px] text-rose-200/65">
+                        <p className="truncate text-[11px] text-emerald-200/65">
                           {CATEGORY_LABELS[ch.category]}
                           {locked
                             ? ' · Pro'
@@ -2212,7 +2212,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
           {/* Right: Virtualized 20,000+ Channel Directory with Real-Time Instant Search */}
           <aside
             aria-label="Live channels directory"
-            className="flex flex-col overflow-hidden rounded-3xl border border-red-400/20 bg-[#19050a]/90"
+            className="flex flex-col overflow-hidden rounded-3xl border border-emerald-400/20 bg-[#071a10]/90"
           >
             <div className="space-y-3 border-b border-white/[0.08] p-4">
               <div className="flex items-center justify-between gap-2">
@@ -2222,12 +2222,12 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                       ? 'All Global & SL Channels'
                       : `${CATEGORY_LABELS[activeCategory]} Channels`}
                   </h2>
-                  <p className="tabular-nums text-[11px] text-rose-200/65">
+                  <p className="tabular-nums text-[11px] text-emerald-200/65">
                     {sortedFilteredChannels.length.toLocaleString()} shown · Virtualized 60fps
                   </p>
                 </div>
                 {isScanningHealth && (
-                  <span className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-red-300">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-emerald-300">
                     <RefreshCw className="h-3 w-3 animate-spin" aria-hidden="true" />
                     <span>Checking</span>
                   </span>
@@ -2237,7 +2237,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
               {/* Instant Lag-Free Search Bar across 20,000+ Channels */}
               <div className="relative">
                 <Search
-                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-rose-300/65"
+                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-emerald-300/65"
                   aria-hidden="true"
                 />
                 <input
@@ -2246,14 +2246,14 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search 20,000+ channels (Sri Lanka, Derana, Hiru, Sports, News...)"
                   aria-label="Search 20,000+ live channels"
-                  className="h-10 w-full rounded-xl border border-red-400/20 bg-[#140206]/95 pr-9 pl-10 text-xs text-white placeholder:text-rose-200/45 focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-400/20"
+                  className="h-10 w-full rounded-xl border border-emerald-400/20 bg-[#06160d]/95 pr-9 pl-10 text-xs text-white placeholder:text-emerald-200/45 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/20"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
                     aria-label="Clear channel search"
-                    className="absolute top-1/2 right-2.5 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-rose-200/70 hover:bg-red-500/20 hover:text-white"
+                    className="absolute top-1/2 right-2.5 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-emerald-200/70 hover:bg-emerald-500/20 hover:text-white"
                   >
                     <X className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -2261,7 +2261,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
               </div>
 
               {/* Compact Filter & Re-Scan Controls */}
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-rose-200/65">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-200/65">
                 <span className="tabular-nums">
                   {categoryLiveCounts[activeCategory]} Live
                   {offlineCount > 0 ? ` · ${offlineCount} Unavailable` : ''}
@@ -2284,7 +2284,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                     <button
                       type="button"
                       onClick={() => setHideOffline((v) => !v)}
-                      className="font-semibold text-rose-300 hover:text-white"
+                      className="font-semibold text-amber-300 hover:text-white"
                     >
                       {hideOffline ? 'Show unavailable' : 'Hide unavailable'}
                     </button>
@@ -2293,7 +2293,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                     <button
                       type="button"
                       onClick={() => setProbeTrigger((n) => n + 1)}
-                      className="font-semibold text-red-300 hover:text-red-200"
+                      className="font-semibold text-emerald-300 hover:text-emerald-200"
                     >
                       Scan more
                     </button>
@@ -2303,7 +2303,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
             </div>
 
             {isLoadingPlaylist && (
-              <div className="flex items-center justify-between gap-2 border-b border-red-400/20 bg-red-500/12 px-4 py-2 text-[11px] text-rose-200">
+              <div className="flex items-center justify-between gap-2 border-b border-emerald-400/20 bg-emerald-500/12 px-4 py-2 text-[11px] text-emerald-200">
                 <span className="tabular-nums">
                   Syncing {loadedPlaylistsCount}/{totalPlaylistsCount} IPTV networks (
                   {channels.length.toLocaleString()} ready)…
@@ -2314,9 +2314,9 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
 
             {sortedFilteredChannels.length === 0 ? (
               <div className="flex h-[520px] flex-col items-center justify-center px-6 py-12 text-center xl:h-[650px]">
-                <Clapperboard className="h-7 w-7 text-rose-300/55" aria-hidden="true" />
+                <Clapperboard className="h-7 w-7 text-emerald-300/55" aria-hidden="true" />
                 <p className="mt-3 text-sm font-semibold text-white">No channels match</p>
-                <p className="mt-1 text-xs text-rose-200/65">
+                <p className="mt-1 text-xs text-emerald-200/65">
                   Try clearing your search or switching back to All Channels.
                 </p>
                 <button
@@ -2327,7 +2327,7 @@ export const EntertainmentLivePage: React.FC<EntertainmentLivePageProps> = React
                     setHideOffline(false);
                     setLiveOnly(false);
                   }}
-                  className="mt-4 rounded-xl bg-red-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-red-500"
+                  className="mt-4 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500"
                 >
                   Reset Filters
                 </button>

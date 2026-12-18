@@ -12,10 +12,13 @@ import {
   Orbit,
   RotateCcw,
   Satellite,
+  Trees,
   Wifi,
+  X,
 } from 'lucide-react';
 import type { Country } from '../data/countries';
 import { getCountryConnectivity, SUBMARINE_CABLES } from '../data/connectivity';
+import { GLOBAL_FOREST_ZONES, type ForestZone } from '../data/botanical';
 import type { IssPosition } from '../services/iss';
 import {
   buildSatelliteOrbitRing,
@@ -24,6 +27,7 @@ import {
 } from '../services/satellites';
 import { formatClockForZone } from '../utils/time';
 import {
+  fetchCoordinateWeather,
   formatLkrRateShort,
   formatTemperature,
   type WeatherEntry,
@@ -291,10 +295,13 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [webglUnavailable, setWebglUnavailable] = useState(false);
 
-  // Toggleable Global Connectivity & Orbital Satellite layers
+  // Toggleable Global Connectivity, Orbital Satellite & Green Zones layers
   const [showCablesLayer, setShowCablesLayer] = useState(true);
   const [showSatellitesLayer, setShowSatellitesLayer] = useState(true);
+  const [showForestsLayer, setShowForestsLayer] = useState(true);
   const [trackedSatId, setTrackedSatId] = useState<string | null>(null);
+  const [selectedForest, setSelectedForest] = useState<ForestZone | null>(null);
+  const [forestWeather, setForestWeather] = useState<WeatherEntry | null>(null);
 
   // Refs synced from React props without tearing down WebGL context
   const focusedRef = useRef<Country>(focusedCountry);
@@ -303,12 +310,15 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
   const trackedSatIdRef = useRef<string | null>(null);
   const showCablesRef = useRef<boolean>(showCablesLayer);
   const showSatellitesRef = useRef<boolean>(showSatellitesLayer);
+  const showForestsRef = useRef<boolean>(showForestsLayer);
+  const selectedForestRef = useRef<ForestZone | null>(null);
   const pinnedRef = useRef<Set<string>>(pinnedSet);
   const countriesRef = useRef<readonly Country[]>(countries);
   const onSelectRef = useRef(onSelectCountry);
   const needsFocusGlideRef = useRef<boolean>(true);
   const resetViewRef = useRef<(() => void) | null>(null);
   const updateMarkersRef = useRef<(() => void) | null>(null);
+  const updateForestMarkersRef = useRef<(() => void) | null>(null);
   const updateIssMeshRef = useRef<(() => void) | null>(null);
   const updateCablesVisualRef = useRef<(() => void) | null>(null);
   const updateSatellitesVisualRef = useRef<(() => void) | null>(null);
@@ -355,6 +365,38 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
   }, [showSatellitesLayer]);
 
   useEffect(() => {
+    showForestsRef.current = showForestsLayer;
+    updateForestMarkersRef.current?.();
+    if (!showForestsLayer && selectedForestRef.current) {
+      selectedForestRef.current = null;
+      setSelectedForest(null);
+    }
+  }, [showForestsLayer]);
+
+  useEffect(() => {
+    selectedForestRef.current = selectedForest;
+    updateForestMarkersRef.current?.();
+    if (!selectedForest) {
+      setForestWeather(null);
+      return;
+    }
+
+    let cancelled = false;
+    const zoneClock = formatClockForZone(new Date(), selectedForest.timezone, true);
+    void fetchCoordinateWeather(selectedForest.lat, selectedForest.lng, zoneClock.isDaytime).then(
+      (entry) => {
+        if (!cancelled) {
+          setForestWeather(entry);
+        }
+      }
+    );
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedForest]);
+
+  useEffect(() => {
     if (!layerCommand) return;
     if (layerCommand.target === 'cables') {
       setShowCablesLayer(true);
@@ -367,6 +409,8 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
     if (satId !== 'iss' && !showSatellitesLayer) {
       setShowSatellitesLayer(true);
     }
+    selectedForestRef.current = null;
+    setSelectedForest(null);
     trackedSatIdRef.current = satId;
     setTrackedSatId(satId);
     needsFocusGlideRef.current = true;
@@ -378,6 +422,23 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
         `Now tracking ${sat.name}, a ${sat.category.toLowerCase()} satellite in ${sat.orbitType} orbit at ${Math.round(sat.altitudeKm).toLocaleString()} kilometers altitude and ${Math.round(sat.velocityKmh).toLocaleString()} kilometers per hour.`
       );
     }
+  };
+
+  const handleSelectForestZone = (zone: ForestZone) => {
+    if (!showForestsLayer) {
+      setShowForestsLayer(true);
+    }
+    trackedSatIdRef.current = null;
+    setTrackedSatId(null);
+    selectedForestRef.current = zone;
+    setSelectedForest(zone);
+    needsFocusGlideRef.current = true;
+    pauseAutoRotateRef.current?.();
+    updateForestMarkersRef.current?.();
+    onLayerEvent?.(
+      `Green Zone · ${zone.name}`,
+      `${zone.name} in ${zone.region} (${zone.biome}). ${zone.conservationNote}`
+    );
   };
 
   useEffect(() => {
@@ -397,6 +458,13 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
   const focusedClock = useMemo(
     () => formatClockForZone(displayDate, focusedCountry.timezone, is24Hour),
     [displayDate, focusedCountry.timezone, is24Hour]
+  );
+  const selectedForestClock = useMemo(
+    () =>
+      selectedForest
+        ? formatClockForZone(displayDate, selectedForest.timezone, is24Hour)
+        : null,
+    [displayDate, selectedForest, is24Hour]
   );
   const focusedWeather = weatherMap[focusedCountry.iso];
   const focusedLkrRate = useMemo(
@@ -487,14 +555,14 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
     const solarLng = (12 - utcHours) * 15;
     const sunDirection = latLngToVec3(12, solarLng, 1, new THREE.Vector3()).normalize();
 
-    const hemiLight = new THREE.HemisphereLight(0xffd6de, 0x1a040a, 0.85);
+    const hemiLight = new THREE.HemisphereLight(0xd1fae5, 0x051a0f, 0.85);
     scene.add(hemiLight);
 
     const keyLight = new THREE.DirectionalLight(0xfff6e8, 2.5);
     keyLight.position.copy(sunDirection).multiplyScalar(8);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xf43f5e, 0.72);
+    const rimLight = new THREE.DirectionalLight(0x10b981, 0.72);
     rimLight.position.copy(sunDirection).multiplyScalar(-5).add(new THREE.Vector3(0, 2.5, 0));
     scene.add(rimLight);
 
@@ -627,7 +695,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
         varying vec3 vNormal;
         void main() {
           float rim = pow(clamp(0.64 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 0.0, 1.0), 3.0);
-          gl_FragColor = vec4(0.96, 0.22, 0.32, 1.0) * rim * 0.92;
+          gl_FragColor = vec4(0.08, 0.78, 0.52, 1.0) * rim * 0.92;
         }
       `,
       blending: THREE.AdditiveBlending,
@@ -651,7 +719,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
         varying vec3 vNormal;
         void main() {
           float fresnel = pow(1.0 - max(dot(vNormal, vec3(0.0, 0.0, 1.0)), 0.0), 3.6);
-          gl_FragColor = vec4(1.0, 0.32, 0.4, 1.0) * fresnel * 0.42;
+          gl_FragColor = vec4(0.18, 0.92, 0.65, 1.0) * fresnel * 0.42;
         }
       `,
       blending: THREE.AdditiveBlending,
@@ -738,20 +806,84 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       color: 0xffffff,
       roughness: 0.25,
       metalness: 0.25,
-      emissive: 0xf43f5e,
+      emissive: 0x10b981,
       emissiveIntensity: 0.55,
     });
     const pinsMesh = new THREE.InstancedMesh(pinGeo, pinMat, countriesRef.current.length);
     pinsMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     globeGroup.add(pinsMesh);
 
+    // Part 5b: Global Forest / Green Zones clickable markers + conservation halo
+    const forestsGroup = new THREE.Group();
+    const forestPinGeo = new THREE.OctahedronGeometry(0.021, 0);
+    const forestPinMat = new THREE.MeshStandardMaterial({
+      color: 0xd9f99d,
+      roughness: 0.25,
+      metalness: 0.15,
+      emissive: 0x22c55e,
+      emissiveIntensity: 0.95,
+    });
+    const forestPinsMesh = new THREE.InstancedMesh(
+      forestPinGeo,
+      forestPinMat,
+      GLOBAL_FOREST_ZONES.length
+    );
+    forestPinsMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+
+    const forestBeaconGeo = new THREE.RingGeometry(0.028, 0.048, 24);
+    forestBeaconGeo.rotateX(-Math.PI / 2);
+    forestBeaconGeo.translate(0, 0.008, 0);
+    const forestBeaconMat = new THREE.MeshBasicMaterial({
+      color: 0x84cc16,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.92,
+      depthWrite: false,
+    });
+    const forestBeaconMesh = new THREE.Mesh(forestBeaconGeo, forestBeaconMat);
+    forestBeaconMesh.visible = false;
+    forestsGroup.add(forestPinsMesh, forestBeaconMesh);
+    globeGroup.add(forestsGroup);
+
+    const syncForestMarkers = () => {
+      forestsGroup.visible = showForestsRef.current;
+      const activeId = selectedForestRef.current?.id || null;
+      for (let i = 0; i < GLOBAL_FOREST_ZONES.length; i++) {
+        const zone = GLOBAL_FOREST_ZONES[i];
+        latLngToVec3(zone.lat, zone.lng, 1.019, _vec3);
+        _dummy.position.copy(_vec3);
+        const isSelected = zone.id === activeId;
+        _dummy.scale.setScalar(isSelected ? 1.5 : 1.0);
+        _dummy.updateMatrix();
+        forestPinsMesh.setMatrixAt(i, _dummy.matrix);
+        _color.setHex(isSelected ? 0xbef264 : 0x34d399);
+        forestPinsMesh.setColorAt(i, _color);
+      }
+      forestPinsMesh.instanceMatrix.needsUpdate = true;
+      if (forestPinsMesh.instanceColor) forestPinsMesh.instanceColor.needsUpdate = true;
+      forestPinsMesh.computeBoundingSphere();
+
+      if (selectedForestRef.current && showForestsRef.current) {
+        latLngToVec3(selectedForestRef.current.lat, selectedForestRef.current.lng, 1.009, _vec3);
+        forestBeaconMesh.position.copy(_vec3);
+        _normal.copy(_vec3).normalize();
+        _quat.setFromUnitVectors(_up, _normal);
+        forestBeaconMesh.quaternion.copy(_quat);
+        forestBeaconMesh.visible = true;
+      } else {
+        forestBeaconMesh.visible = false;
+      }
+    };
+    syncForestMarkers();
+    updateForestMarkersRef.current = syncForestMarkers;
+
     // Part 6: Selected country 3D beacon (needle + luminous tip + surface ring)
     const beaconGroup = new THREE.Group();
     const needleGeo = new THREE.CylinderGeometry(0.0038, 0.0075, 0.135, 10);
     needleGeo.translate(0, 0.0675, 0);
     const needleMat = new THREE.MeshStandardMaterial({
-      color: 0xfb7185,
-      emissive: 0xe11d48,
+      color: 0x34d399,
+      emissive: 0x059669,
       emissiveIntensity: 0.95,
       roughness: 0.22,
       metalness: 0.65,
@@ -773,7 +905,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
     haloGeo.rotateX(-Math.PI / 2);
     haloGeo.translate(0, 0.009, 0);
     const haloMat = new THREE.MeshBasicMaterial({
-      color: 0xf43f5e,
+      color: 0x10b981,
       side: THREE.DoubleSide,
       transparent: true,
       opacity: 0.9,
@@ -954,7 +1086,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
     const starGeo = new THREE.BufferGeometry();
     starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
     const starMat = new THREE.PointsMaterial({
-      color: 0xffe4e6,
+      color: 0xd1fae5,
       size: 0.052,
       transparent: true,
       opacity: 0.65,
@@ -982,9 +1114,9 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
         if (isFocused) {
           _color.setHex(0xfbbf24);
         } else if (isPinned) {
-          _color.setHex(0xf43f5e);
+          _color.setHex(0x34d399);
         } else {
-          _color.setHex(0xfecdd3);
+          _color.setHex(0xd1fae5);
         }
         pinsMesh.setColorAt(i, _color);
       }
@@ -1050,10 +1182,34 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
 
       raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObject(pinsMesh, false);
-      if (hits.length > 0 && typeof hits[0].instanceId === 'number') {
-        const picked = countriesRef.current[hits[0].instanceId];
+      const forestHits = showForestsRef.current
+        ? raycaster.intersectObject(forestPinsMesh, false)
+        : [];
+      const countryHits = raycaster.intersectObject(pinsMesh, false);
+
+      if (
+        forestHits.length > 0 &&
+        typeof forestHits[0].instanceId === 'number' &&
+        (countryHits.length === 0 || forestHits[0].distance <= countryHits[0].distance + 0.05)
+      ) {
+        const pickedZone = GLOBAL_FOREST_ZONES[forestHits[0].instanceId];
+        if (pickedZone) {
+          selectedForestRef.current = pickedZone;
+          setSelectedForest(pickedZone);
+          trackedSatIdRef.current = null;
+          setTrackedSatId(null);
+          needsFocusGlideRef.current = true;
+          pauseAutoRotateRef.current?.();
+          syncForestMarkers();
+          return;
+        }
+      }
+
+      if (countryHits.length > 0 && typeof countryHits[0].instanceId === 'number') {
+        const picked = countriesRef.current[countryHits[0].instanceId];
         if (picked) {
+          selectedForestRef.current = null;
+          setSelectedForest(null);
           onSelectRef.current(picked);
         }
       }
@@ -1116,7 +1272,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
         syncSatellitesVisual(freshSats);
       }
 
-      // Smooth exponential glide toward focused country OR selected tracked satellite
+      // Smooth exponential glide toward focused country, selected forest zone, OR tracked satellite
       if (needsFocusGlideRef.current) {
         const dist = THREE.MathUtils.clamp(camera.position.length(), 2.35, 3.15);
         let targetLat = focusedRef.current.lat;
@@ -1131,6 +1287,9 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
             targetLat = issRef.current.latitude;
             targetLng = issRef.current.longitude;
           }
+        } else if (selectedForestRef.current) {
+          targetLat = selectedForestRef.current.lat;
+          targetLng = selectedForestRef.current.lng;
         }
 
         latLngToVec3(targetLat, targetLng, dist, _targetCamPos);
@@ -1184,6 +1343,10 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       satDisposables.forEach((d) => d.dispose());
       pinGeo.dispose();
       pinMat.dispose();
+      forestPinGeo.dispose();
+      forestPinMat.dispose();
+      forestBeaconGeo.dispose();
+      forestBeaconMat.dispose();
       needleGeo.dispose();
       needleMat.dispose();
       tipGeo.dispose();
@@ -1203,6 +1366,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       envTarget.dispose();
       renderer.dispose();
       updateMarkersRef.current = null;
+      updateForestMarkersRef.current = null;
       updateIssMeshRef.current = null;
       updateCablesVisualRef.current = null;
       updateSatellitesVisualRef.current = null;
@@ -1216,34 +1380,32 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       ? 'text-emerald-300'
       : focusedClock.callStatus.level === 'window'
         ? 'text-amber-300'
-        : 'text-rose-300';
+        : 'text-slate-300';
 
   const callDotClasses =
     focusedClock.callStatus.level === 'good'
       ? 'bg-emerald-400'
       : focusedClock.callStatus.level === 'window'
         ? 'bg-amber-400'
-        : 'bg-rose-400';
+        : 'bg-slate-400';
 
   if (collapsed) {
     return (
       <section
         aria-label="Interactive 3D Earth Globe (collapsed)"
-        className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-200/80 bg-white/80 px-5 py-3.5 shadow-[0_2px_12px_-4px_rgba(69,10,10,0.08)] backdrop-blur-xl dark:border-red-500/22 dark:bg-[#19050a]/85 dark:shadow-[0_10px_28px_-14px_rgba(220,38,38,0.3)]"
+        className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-400/22 bg-[#071a10]/85 px-5 py-3.5 shadow-[0_10px_28px_-14px_rgba(16,185,129,0.28)] backdrop-blur-xl"
       >
         <div className="flex min-w-0 items-center gap-3">
-          <Compass className="h-4 w-4 shrink-0 text-red-600 dark:text-red-400" aria-hidden="true" />
+          <Compass className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
           <div className="flex min-w-0 flex-wrap items-center gap-x-2 text-sm">
-            <span className="font-semibold text-slate-900 dark:text-white">
-              3D Earth Globe
-            </span>
-            <span aria-hidden="true" className="text-slate-300 dark:text-red-400/40">
+            <span className="font-semibold text-white">3D Earth Globe</span>
+            <span aria-hidden="true" className="text-emerald-400/40">
               ·
             </span>
-            <span className="truncate text-slate-600 dark:text-rose-100/80">
+            <span className="truncate text-emerald-100/80">
               Focused: {focusedCountry.name} ({focusedCountry.capital})
             </span>
-            <span className="tabular-clock font-semibold text-red-600 dark:text-red-400">
+            <span className="tabular-clock font-semibold text-emerald-300">
               {focusedClock.hours}:{focusedClock.minutes}
               {!is24Hour && focusedClock.dayPeriod ? ` ${focusedClock.dayPeriod}` : ''}
             </span>
@@ -1252,7 +1414,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
         <button
           type="button"
           onClick={onToggleCollapse}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-rose-50 dark:border-red-500/25 dark:bg-red-950/50 dark:text-rose-100 dark:hover:border-red-400/50 dark:hover:bg-red-900/50"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/25 bg-emerald-950/60 px-3.5 py-1.5 text-xs font-semibold text-emerald-100 transition-colors hover:border-emerald-400/50 hover:bg-emerald-900/55"
         >
           <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
           Show 3D Globe
@@ -1274,17 +1436,17 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
   return (
     <section
       aria-label="Interactive 3D Earth Globe"
-      className="relative mb-6 overflow-hidden rounded-3xl border border-rose-200/80 bg-[#120206]/90 shadow-[0_14px_42px_-12px_rgba(127,29,29,0.5)] dark:border-red-500/28"
+      className="relative mb-6 overflow-hidden rounded-3xl border border-emerald-400/25 bg-[#05110a]/92 shadow-[0_14px_42px_-12px_rgba(6,78,59,0.55)]"
     >
-      {/* Subtle deep-crimson space backdrop behind canvas */}
+      {/* Subtle deep-forest space backdrop behind canvas */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(220,38,38,0.22),rgba(18,2,6,0.96)_72%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(16,185,129,0.16),rgba(5,17,10,0.96)_72%)]"
       />
 
       {/* Top Overlay Header (Solid rgba surfaces, zero backdrop-filter over WebGL) */}
       <div className="pointer-events-none relative z-10 flex flex-wrap items-center justify-between gap-2 px-4 pt-4 sm:px-5">
-        <div className="pointer-events-auto flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl border border-red-500/25 bg-[#1b040a]/92 px-3 py-1.5 text-xs text-rose-100/85">
+        <div className="pointer-events-auto flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl border border-emerald-500/25 bg-[#071a10]/92 px-3 py-1.5 text-xs text-emerald-100/85">
           <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-300">
             <Satellite className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
@@ -1295,32 +1457,32 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
                   : 'ISS Orbit'}
             </span>
           </span>
-          <span aria-hidden="true" className="text-slate-600">
+          <span aria-hidden="true" className="text-emerald-400/40">
             ·
           </span>
-          <span className="tabular-clock text-slate-200">
+          <span className="tabular-clock text-emerald-50">
             {activeTrackedSat
               ? `${Math.abs(activeTrackedSat.latitude).toFixed(1)}°${activeTrackedSat.latitude >= 0 ? 'N' : 'S'}, ${Math.abs(activeTrackedSat.longitude).toFixed(1)}°${activeTrackedSat.longitude >= 0 ? 'E' : 'W'}`
               : `${Math.abs(issPosition.latitude).toFixed(2)}°${issPosition.latitude >= 0 ? 'N' : 'S'}, ${Math.abs(issPosition.longitude).toFixed(2)}°${issPosition.longitude >= 0 ? 'E' : 'W'}`}
           </span>
-          <span aria-hidden="true" className="hidden text-slate-600 sm:inline">
+          <span aria-hidden="true" className="hidden text-emerald-400/40 sm:inline">
             ·
           </span>
-          <span className="tabular-clock hidden text-slate-400 sm:inline">
+          <span className="tabular-clock hidden text-emerald-200/75 sm:inline">
             Alt {Math.round(activeTrackedSat ? activeTrackedSat.altitudeKm : issPosition.altitudeKm).toLocaleString()} km
           </span>
-          <span aria-hidden="true" className="hidden text-slate-600 md:inline">
+          <span aria-hidden="true" className="hidden text-emerald-400/40 md:inline">
             ·
           </span>
-          <span className="tabular-clock hidden text-slate-400 md:inline">
+          <span className="tabular-clock hidden text-emerald-200/75 md:inline">
             {Math.round(activeTrackedSat ? activeTrackedSat.velocityKmh : issPosition.velocityKmh).toLocaleString()} km/h
           </span>
           {activeTrackedSat && (
             <>
-              <span aria-hidden="true" className="hidden text-rose-300/40 lg:inline">
+              <span aria-hidden="true" className="hidden text-emerald-300/40 lg:inline">
                 ·
               </span>
-              <span className="tabular-clock hidden font-medium text-red-300 lg:inline">
+              <span className="tabular-clock hidden font-medium text-lime-300 lg:inline">
                 {activeTrackedSat.orbitType}
               </span>
             </>
@@ -1331,6 +1493,30 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
         <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 sm:gap-2">
           {!webglUnavailable && (
             <>
+              <button
+                type="button"
+                onClick={() => {
+                  const next = !showForestsLayer;
+                  setShowForestsLayer(next);
+                  onLayerEvent?.(
+                    `Globe Layer · Green Zones`,
+                    next
+                      ? `Global Forest and Green Zones layer enabled. Showing Sinharaja, Amazon Basin, Congo Basin, Borneo, and major conservation reserves.`
+                      : `Global Forest and Green Zones layer hidden on the 3D globe.`
+                  );
+                }}
+                aria-pressed={showForestsLayer}
+                title="Toggle Global Forest & Green Conservation Zones pins"
+                className={`inline-flex h-8 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 ${
+                  showForestsLayer
+                    ? 'border-lime-400/55 bg-lime-500/20 text-lime-100 shadow-[0_0_14px_rgba(132,204,22,0.24)]'
+                    : 'border-emerald-500/20 bg-[#071a10]/90 text-emerald-100/80 hover:border-emerald-400/45 hover:text-white'
+                }`}
+              >
+                <Trees className="h-3.5 w-3.5 text-lime-300" aria-hidden="true" />
+                <span>Green Zones</span>
+              </button>
+
               <button
                 type="button"
                 onClick={() => {
@@ -1352,13 +1538,13 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
                 }}
                 aria-pressed={showCablesLayer}
                 title="Toggle glowing Submarine Fiber-Optic Cables & Country ISPs layer"
-                className={`inline-flex h-8 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 ${
+                className={`inline-flex h-8 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
                   showCablesLayer
-                    ? 'border-red-400/60 bg-red-600/28 text-rose-100 shadow-[0_0_14px_rgba(239,68,68,0.28)]'
-                    : 'border-red-500/20 bg-[#1b040a]/90 text-rose-100/80 hover:border-red-400/45 hover:text-white'
+                    ? 'border-teal-400/55 bg-teal-500/22 text-teal-100 shadow-[0_0_14px_rgba(20,184,166,0.26)]'
+                    : 'border-emerald-500/20 bg-[#071a10]/90 text-emerald-100/80 hover:border-emerald-400/45 hover:text-white'
                 }`}
               >
-                <Cable className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
+                <Cable className="h-3.5 w-3.5 text-teal-300" aria-hidden="true" />
                 <span>Cables &amp; ISPs</span>
               </button>
 
@@ -1379,7 +1565,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
                 className={`inline-flex h-8 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
                   showSatellitesLayer
                     ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200'
-                    : 'border-red-500/20 bg-[#1b040a]/90 text-rose-100/80 hover:border-red-400/45 hover:text-white'
+                    : 'border-emerald-500/20 bg-[#071a10]/90 text-emerald-100/80 hover:border-emerald-400/45 hover:text-white'
                 }`}
               >
                 <Orbit className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
@@ -1391,10 +1577,12 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
                 onClick={() => {
                   trackedSatIdRef.current = null;
                   setTrackedSatId(null);
+                  selectedForestRef.current = null;
+                  setSelectedForest(null);
                   resetViewRef.current?.();
                 }}
                 title="Re-center on focused country and resume gentle orbit"
-                className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-red-500/20 bg-[#1b040a]/90 px-2.5 text-xs font-medium text-rose-100 transition-colors hover:border-red-400/45 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-emerald-500/20 bg-[#071a10]/90 px-2.5 text-xs font-medium text-emerald-100 transition-colors hover:border-emerald-400/45 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden xl:inline">Recenter</span>
@@ -1405,7 +1593,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
             type="button"
             onClick={onToggleCollapse}
             aria-label="Collapse 3D Globe"
-            className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-red-500/20 bg-[#1b040a]/90 px-2.5 text-xs font-medium text-rose-100 transition-colors hover:border-red-400/45 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+            className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-emerald-500/20 bg-[#071a10]/90 px-2.5 text-xs font-medium text-emerald-100 transition-colors hover:border-emerald-400/45 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
             <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Hide</span>
@@ -1417,18 +1605,18 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       <div className="relative h-[320px] w-full sm:h-[380px] lg:h-[420px]">
         {webglUnavailable ? (
           <div className="flex h-full w-full items-center justify-center p-6">
-            <div className="relative h-full w-full max-w-2xl overflow-hidden rounded-2xl border border-red-500/25 bg-[#1b040a]">
+            <div className="relative h-full w-full max-w-2xl overflow-hidden rounded-2xl border border-emerald-500/25 bg-[#071a10]">
               <svg
                 viewBox="0 0 100 50"
                 preserveAspectRatio="none"
-                className="h-full w-full opacity-45"
+                className="h-full w-full opacity-50"
                 aria-hidden="true"
               >
                 {[10, 20, 30, 40].map((y) => (
-                  <line key={y} x1="0" y1={y} x2="100" y2={y} stroke="#f43f5e" strokeWidth="0.15" />
+                  <line key={y} x1="0" y1={y} x2="100" y2={y} stroke="#10b981" strokeWidth="0.15" />
                 ))}
                 {[16.6, 33.3, 50, 66.6, 83.3].map((x) => (
-                  <line key={x} x1={x} y1="0" x2={x} y2={50} stroke="#f43f5e" strokeWidth="0.15" />
+                  <line key={x} x1={x} y1="0" x2={x} y2={50} stroke="#10b981" strokeWidth="0.15" />
                 ))}
                 {CONTINENT_POLYGONS.map((poly, idx) => (
                   <polygon
@@ -1436,12 +1624,30 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
                     points={poly
                       .map(([lng, lat]) => `${((lng + 180) / 360) * 100},${((90 - lat) / 180) * 50}`)
                       .join(' ')}
-                    fill="#4c0519"
-                    stroke="#fb7185"
+                    fill="#064e3b"
+                    stroke="#34d399"
                     strokeWidth="0.2"
                   />
                 ))}
               </svg>
+              {showForestsLayer &&
+                GLOBAL_FOREST_ZONES.map((zone) => {
+                  const fx = ((zone.lng + 180) / 360) * 100;
+                  const fy = ((90 - zone.lat) / 180) * 50;
+                  return (
+                    <button
+                      key={zone.id}
+                      type="button"
+                      onClick={() => handleSelectForestZone(zone)}
+                      style={{ left: `${fx}%`, top: `${fy}%` }}
+                      className="absolute -translate-x-1/2 -translate-y-1/2"
+                      title={zone.name}
+                      aria-label={`Inspect ${zone.name}`}
+                    >
+                      <span className="block h-2.5 w-2.5 rounded-full border border-white bg-lime-400 shadow" />
+                    </button>
+                  );
+                })}
               <div
                 style={{ left: `${fallbackX}%`, top: `${fallbackY}%` }}
                 className="absolute -translate-x-1/2 -translate-y-1/2"
@@ -1456,7 +1662,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
               >
                 <span className="block h-3 w-3 rounded-full border-2 border-white bg-emerald-400 shadow-lg" />
               </div>
-              <p className="absolute right-3 bottom-2.5 text-[11px] text-rose-200/70">
+              <p className="absolute right-3 bottom-2.5 text-[11px] text-emerald-200/70">
                 2D coordinate view (WebGL unavailable)
               </p>
             </div>
@@ -1469,11 +1675,120 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
         )}
       </div>
 
+      {/* Clickable Global Forest / Green Zones Strip */}
+      {showForestsLayer && (
+        <div className="relative z-10 border-t border-emerald-500/18 bg-[#06150d]/95 px-4 py-2.5 sm:px-5">
+          <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
+            <span className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-semibold text-lime-300/90 whitespace-nowrap">
+              <Trees className="h-3.5 w-3.5" aria-hidden="true" />
+              Green Zones:
+            </span>
+            {GLOBAL_FOREST_ZONES.map((zone) => {
+              const isSelected = selectedForest?.id === zone.id;
+              return (
+                <button
+                  key={zone.id}
+                  type="button"
+                  onClick={() => handleSelectForestZone(zone)}
+                  title={`${zone.name} · ${zone.region} · ${zone.biome}`}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 ${
+                    isSelected
+                      ? 'border-lime-400/70 bg-lime-500/22 text-white shadow-[0_0_12px_rgba(132,204,22,0.25)]'
+                      : 'border-emerald-500/20 bg-emerald-950/45 text-emerald-100/85 hover:border-lime-400/45 hover:bg-emerald-900/55 hover:text-white'
+                  }`}
+                >
+                  <span
+                    className={`h-2 w-2 shrink-0 rounded-full ${
+                      isSelected ? 'bg-lime-300' : 'bg-emerald-400'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span className="font-semibold">{zone.shortLabel}</span>
+                  <span className="hidden text-emerald-200/70 sm:inline">{zone.biome}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Selected Forest Zone Telemetry Card (appears when user clicks a forest pin or chip) */}
+      {selectedForest && selectedForestClock && (
+        <div className="relative z-10 border-t border-lime-400/25 bg-[#081f13]/96 px-4 py-3 sm:px-5">
+          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-start">
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-lime-400/35 bg-lime-500/15 px-2 py-0.5 text-[11px] font-semibold text-lime-200">
+                  <Trees className="h-3 w-3" aria-hidden="true" />
+                  {selectedForest.biome}
+                </span>
+                <h3 className="text-sm font-semibold text-white">{selectedForest.name}</h3>
+                <span className="text-xs text-emerald-200/75">{selectedForest.region}</span>
+              </div>
+              <p className="text-xs leading-relaxed text-emerald-100/85">
+                <strong className="font-semibold text-lime-200">Key Flora:</strong>{' '}
+                {selectedForest.keyFlora}
+              </p>
+              <p className="text-xs leading-relaxed text-emerald-200/80">
+                <strong className="font-semibold text-emerald-200">Conservation:</strong>{' '}
+                {selectedForest.conservationNote}
+              </p>
+            </div>
+
+            <div className="flex shrink-0 flex-wrap items-center gap-3 md:justify-end">
+              <div className="rounded-xl border border-emerald-400/25 bg-[#05130c] px-3 py-1.5 text-left md:text-right">
+                <div className="tabular-clock text-sm font-semibold text-white">
+                  {selectedForestClock.hours}:{selectedForestClock.minutes}
+                  {!is24Hour && selectedForestClock.dayPeriod
+                    ? ` ${selectedForestClock.dayPeriod}`
+                    : ''}
+                </div>
+                <div className="text-[11px] text-emerald-200/75">
+                  {forestWeather ? (
+                    <span className="inline-flex items-center gap-1">
+                      <WeatherIcon kind={forestWeather.icon} className="h-3 w-3" />
+                      {formatTemperature(forestWeather.tempC, tempUnit)} · {forestWeather.label}
+                    </span>
+                  ) : (
+                    'Loading zone weather…'
+                  )}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const host = countries.find((c) => c.iso === selectedForest.countryIso);
+                  if (host) {
+                    onSelectCountry(host);
+                  }
+                }}
+                className="rounded-xl border border-emerald-400/35 bg-emerald-600/25 px-3 py-1.5 text-xs font-semibold text-emerald-100 transition-colors hover:bg-emerald-600/40"
+              >
+                Focus Host Country
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  selectedForestRef.current = null;
+                  setSelectedForest(null);
+                }}
+                aria-label="Close forest zone details"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-950/60 text-emerald-200 transition-colors hover:bg-emerald-900/60 hover:text-white"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Clickable Live Satellite Telemetry Badges Strip (shown when Live Satellites layer is active) */}
       {showSatellitesLayer && (
-        <div className="relative z-10 border-t border-red-500/18 bg-[#150308]/95 px-4 py-2.5 sm:px-5">
+        <div className="relative z-10 border-t border-emerald-500/18 bg-[#05140c]/95 px-4 py-2.5 sm:px-5">
           <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
-            <span className="shrink-0 text-[11px] font-semibold text-rose-200/75 whitespace-nowrap">
+            <span className="shrink-0 text-[11px] font-semibold text-emerald-200/75 whitespace-nowrap">
               Orbital Fleet:
             </span>
             {satellites.map((sat) => {
@@ -1484,10 +1799,10 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
                   type="button"
                   onClick={() => handleTrackSatellite(sat.id)}
                   title={`Track ${sat.name} · ${sat.category} · ${sat.orbitType} · ${Math.round(sat.altitudeKm).toLocaleString()} km · ${Math.round(sat.velocityKmh).toLocaleString()} km/h`}
-                  className={`inline-flex shrink-0 items-center gap-2 rounded-lg border px-2.5 py-1 text-[11px] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 ${
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-lg border px-2.5 py-1 text-[11px] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
                     isSelected
-                      ? 'border-red-400/70 bg-red-600/28 text-white shadow-[0_0_12px_rgba(239,68,68,0.3)]'
-                      : 'border-red-500/20 bg-red-950/35 text-rose-100/85 hover:border-red-400/45 hover:bg-red-900/45 hover:text-white'
+                      ? 'border-emerald-400/70 bg-emerald-600/28 text-white shadow-[0_0_12px_rgba(16,185,129,0.3)]'
+                      : 'border-emerald-500/20 bg-emerald-950/40 text-emerald-100/85 hover:border-emerald-400/45 hover:bg-emerald-900/50 hover:text-white'
                   }`}
                 >
                   <span
@@ -1496,8 +1811,8 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
                     aria-hidden="true"
                   />
                   <span className="font-semibold">{sat.shortName}</span>
-                  <span className="tabular-clock text-rose-200/70">{sat.orbitType}</span>
-                  <span className="tabular-clock hidden text-rose-200/70 sm:inline">
+                  <span className="tabular-clock text-emerald-200/70">{sat.orbitType}</span>
+                  <span className="tabular-clock hidden text-emerald-200/70 sm:inline">
                     {Math.round(sat.altitudeKm).toLocaleString()} km
                   </span>
                 </button>
@@ -1508,7 +1823,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       )}
 
       {/* Unified Bottom Dock HUD */}
-      <div className="relative z-10 border-t border-red-500/22 bg-[#1a040a]/95 px-4 py-3.5 sm:px-5">
+      <div className="relative z-10 border-t border-emerald-500/22 bg-[#071a10]/95 px-4 py-3.5 sm:px-5">
         <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
           {/* Focused Country Flag + Name + Capital + Coords */}
           <div className="flex min-w-0 items-center gap-3">
@@ -1526,20 +1841,20 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
                 <h2 className="truncate text-base font-semibold tracking-tight text-white">
                   {focusedCountry.name}
                 </h2>
-                <span className="truncate text-xs text-slate-400">
+                <span className="truncate text-xs text-emerald-200/75">
                   {focusedCountry.capital}
                 </span>
               </div>
-              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-slate-400">
+              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-emerald-200/75">
                 <span className="tabular-clock">
                   {Math.abs(focusedCountry.lat).toFixed(2)}°{focusedCountry.lat >= 0 ? 'N' : 'S'},{' '}
                   {Math.abs(focusedCountry.lng).toFixed(2)}°{focusedCountry.lng >= 0 ? 'E' : 'W'}
                 </span>
-                <span aria-hidden="true" className="text-slate-600">
+                <span aria-hidden="true" className="text-emerald-400/35">
                   ·
                 </span>
-                <span className="tabular-clock text-slate-300">{focusedClock.utcOffset}</span>
-                <span aria-hidden="true" className="text-slate-600">
+                <span className="tabular-clock text-emerald-100">{focusedClock.utcOffset}</span>
+                <span aria-hidden="true" className="text-emerald-400/35">
                   ·
                 </span>
                 <span className={`inline-flex items-center gap-1.5 font-medium ${callBadgeClasses}`}>
@@ -1556,35 +1871,35 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
               <div className="text-left md:text-right">
                 <div className="tabular-clock text-xl font-semibold tracking-tight text-white">
                   {focusedClock.hours}:{focusedClock.minutes}
-                  <span className="text-sm font-medium text-slate-400">
+                  <span className="text-sm font-medium text-emerald-200/75">
                     :{focusedClock.seconds}
                   </span>
                   {!is24Hour && focusedClock.dayPeriod && (
-                    <span className="ml-1 text-xs font-semibold text-red-400">
+                    <span className="ml-1 text-xs font-semibold text-emerald-300">
                       {focusedClock.dayPeriod}
                     </span>
                   )}
                 </div>
-                <div className="text-xs text-rose-200/70">{focusedClock.shortDate}</div>
+                <div className="text-xs text-emerald-200/70">{focusedClock.shortDate}</div>
               </div>
 
-              <div className="hidden h-8 w-px bg-red-500/20 sm:block" aria-hidden="true" />
+              <div className="hidden h-8 w-px bg-emerald-500/20 sm:block" aria-hidden="true" />
 
               <div className="hidden flex-col text-xs sm:flex">
-                <span className="flex items-center gap-1.5 font-medium text-rose-100">
+                <span className="flex items-center gap-1.5 font-medium text-emerald-100">
                   {focusedWeather ? (
                     <>
                       <WeatherIcon kind={focusedWeather.icon} className="h-3.5 w-3.5" />
                       <span className="tabular-clock">
                         {formatTemperature(focusedWeather.tempC, tempUnit)}
                       </span>
-                      <span className="text-rose-200/70">{focusedWeather.label}</span>
+                      <span className="text-emerald-200/70">{focusedWeather.label}</span>
                     </>
                   ) : (
-                    <span className="text-rose-200/60">Loading weather…</span>
+                    <span className="text-emerald-200/60">Loading weather…</span>
                   )}
                 </span>
-                <span className="tabular-clock mt-0.5 text-rose-200/70">
+                <span className="tabular-clock mt-0.5 text-emerald-200/70">
                   {focusedLkrRate}
                 </span>
               </div>
@@ -1593,7 +1908,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
             <button
               type="button"
               onClick={() => onInspectCountry(focusedCountry)}
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-red-600 px-3.5 text-xs font-semibold text-white shadow-[0_0_18px_rgba(239,68,68,0.4)] transition-colors hover:bg-red-500 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 text-xs font-semibold text-white shadow-[0_0_18px_rgba(16,185,129,0.38)] transition-colors hover:bg-emerald-500 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
             >
               <Info className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Country Spotlight</span>
@@ -1604,23 +1919,23 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
 
         {/* Focused Country Submarine Cables & ISPs Telemetry Row (when Cables layer active) */}
         {showCablesLayer && (
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-red-500/18 pt-2.5 text-xs text-rose-100/85">
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-emerald-500/18 pt-2.5 text-xs text-emerald-100/85">
             <div className="flex min-w-0 items-center gap-1.5">
-              <Wifi className="h-3.5 w-3.5 shrink-0 text-red-400" aria-hidden="true" />
-              <span className="shrink-0 font-semibold text-rose-200/75">ISPs:</span>
+              <Wifi className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+              <span className="shrink-0 font-semibold text-emerald-200/75">ISPs:</span>
               <span className="truncate text-white">
                 {focusedConnectivity.isps.slice(0, 4).join(' · ')}
               </span>
             </div>
-            <span aria-hidden="true" className="hidden text-rose-300/35 sm:inline">
+            <span aria-hidden="true" className="hidden text-emerald-300/35 sm:inline">
               |
             </span>
             <div className="flex min-w-0 items-center gap-1.5">
               <Cable className="h-3.5 w-3.5 shrink-0 text-amber-400" aria-hidden="true" />
-              <span className="shrink-0 font-semibold text-rose-200/75">
+              <span className="shrink-0 font-semibold text-emerald-200/75">
                 {focusedConnectivity.isLandlockedTransit ? 'Transit Cables:' : 'Submarine Cables:'}
               </span>
-              <span className="truncate text-rose-300">
+              <span className="truncate text-teal-200">
                 {activeCablesList.map((c) => c.name).join(' · ')}
               </span>
             </div>

@@ -324,7 +324,7 @@ export const ContinuousVoiceNarrator: React.FC<ContinuousVoiceNarratorProps> = (
   return (
     <aside
       aria-label="On-Demand AI Voice Assistant"
-      className={`fixed left-3.5 sm:left-4 z-[60] flex max-w-[calc(100vw-1.75rem)] items-center gap-2.5 rounded-2xl border border-red-500/40 bg-[#160409]/95 px-3 py-2 text-rose-50 shadow-[0_12px_36px_-10px_rgba(239,68,68,0.45)] backdrop-blur-xl transition-all sm:max-w-[440px] sm:gap-3 sm:px-3.5 sm:py-2.5 ${
+      className={`fixed left-3.5 sm:left-4 z-[60] flex max-w-[calc(100vw-1.75rem)] items-center gap-2.5 rounded-2xl border border-emerald-500/40 bg-[#071a10]/95 px-3 py-2 text-emerald-50 shadow-[0_12px_36px_-10px_rgba(16,185,129,0.45)] backdrop-blur-xl transition-all sm:max-w-[440px] sm:gap-3 sm:px-3.5 sm:py-2.5 ${
         elevatedOffset ? 'bottom-[74px] sm:bottom-16' : 'bottom-4'
       }`}
     >
@@ -334,8 +334,8 @@ export const ContinuousVoiceNarrator: React.FC<ContinuousVoiceNarratorProps> = (
           isAnthemPlaying
             ? 'border-amber-400/45 bg-amber-400/15 text-amber-300'
             : isSpeaking
-              ? 'border-red-400/65 bg-red-500/25 text-red-300 shadow-[0_0_16px_rgba(239,68,68,0.4)]'
-              : 'border-red-500/35 bg-red-500/14 text-rose-300'
+              ? 'border-emerald-400/65 bg-emerald-500/25 text-emerald-300 shadow-[0_0_16px_rgba(16,185,129,0.4)]'
+              : 'border-emerald-500/35 bg-emerald-500/14 text-emerald-300'
         }`}
       >
         <Volume2 className="h-4 w-4" aria-hidden="true" />
@@ -343,9 +343,9 @@ export const ContinuousVoiceNarrator: React.FC<ContinuousVoiceNarratorProps> = (
 
       {/* Topic & Current Spoken Line */}
       <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-red-400">
+        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400">
           <span className="truncate">{activeLine.topic}</span>
-          <span aria-hidden="true" className="text-rose-300/40">
+          <span aria-hidden="true" className="text-emerald-300/40">
             ·
           </span>
           <span
@@ -353,8 +353,8 @@ export const ContinuousVoiceNarrator: React.FC<ContinuousVoiceNarratorProps> = (
               isAnthemPlaying
                 ? 'text-amber-300'
                 : isSpeaking
-                  ? 'text-emerald-300'
-                  : 'text-rose-200/65'
+                  ? 'text-lime-300'
+                  : 'text-emerald-200/65'
             }`}
           >
             {isAnthemPlaying
@@ -366,7 +366,7 @@ export const ContinuousVoiceNarrator: React.FC<ContinuousVoiceNarratorProps> = (
                 : 'On-Demand'}
           </span>
         </div>
-        <p className="mt-0.5 truncate text-xs text-rose-100/90" title={activeLine.text}>
+        <p className="mt-0.5 truncate text-xs text-emerald-100/90" title={activeLine.text}>
           {isAnthemPlaying
             ? 'Silent while National Anthem plays — details resume automatically when done.'
             : activeLine.text}
@@ -387,7 +387,7 @@ export const ContinuousVoiceNarrator: React.FC<ContinuousVoiceNarratorProps> = (
                 ? 'Replay last voice briefing'
                 : 'Select a country or tap Narrate to listen'
           }
-          className="flex h-8 w-8 items-center justify-center rounded-xl border border-red-500/25 bg-red-950/45 text-rose-100 transition-colors hover:border-red-400/60 hover:bg-red-500/25 hover:text-white disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+          className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-950/45 text-emerald-100 transition-colors hover:border-emerald-400/60 hover:bg-emerald-500/25 hover:text-white disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
@@ -397,7 +397,7 @@ export const ContinuousVoiceNarrator: React.FC<ContinuousVoiceNarratorProps> = (
             onClick={handleStop}
             aria-label="Stop speaking"
             title="Stop speaking"
-            className="inline-flex h-8 items-center gap-1 rounded-xl border border-rose-400/50 bg-rose-500/22 px-2.5 text-[11px] font-semibold text-rose-100 transition-colors hover:bg-rose-500/35 hover:text-white whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+            className="inline-flex h-8 items-center gap-1 rounded-xl border border-teal-400/50 bg-teal-500/22 px-2.5 text-[11px] font-semibold text-emerald-100 transition-colors hover:bg-teal-500/35 hover:text-white whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
           >
             <Square className="h-3 w-3 fill-current" aria-hidden="true" />
             <span className="hidden sm:inline">Stop</span>

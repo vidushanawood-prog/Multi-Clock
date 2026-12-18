@@ -136,7 +136,7 @@ export const HumanVerificationGate: React.FC<HumanVerificationGateProps> = ({
       className={`rounded-2xl border p-4 transition-colors duration-300 ${
         verified
           ? 'border-emerald-400/45 bg-emerald-500/[0.08] shadow-[0_0_24px_-8px_rgba(16,185,129,0.5)]'
-          : 'border-red-500/25 bg-[#120307]/85'
+          : 'border-emerald-500/25 bg-[#05140c]/85'
       }`}
     >
       {/* Top Row: Orbital Alignment Dial + Status Readout */}
@@ -151,7 +151,7 @@ export const HumanVerificationGate: React.FC<HumanVerificationGateProps> = ({
                 cy="32"
                 r="27"
                 fill="none"
-                stroke={verified ? 'rgba(52, 211, 153, 0.35)' : 'rgba(239, 68, 68, 0.28)'}
+                stroke={verified ? 'rgba(52, 211, 153, 0.35)' : 'rgba(20, 184, 166, 0.28)'}
                 strokeWidth="1.25"
                 strokeDasharray="3 3"
               />
@@ -159,7 +159,7 @@ export const HumanVerificationGate: React.FC<HumanVerificationGateProps> = ({
               <path
                 d="M27 3.5 L32 8 L37 3.5"
                 fill="none"
-                stroke={verified ? '#34d399' : '#ef4444'}
+                stroke={verified ? '#34d399' : '#2dd4bf'}
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -168,8 +168,8 @@ export const HumanVerificationGate: React.FC<HumanVerificationGateProps> = ({
                 cx="32"
                 cy="11"
                 r="2.4"
-                fill={verified ? '#34d399' : 'rgba(239, 68, 68, 0.25)'}
-                stroke={verified ? '#34d399' : '#ef4444'}
+                fill={verified ? '#34d399' : 'rgba(20, 184, 166, 0.25)'}
+                stroke={verified ? '#34d399' : '#2dd4bf'}
                 strokeWidth="1.25"
               />
 
@@ -186,7 +186,7 @@ export const HumanVerificationGate: React.FC<HumanVerificationGateProps> = ({
                   cy="32"
                   r="20.5"
                   fill="none"
-                  stroke={verified ? '#34d399' : isNearLock ? '#fb7185' : '#ef4444'}
+                  stroke={verified ? '#34d399' : isNearLock ? '#6ee7b7' : '#14b8a6'}
                   strokeWidth="2"
                   strokeDasharray="92 38"
                   strokeLinecap="round"
@@ -196,14 +196,14 @@ export const HumanVerificationGate: React.FC<HumanVerificationGateProps> = ({
                   cx="32"
                   cy="11.5"
                   r="3.6"
-                  fill={verified ? '#34d399' : '#ef4444'}
+                  fill={verified ? '#34d399' : '#14b8a6'}
                 />
                 <circle
                   cx="32"
                   cy="11.5"
                   r="6.2"
                   fill="none"
-                  stroke={verified ? 'rgba(52, 211, 153, 0.5)' : 'rgba(244, 63, 94, 0.45)'}
+                  stroke={verified ? 'rgba(52, 211, 153, 0.5)' : 'rgba(45, 212, 191, 0.45)'}
                   strokeWidth="1.25"
                 />
               </g>
@@ -213,8 +213,8 @@ export const HumanVerificationGate: React.FC<HumanVerificationGateProps> = ({
                 cx="32"
                 cy="32"
                 r="8.5"
-                fill={verified ? 'rgba(16, 185, 129, 0.16)' : 'rgba(25, 5, 10, 0.9)'}
-                stroke={verified ? '#34d399' : 'rgba(244, 63, 94, 0.3)'}
+                fill={verified ? 'rgba(16, 185, 129, 0.16)' : 'rgba(5, 20, 12, 0.9)'}
+                stroke={verified ? '#34d399' : 'rgba(45, 212, 191, 0.3)'}
                 strokeWidth="1.25"
               />
             </svg>
@@ -222,7 +222,7 @@ export const HumanVerificationGate: React.FC<HumanVerificationGateProps> = ({
               {verified ? (
                 <Check className="h-3.5 w-3.5 text-emerald-300" strokeWidth={2.75} aria-hidden="true" />
               ) : (
-                <span className="tabular-clock text-[9px] font-bold text-red-300">
+                <span className="tabular-clock text-[9px] font-bold text-teal-300">
                   {absDelta}°
                 </span>
               )}
@@ -233,7 +233,7 @@ export const HumanVerificationGate: React.FC<HumanVerificationGateProps> = ({
             <div className="flex items-center gap-1.5">
               <ShieldCheck
                 className={`h-4 w-4 shrink-0 ${
-                  verified ? 'text-emerald-400' : 'text-red-400'
+                  verified ? 'text-emerald-400' : 'text-teal-400'
                 }`}
                 aria-hidden="true"
               />
@@ -245,7 +245,7 @@ export const HumanVerificationGate: React.FC<HumanVerificationGateProps> = ({
                 {verified ? 'HUMAN VERIFIED ✓' : 'Human Verification Required'}
               </span>
             </div>
-            <p className="mt-0.5 text-[11px] leading-relaxed text-rose-200/70">
+            <p className="mt-0.5 text-[11px] leading-relaxed text-emerald-200/70">
               {verified
                 ? 'Orbital lock aligned at 0°. Authentication controls unlocked.'
                 : 'Slide right to rotate and align the orbital beacon with the top lock reticle.'}
@@ -281,10 +281,10 @@ export const HumanVerificationGate: React.FC<HumanVerificationGateProps> = ({
         onPointerUp={handlePointerUpOrCancel}
         onPointerCancel={handlePointerUpOrCancel}
         onKeyDown={handleKeyDown}
-        className={`relative mt-3.5 flex h-[52px] w-full select-none items-center overflow-hidden rounded-xl border p-1 touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 ${
+        className={`relative mt-3.5 flex h-[52px] w-full select-none items-center overflow-hidden rounded-xl border p-1 touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
           verified
             ? 'cursor-default border-emerald-400/40 bg-emerald-950/45'
-            : 'cursor-grab border-red-500/25 bg-[#1b050b]/90 active:cursor-grabbing'
+            : 'cursor-grab border-emerald-500/25 bg-[#071a10]/90 active:cursor-grabbing'
         }`}
       >
         {/* Dynamic Illuminated Trail Fill */}
@@ -293,7 +293,7 @@ export const HumanVerificationGate: React.FC<HumanVerificationGateProps> = ({
           className={`pointer-events-none absolute inset-y-0 left-0 ${
             verified
               ? 'bg-gradient-to-r from-emerald-500/25 via-emerald-400/25 to-emerald-400/35'
-              : 'bg-gradient-to-r from-red-600/20 via-rose-500/30 to-red-500/40'
+              : 'bg-gradient-to-r from-emerald-600/20 via-teal-500/30 to-emerald-500/40'
           }`}
           style={{
             width: verified ? '100%' : `calc(${progress * 100}% + ${Math.round((1 - progress) * 26)}px)`,
@@ -309,7 +309,7 @@ export const HumanVerificationGate: React.FC<HumanVerificationGateProps> = ({
             </span>
           ) : (
             <span
-              className="text-xs font-medium tracking-wide text-rose-100 transition-opacity"
+              className="text-xs font-medium tracking-wide text-emerald-100 transition-opacity"
               style={{ opacity: Math.max(0.2, 1 - progress * 0.9) }}
             >
               {isDragging ? `Aligning Orbital Ring (${absDelta}°)` : 'Slide to Align & Unlock'}
@@ -324,8 +324,8 @@ export const HumanVerificationGate: React.FC<HumanVerificationGateProps> = ({
             verified
               ? 'border-emerald-300/60 bg-emerald-400 text-slate-950 shadow-[0_0_16px_rgba(52,211,153,0.65)]'
               : isDragging
-                ? 'border-rose-300/80 bg-rose-500 text-white shadow-[0_0_18px_rgba(244,63,94,0.75)]'
-                : 'border-red-400/60 bg-red-600 text-white shadow-[0_0_16px_rgba(239,68,68,0.55)]'
+                ? 'border-teal-300/80 bg-teal-500 text-white shadow-[0_0_18px_rgba(20,184,166,0.75)]'
+                : 'border-emerald-400/60 bg-emerald-600 text-white shadow-[0_0_16px_rgba(16,185,129,0.55)]'
           }`}
           style={{
             position: 'absolute',

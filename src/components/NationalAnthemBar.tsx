@@ -303,8 +303,8 @@ export const NationalAnthemBar: React.FC<NationalAnthemBarProps> = ({
       aria-label={`National Anthem Player for ${country.name}`}
       className={
         variant === 'modal'
-          ? 'rounded-2xl border border-red-500/30 bg-gradient-to-r from-[#24060e] via-[#1c040b] to-[#140308] p-3.5 sm:p-4'
-          : 'mb-6 rounded-2xl border border-red-300/75 bg-white/90 px-4 py-3 shadow-sm backdrop-blur-xl dark:border-red-500/30 dark:bg-[#19050a]/92'
+          ? 'rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-[#0a2316] via-[#071c11] to-[#05140c] p-3.5 sm:p-4'
+          : 'mb-6 rounded-2xl border border-emerald-300/75 bg-white/90 px-4 py-3 shadow-sm backdrop-blur-xl dark:border-emerald-500/30 dark:bg-[#081d12]/92'
       }
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -313,7 +313,7 @@ export const NationalAnthemBar: React.FC<NationalAnthemBarProps> = ({
             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
               isPlaying
                 ? 'border-amber-400/50 bg-amber-400/18 text-amber-300'
-                : 'border-red-500/35 bg-red-500/15 text-red-400'
+                : 'border-emerald-500/35 bg-emerald-500/15 text-emerald-400'
             }`}
           >
             <Music className="h-4 w-4" aria-hidden="true" />
@@ -321,10 +321,10 @@ export const NationalAnthemBar: React.FC<NationalAnthemBarProps> = ({
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 text-[11px] font-semibold text-amber-600 dark:text-amber-300">
               <span>National Anthem</span>
-              <span aria-hidden="true" className="text-rose-300/45">
+              <span aria-hidden="true" className="text-emerald-300/45">
                 ·
               </span>
-              <span className="text-slate-500 dark:text-rose-200/75">{country.name}</span>
+              <span className="text-slate-500 dark:text-emerald-200/75">{country.name}</span>
             </div>
             <p
               className={`truncate text-sm font-bold ${
@@ -333,10 +333,10 @@ export const NationalAnthemBar: React.FC<NationalAnthemBarProps> = ({
             >
               {anthem.title}
             </p>
-            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-rose-200/65">
+            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-emerald-200/65">
               {statusText}
               {duration > 0 && (
-                <span className="tabular-clock ml-2 text-rose-200/70">
+                <span className="tabular-clock ml-2 text-emerald-200/70">
                   {formatAudioSeconds(currentTime)} / {formatAudioSeconds(duration)}
                 </span>
               )}
@@ -351,10 +351,10 @@ export const NationalAnthemBar: React.FC<NationalAnthemBarProps> = ({
             onClick={togglePlayPause}
             disabled={!canControlAudio}
             aria-label={isPlaying ? 'Pause national anthem' : 'Play national anthem'}
-            className={`inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold transition-colors whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 ${
+            className={`inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold transition-colors whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
               isPlaying
                 ? 'bg-amber-400 text-slate-950 hover:bg-amber-300'
-                : 'bg-red-600 text-white shadow-[0_0_16px_rgba(239,68,68,0.4)] hover:bg-red-500'
+                : 'bg-emerald-600 text-white shadow-[0_0_16px_rgba(16,185,129,0.4)] hover:bg-emerald-500'
             }`}
           >
             {isPlaying ? (
@@ -376,14 +376,14 @@ export const NationalAnthemBar: React.FC<NationalAnthemBarProps> = ({
             disabled={!canControlAudio}
             aria-label={isMuted ? 'Unmute national anthem' : 'Mute national anthem'}
             title={isMuted ? 'Unmute anthem' : 'Mute anthem'}
-            className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-colors disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 ${
+            className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-colors disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
               variant === 'modal'
-                ? 'border-red-500/25 bg-red-950/45 text-rose-100 hover:bg-red-900/50'
-                : 'border-rose-200 bg-rose-50 text-slate-700 hover:bg-rose-100 dark:border-red-500/25 dark:bg-red-950/45 dark:text-rose-100 dark:hover:bg-red-900/50'
+                ? 'border-emerald-500/25 bg-emerald-950/45 text-emerald-100 hover:bg-emerald-900/50'
+                : 'border-emerald-200 bg-emerald-50 text-slate-700 hover:bg-emerald-100 dark:border-emerald-500/25 dark:bg-emerald-950/45 dark:text-emerald-100 dark:hover:bg-emerald-900/50'
             }`}
           >
             {isMuted ? (
-              <VolumeX className="h-4 w-4 text-rose-400" aria-hidden="true" />
+              <VolumeX className="h-4 w-4 text-amber-400" aria-hidden="true" />
             ) : (
               <Volume2 className="h-4 w-4" aria-hidden="true" />
             )}
@@ -395,7 +395,7 @@ export const NationalAnthemBar: React.FC<NationalAnthemBarProps> = ({
               onClick={stopAnthem}
               aria-label="Stop and hide anthem bar"
               title="Stop anthem"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-slate-600 transition-colors hover:bg-rose-100 dark:border-red-500/25 dark:bg-red-950/45 dark:text-rose-100 dark:hover:bg-red-900/50"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-slate-600 transition-colors hover:bg-emerald-100 dark:border-emerald-500/25 dark:bg-emerald-950/45 dark:text-emerald-100 dark:hover:bg-emerald-900/50"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -405,10 +405,10 @@ export const NationalAnthemBar: React.FC<NationalAnthemBarProps> = ({
 
       {/* Subtle Playback Progress Track */}
       {duration > 0 && (
-        <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-rose-200/80 dark:bg-red-950/80">
+        <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-emerald-200/80 dark:bg-emerald-950/80">
           <div
             style={{ width: `${progressPct}%` }}
-            className="h-full rounded-full bg-gradient-to-r from-amber-400 via-red-500 to-rose-400 transition-[width] duration-200"
+            className="h-full rounded-full bg-gradient-to-r from-amber-400 via-lime-400 to-emerald-400 transition-[width] duration-200"
           />
         </div>
       )}

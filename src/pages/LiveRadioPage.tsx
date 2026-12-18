@@ -495,7 +495,7 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
       <audio ref={audioRef} preload="none" />
 
       {/* 1. Country Live Radio Header */}
-      <section className="flex flex-col justify-between gap-4 rounded-3xl border border-emerald-400/30 bg-[#19050a]/88 p-5 backdrop-blur-xl sm:flex-row sm:items-center sm:p-6">
+      <section className="flex flex-col justify-between gap-4 rounded-3xl border border-emerald-400/30 bg-[#071a10]/88 p-5 backdrop-blur-xl sm:flex-row sm:items-center sm:p-6">
         <div className="flex min-w-0 items-center gap-4">
           <img
             src={`https://flagcdn.com/w80/${selectedCountry.iso}.png`}
@@ -509,13 +509,13 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                 <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" aria-hidden="true" />
                 LIVE RADIO
               </span>
-              <span className="truncate text-xs font-semibold text-rose-300">
+              <span className="truncate text-xs font-semibold text-emerald-300">
                 {selectedCountry.name} · {selectedCountry.capital}
               </span>
-              <span aria-hidden="true" className="text-rose-300/40">
+              <span aria-hidden="true" className="text-emerald-300/40">
                 ·
               </span>
-              <span className="tabular-clock text-xs font-medium text-rose-100/85">
+              <span className="tabular-clock text-xs font-medium text-emerald-100/85">
                 {localClock.hours}:{localClock.minutes}
                 {!is24Hour && localClock.dayPeriod ? ` ${localClock.dayPeriod}` : ''}
               </span>
@@ -523,7 +523,7 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
             <h1 className="mt-1 truncate text-xl font-bold tracking-tight text-white sm:text-2xl">
               {selectedCountry.name} Online Radio Stations
             </h1>
-            <p className="mt-0.5 text-xs text-rose-200/75 sm:text-sm">
+            <p className="mt-0.5 text-xs text-emerald-200/75 sm:text-sm">
               {loadingStations
                 ? 'Loading live public radio directory…'
                 : `${stations.length} live HTTPS radio ${stations.length === 1 ? 'station' : 'stations'} ready to stream · Anthem & Voice auto-silenced`}
@@ -535,16 +535,16 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
           <button
             type="button"
             onClick={() => onOpenCountryPage(selectedCountry)}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-red-400/20 bg-white/[0.06] px-3.5 text-xs font-semibold text-rose-100 transition-colors hover:border-red-400/45 hover:bg-white/[0.12] hover:text-white whitespace-nowrap"
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-emerald-400/20 bg-white/[0.06] px-3.5 text-xs font-semibold text-emerald-100 transition-colors hover:border-emerald-400/45 hover:bg-white/[0.12] hover:text-white whitespace-nowrap"
           >
             <span>Open {selectedCountry.name} Page</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
           </button>
 
           <button
             type="button"
             onClick={() => onOpenLiveTvPage(selectedCountry)}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-red-400/40 bg-red-500/18 px-3.5 text-xs font-semibold text-red-200 transition-colors hover:bg-red-500/28 hover:text-white whitespace-nowrap"
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-emerald-400/40 bg-emerald-500/18 px-3.5 text-xs font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/28 hover:text-white whitespace-nowrap"
           >
             <Tv className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Watch Live TV</span>
@@ -555,12 +555,12 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
       {/* 2. Persistent Top Neon Audio Player Bar */}
       <section
         aria-label="Live Radio Audio Player"
-        className="sticky top-[68px] z-20 overflow-hidden rounded-3xl border border-emerald-400/35 bg-[#140206]/92 p-4 shadow-[0_20px_50px_-20px_rgba(16,185,129,0.35)] backdrop-blur-xl sm:p-5"
+        className="sticky top-[68px] z-20 overflow-hidden rounded-3xl border border-emerald-400/35 bg-[#06160d]/92 p-4 shadow-[0_20px_50px_-20px_rgba(16,185,129,0.35)] backdrop-blur-xl sm:p-5"
       >
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           {/* Active Station Info */}
           <div className="flex min-w-0 items-center gap-3.5">
-            <div className="relative flex h-13 w-13 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-emerald-400/35 bg-[#120206]/90">
+            <div className="relative flex h-13 w-13 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-emerald-400/35 bg-[#05140c]/90">
               {activeStation?.favicon && !failedIcons.has(activeStation.favicon) ? (
                 <img
                   src={activeStation.favicon}
@@ -572,7 +572,7 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
               ) : (
                 <Radio
                   className={`h-6 w-6 ${
-                    audioStatus === 'playing' ? 'text-emerald-400 animate-pulse' : 'text-red-400'
+                    audioStatus === 'playing' ? 'text-emerald-400 animate-pulse' : 'text-teal-400'
                   }`}
                   aria-hidden="true"
                 />
@@ -594,8 +594,8 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                       : audioStatus === 'connecting'
                         ? 'text-amber-300'
                         : audioStatus === 'error'
-                          ? 'text-rose-300'
-                          : 'text-rose-200/70'
+                          ? 'text-amber-300'
+                          : 'text-emerald-200/70'
                   }`}
                 >
                   {audioStatus === 'playing'
@@ -610,10 +610,10 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                 </span>
                 {activeStation && (
                   <>
-                    <span aria-hidden="true" className="text-rose-300/40">
+                    <span aria-hidden="true" className="text-emerald-300/40">
                       ·
                     </span>
-                    <span className="tabular-clock text-[11px] font-medium text-rose-300">
+                    <span className="tabular-clock text-[11px] font-medium text-teal-300">
                       {activeStation.bitrate} kbps · {activeStation.codec}
                     </span>
                   </>
@@ -628,9 +628,9 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                     : `Loading ${selectedCountry.name} radio stations…`}
               </p>
 
-              <p className="truncate text-xs text-slate-400">
+              <p className="truncate text-xs text-emerald-200/70">
                 {audioError ? (
-                  <span className="text-rose-300">{audioError}</span>
+                  <span className="text-amber-300">{audioError}</span>
                 ) : activeStation ? (
                   [
                     activeStation.language,
@@ -655,7 +655,7 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                 disabled={stations.length === 0}
                 aria-label="Previous radio station"
                 title="Previous station"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.06] text-slate-200 transition-colors hover:border-emerald-400/40 hover:bg-white/[0.12] hover:text-white disabled:opacity-40"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/20 bg-white/[0.06] text-emerald-100 transition-colors hover:border-emerald-400/40 hover:bg-white/[0.12] hover:text-white disabled:opacity-40"
               >
                 <SkipBack className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -665,7 +665,7 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                 onClick={handleTogglePlayPause}
                 disabled={stations.length === 0}
                 aria-label={audioStatus === 'playing' ? 'Pause radio' : 'Play radio'}
-                className="inline-flex h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-4 text-xs font-bold text-slate-950 shadow-[0_0_24px_-6px_rgba(16,185,129,0.75)] transition-all hover:brightness-110 disabled:opacity-40"
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 px-4 text-xs font-bold text-[#040f09] shadow-[0_0_24px_-6px_rgba(16,185,129,0.75)] transition-all hover:brightness-110 disabled:opacity-40"
               >
                 {audioStatus === 'connecting' ? (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -689,7 +689,7 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                 disabled={stations.length === 0}
                 aria-label="Next radio station"
                 title="Next station"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.06] text-slate-200 transition-colors hover:border-emerald-400/40 hover:bg-white/[0.12] hover:text-white disabled:opacity-40"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/20 bg-white/[0.06] text-emerald-100 transition-colors hover:border-emerald-400/40 hover:bg-white/[0.12] hover:text-white disabled:opacity-40"
               >
                 <SkipForward className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -703,7 +703,7 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                 className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
                   isMuted
                     ? 'border-amber-400/45 bg-amber-500/18 text-amber-200'
-                    : 'border-white/12 bg-white/[0.06] text-slate-200 hover:bg-white/[0.12]'
+                    : 'border-emerald-400/20 bg-white/[0.06] text-emerald-100 hover:bg-white/[0.12]'
                 }`}
               >
                 {isMuted ? (
@@ -731,7 +731,7 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                   rel="noopener noreferrer"
                   aria-label={`Visit ${activeStation.name} website`}
                   title="Station Website"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-red-400/20 bg-white/[0.06] text-rose-100/80 transition-colors hover:border-red-400/45 hover:text-white"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/20 bg-white/[0.06] text-emerald-100/80 transition-colors hover:border-emerald-400/45 hover:text-white"
                 >
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -742,8 +742,8 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
 
         {/* Helpful 1-tap recovery row when a specific stream URL fails */}
         {audioStatus === 'error' && activeStation && (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-rose-400/20 pt-3 text-xs">
-            <span className="text-rose-200">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-amber-400/20 pt-3 text-xs">
+            <span className="text-amber-200">
               Stream failed for <strong>{activeStation.name}</strong>. Public radio feeds occasionally go offline.
             </span>
             <div className="flex items-center gap-2">
@@ -758,7 +758,7 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
               <button
                 type="button"
                 onClick={() => handleStepStation(1)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-400 px-3 py-1.5 font-bold text-slate-950 hover:bg-emerald-300"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-400 px-3 py-1.5 font-bold text-[#040f09] hover:bg-emerald-300"
               >
                 <span>Try Next Station</span>
                 <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
@@ -771,7 +771,7 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
       {/* 3. Country Switcher & Station Filter Controls */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Search Stations in Selected Country */}
-        <div className="rounded-3xl border border-red-400/18 bg-[#19050a]/82 p-4 backdrop-blur-xl sm:p-5 lg:col-span-7">
+        <div className="rounded-3xl border border-emerald-400/18 bg-[#071a10]/82 p-4 backdrop-blur-xl sm:p-5 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label
               htmlFor="radio-station-search"
@@ -782,7 +782,7 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
             <button
               type="button"
               onClick={handleRefreshDirectory}
-              className="inline-flex items-center gap-1 text-xs font-medium text-rose-200/70 hover:text-white"
+              className="inline-flex items-center gap-1 text-xs font-medium text-emerald-200/70 hover:text-white"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${loadingStations ? 'animate-spin text-emerald-400' : ''}`}
@@ -794,7 +794,7 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
 
           <div className="relative mt-2.5">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-rose-200/60"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-emerald-200/60"
               aria-hidden="true"
             />
             <input
@@ -806,14 +806,14 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                 setVisibleLimit(INITIAL_VISIBLE_STATIONS);
               }}
               placeholder={`Search ${selectedCountry.name} station name, genre (news, pop, jazz), or language…`}
-              className="h-11 w-full rounded-xl border border-red-400/20 bg-[#120206]/85 pr-9 pl-10 text-xs text-white placeholder:text-rose-200/45 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/20 sm:text-sm"
+              className="h-11 w-full rounded-xl border border-emerald-400/20 bg-[#05140c]/85 pr-9 pl-10 text-xs text-white placeholder:text-emerald-200/45 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/20 sm:text-sm"
             />
             {stationSearch && (
               <button
                 type="button"
                 onClick={() => setStationSearch('')}
                 aria-label="Clear station search"
-                className="absolute top-1/2 right-2.5 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-rose-200/60 hover:bg-white/10 hover:text-white"
+                className="absolute top-1/2 right-2.5 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-emerald-200/60 hover:bg-white/10 hover:text-white"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -834,8 +834,8 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                     }}
                     className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
                       active
-                        ? 'bg-emerald-400 text-[#140206]'
-                        : 'border border-red-400/15 bg-white/[0.04] text-rose-100/80 hover:bg-white/[0.1] hover:text-white'
+                        ? 'bg-emerald-400 text-[#040f09]'
+                        : 'border border-emerald-400/15 bg-white/[0.04] text-emerald-100/80 hover:bg-white/[0.1] hover:text-white'
                     }`}
                   >
                     {genre}
@@ -847,10 +847,10 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
         </div>
 
         {/* Switch Country Across All 215 Nations */}
-        <div className="rounded-3xl border border-red-400/18 bg-[#19050a]/82 p-4 backdrop-blur-xl sm:p-5 lg:col-span-5">
+        <div className="rounded-3xl border border-emerald-400/18 bg-[#071a10]/82 p-4 backdrop-blur-xl sm:p-5 lg:col-span-5">
           <label
             htmlFor="radio-country-search"
-            className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-300"
+            className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-300"
           >
             <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Switch Country ({countries.length} Nations)</span>
@@ -858,7 +858,7 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
 
           <div className="relative mt-2.5">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-rose-200/60"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-emerald-200/60"
               aria-hidden="true"
             />
             <input
@@ -867,14 +867,14 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
               value={countrySearch}
               onChange={(e) => setCountrySearch(e.target.value)}
               placeholder="Jump to any country (Sri Lanka, Japan, UK…)"
-              className="h-11 w-full rounded-xl border border-red-400/20 bg-[#120206]/85 pr-9 pl-10 text-xs text-white placeholder:text-rose-200/45 focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-400/20 sm:text-sm"
+              className="h-11 w-full rounded-xl border border-emerald-400/20 bg-[#05140c]/85 pr-9 pl-10 text-xs text-white placeholder:text-emerald-200/45 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/20 sm:text-sm"
             />
             {countrySearch && (
               <button
                 type="button"
                 onClick={() => setCountrySearch('')}
                 aria-label="Clear country search"
-                className="absolute top-1/2 right-2.5 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-rose-200/60 hover:bg-white/10 hover:text-white"
+                className="absolute top-1/2 right-2.5 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-emerald-200/60 hover:bg-white/10 hover:text-white"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -892,10 +892,10 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                     onClick={() => handleSwitchRadioCountry(c)}
                     className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
                       c.iso.toLowerCase() === selectedCountry.iso.toLowerCase()
-                        ? 'border-red-400/55 bg-red-500/20 text-white'
+                        ? 'border-emerald-400/55 bg-emerald-500/20 text-white'
                         : countryLocked
-                          ? 'border-red-400/10 bg-[#120206]/55 text-rose-200/60 hover:border-rose-400/45 hover:text-white'
-                          : 'border-red-400/15 bg-[#120206]/75 text-rose-100 hover:border-red-400/45 hover:text-white'
+                          ? 'border-emerald-400/10 bg-[#05140c]/55 text-emerald-200/60 hover:border-amber-400/45 hover:text-white'
+                          : 'border-emerald-400/15 bg-[#05140c]/75 text-emerald-100 hover:border-emerald-400/45 hover:text-white'
                     }`}
                   >
                     <img
@@ -906,7 +906,7 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                     />
                     <span>{c.name}</span>
                     {countryLocked && (
-                      <Lock className="h-2.5 w-2.5 text-rose-300" aria-hidden="true" />
+                      <Lock className="h-2.5 w-2.5 text-amber-300" aria-hidden="true" />
                     )}
                   </button>
                 );
@@ -924,10 +924,10 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                     onClick={() => handleSwitchRadioCountry(c)}
                     className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
                       active
-                        ? 'border-red-400/55 bg-red-500/20 text-white'
+                        ? 'border-emerald-400/55 bg-emerald-500/20 text-white'
                         : countryLocked
-                          ? 'border-red-400/10 bg-white/[0.02] text-rose-200/60 hover:border-rose-400/45 hover:text-white'
-                          : 'border-red-400/15 bg-white/[0.04] text-rose-100/80 hover:border-red-400/40 hover:text-white'
+                          ? 'border-emerald-400/10 bg-white/[0.02] text-emerald-200/60 hover:border-amber-400/45 hover:text-white'
+                          : 'border-emerald-400/15 bg-white/[0.04] text-emerald-100/80 hover:border-emerald-400/40 hover:text-white'
                     }`}
                   >
                     <img
@@ -938,7 +938,7 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                     />
                     <span>{c.name}</span>
                     {countryLocked && (
-                      <Lock className="h-2.5 w-2.5 text-rose-300" aria-hidden="true" />
+                      <Lock className="h-2.5 w-2.5 text-amber-300" aria-hidden="true" />
                     )}
                   </button>
                 );
@@ -962,21 +962,21 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
             {Array.from({ length: 9 }).map((_, idx) => (
               <div
                 key={idx}
-                className="flex h-24 animate-pulse items-center gap-3.5 rounded-2xl border border-red-400/15 bg-[#19050a]/70 p-4"
+                className="flex h-24 animate-pulse items-center gap-3.5 rounded-2xl border border-emerald-400/15 bg-[#071a10]/70 p-4"
               >
-                <div className="h-12 w-12 shrink-0 rounded-xl bg-[#2d0a13]" />
+                <div className="h-12 w-12 shrink-0 rounded-xl bg-[#0e2c1c]" />
                 <div className="flex-1 space-y-2">
-                  <div className="h-3.5 w-3/4 rounded bg-[#2d0a13]" />
-                  <div className="h-3 w-1/2 rounded bg-[#2d0a13]/70" />
+                  <div className="h-3.5 w-3/4 rounded bg-[#0e2c1c]" />
+                  <div className="h-3 w-1/2 rounded bg-[#0e2c1c]/70" />
                 </div>
               </div>
             ))}
           </div>
         ) : visibleStations.length === 0 ? (
-          <div className="rounded-3xl border border-red-400/18 bg-[#19050a]/80 px-6 py-12 text-center backdrop-blur-xl">
-            <Radio className="mx-auto h-8 w-8 text-rose-300/50" aria-hidden="true" />
+          <div className="rounded-3xl border border-emerald-400/18 bg-[#071a10]/80 px-6 py-12 text-center backdrop-blur-xl">
+            <Radio className="mx-auto h-8 w-8 text-emerald-300/50" aria-hidden="true" />
             <h2 className="mt-3 text-base font-bold text-white">No matching radio stations</h2>
-            <p className="mt-1 text-xs text-rose-200/70">
+            <p className="mt-1 text-xs text-emerald-200/70">
               Try clearing your search or selecting a different genre tag.
             </p>
             <button
@@ -985,7 +985,7 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                 setStationSearch('');
                 setActiveGenre('All');
               }}
-              className="mt-4 rounded-xl bg-emerald-400 px-4 py-2 text-xs font-bold text-[#140206] hover:bg-emerald-300"
+              className="mt-4 rounded-xl bg-emerald-400 px-4 py-2 text-xs font-bold text-[#040f09] hover:bg-emerald-300"
             >
               Show All {stations.length} Stations
             </button>
@@ -1009,12 +1009,12 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                       isSelected
                         ? 'border-emerald-400/60 bg-emerald-500/15 shadow-[0_0_28px_-12px_rgba(16,185,129,0.65)]'
                         : locked
-                          ? 'border-red-400/12 bg-[#19050a]/65 opacity-90 hover:border-rose-400/45 hover:bg-[#24060d]/85'
-                          : 'border-red-400/18 bg-[#19050a]/78 hover:border-red-400/45 hover:bg-[#24060d]/90'
+                          ? 'border-emerald-400/12 bg-[#071a10]/65 opacity-90 hover:border-amber-400/45 hover:bg-[#0b2417]/85'
+                          : 'border-emerald-400/18 bg-[#071a10]/78 hover:border-emerald-400/45 hover:bg-[#0b2417]/90'
                     }`}
                   >
                     {/* Station Favicon / Emblem */}
-                    <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-red-400/20 bg-[#120206]/90">
+                    <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-emerald-400/20 bg-[#05140c]/90">
                       {hasIcon && station.favicon ? (
                         <img
                           src={station.favicon}
@@ -1027,7 +1027,7 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                       ) : (
                         <Radio
                           className={`h-5 w-5 ${
-                            isSelected ? 'text-emerald-300' : 'text-red-400/80'
+                            isSelected ? 'text-emerald-300' : 'text-emerald-400/80'
                           }`}
                           aria-hidden="true"
                         />
@@ -1037,15 +1037,15 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                     {/* Station Metadata */}
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-bold text-white">{station.name}</p>
-                      <p className="mt-0.5 truncate text-xs text-rose-100/80">
+                      <p className="mt-0.5 truncate text-xs text-emerald-100/80">
                         {station.tags.length > 0
                           ? station.tags.slice(0, 3).join(' · ')
                           : 'Live Radio Broadcast'}
                       </p>
-                      <div className="mt-1 flex items-center gap-2 text-[11px] text-rose-200/65">
+                      <div className="mt-1 flex items-center gap-2 text-[11px] text-emerald-200/65">
                         <span className="truncate">{station.language}</span>
                         <span aria-hidden="true">·</span>
-                        <span className="tabular-clock shrink-0 text-rose-300/90">
+                        <span className="tabular-clock shrink-0 text-teal-300/90">
                           {station.bitrate}k {station.codec}
                         </span>
                       </div>
@@ -1053,18 +1053,18 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
 
                     {/* Play / Playing / Pro Lock Indicator */}
                     {locked ? (
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-rose-400/45 bg-rose-500/18 px-2.5 py-1.5 text-[10px] font-bold uppercase text-rose-200">
-                        <Lock className="h-3 w-3 text-red-300" aria-hidden="true" />
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-amber-400/45 bg-amber-500/18 px-2.5 py-1.5 text-[10px] font-bold uppercase text-amber-200">
+                        <Lock className="h-3 w-3 text-amber-300" aria-hidden="true" />
                         Pro
                       </span>
                     ) : (
                       <span
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-colors ${
                           isPlayingNow
-                            ? 'border-emerald-400/60 bg-emerald-400 text-[#140206]'
+                            ? 'border-emerald-400/60 bg-emerald-400 text-[#040f09]'
                             : isConnectingNow
                               ? 'border-amber-400/50 bg-amber-500/20 text-amber-200'
-                              : 'border-red-400/20 bg-white/[0.05] text-rose-100 group-hover:border-emerald-400/45 group-hover:bg-emerald-400/15 group-hover:text-emerald-300'
+                              : 'border-emerald-400/20 bg-white/[0.05] text-emerald-100 group-hover:border-emerald-400/45 group-hover:bg-emerald-400/15 group-hover:text-emerald-300'
                         }`}
                       >
                         {isConnectingNow ? (
@@ -1095,7 +1095,7 @@ export const LiveRadioPage: React.FC<LiveRadioPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setVisibleLimit(filteredStations.length)}
-                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/12 bg-white/[0.05] px-4 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/[0.12] hover:text-white"
+                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/12 bg-white/[0.05] px-4 text-xs font-semibold text-emerald-100/80 transition-colors hover:bg-white/[0.12] hover:text-white"
                 >
                   <span>Show All {filteredStations.length}</span>
                 </button>

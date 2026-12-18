@@ -781,7 +781,7 @@ export const CharacterTurntableStage: React.FC<CharacterTurntableStageProps> = (
     };
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x140206, 0.13);
+    scene.fog = new THREE.FogExp2(0x05110a, 0.13);
 
     const width = container.clientWidth || 640;
     const height = container.clientHeight || 275;
@@ -828,15 +828,15 @@ export const CharacterTurntableStage: React.FC<CharacterTurntableStageProps> = (
     scene.environment = envTarget.texture;
     pmremGenerator.dispose();
 
-    // Studio 3-Point + Neon Rim Lighting Rig
-    const hemiLight = new THREE.HemisphereLight(0xffe4e6, 0x1a040a, 1.05);
+    // Studio 3-Point + Botanical Rim Lighting Rig
+    const hemiLight = new THREE.HemisphereLight(0xd1fae5, 0x051a0f, 1.05);
     scene.add(hemiLight);
 
     const keyLight = new THREE.DirectionalLight(0xfff5e4, 2.25);
     keyLight.position.set(2.5, 4.0, 3.3);
     scene.add(keyLight);
 
-    const cyanRimLight = new THREE.DirectionalLight(0xf43f5e, 1.65);
+    const cyanRimLight = new THREE.DirectionalLight(0x10b981, 1.65);
     cyanRimLight.position.set(-2.8, 2.4, -2.6);
     scene.add(cyanRimLight);
 
@@ -860,14 +860,14 @@ export const CharacterTurntableStage: React.FC<CharacterTurntableStageProps> = (
 
     const deckTopMat = track(
       new THREE.MeshStandardMaterial({
-        color: 0x26060f,
+        color: 0x092416,
         roughness: 0.22,
         metalness: 0.76,
       })
     );
     const deckBaseMat = track(
       new THREE.MeshStandardMaterial({
-        color: 0x160308,
+        color: 0x05140c,
         roughness: 0.42,
         metalness: 0.58,
       })
@@ -883,8 +883,8 @@ export const CharacterTurntableStage: React.FC<CharacterTurntableStageProps> = (
     );
     const cyanRingMat = track(
       new THREE.MeshStandardMaterial({
-        color: 0xf43f5e,
-        emissive: 0xe11d48,
+        color: 0x34d399,
+        emissive: 0x10b981,
         emissiveIntensity: 1.4,
         roughness: 0.2,
         metalness: 0.3,
@@ -921,7 +921,7 @@ export const CharacterTurntableStage: React.FC<CharacterTurntableStageProps> = (
       track(new THREE.RingGeometry(0.84, 0.875, 48)),
       track(
         new THREE.MeshBasicMaterial({
-          color: 0xf43f5e,
+          color: 0x34d399,
           side: THREE.DoubleSide,
           transparent: true,
           opacity: 0.55,
@@ -934,7 +934,7 @@ export const CharacterTurntableStage: React.FC<CharacterTurntableStageProps> = (
 
     const shadowMat = track(
       new THREE.MeshBasicMaterial({
-        color: 0x0f0104,
+        color: 0x030c07,
         transparent: true,
         opacity: 0.52,
         depthWrite: false,
@@ -974,7 +974,7 @@ export const CharacterTurntableStage: React.FC<CharacterTurntableStageProps> = (
       track(new THREE.TorusGeometry(1.44, 0.008, 8, 72)),
       track(
         new THREE.MeshBasicMaterial({
-          color: 0xef4444,
+          color: 0x10b981,
           transparent: true,
           opacity: 0.42,
           depthWrite: false,
@@ -1075,10 +1075,10 @@ export const CharacterTurntableStage: React.FC<CharacterTurntableStageProps> = (
 
   if (webglUnavailable) {
     return (
-      <div className="pointer-events-none relative flex h-[240px] w-full select-none items-center justify-center overflow-hidden bg-[#140206] sm:h-[275px]">
+      <div className="pointer-events-none relative flex h-[240px] w-full select-none items-center justify-center overflow-hidden bg-[#05110a] sm:h-[275px]">
         <div
           aria-hidden="true"
-          className="absolute bottom-5 h-10 w-60 rounded-full border border-red-400/50 bg-red-500/18 shadow-[0_0_32px_rgba(239,68,68,0.45)]"
+          className="absolute bottom-5 h-10 w-60 rounded-full border border-emerald-400/50 bg-emerald-500/18 shadow-[0_0_32px_rgba(16,185,129,0.45)]"
         />
         <svg viewBox="0 0 240 160" className="relative z-10 h-48 w-68" aria-hidden="true">
           <g transform="translate(76, 20)">
@@ -1098,7 +1098,7 @@ export const CharacterTurntableStage: React.FC<CharacterTurntableStageProps> = (
 
   return (
     <div
-      className="pointer-events-none relative h-[240px] w-full select-none overflow-hidden bg-[#140206] sm:h-[275px]"
+      className="pointer-events-none relative h-[240px] w-full select-none overflow-hidden bg-[#05110a] sm:h-[275px]"
       aria-label={`Auto-rotating 3D articulated cultural showcase for ${country.name}: ${profile.attireSummary}`}
     >
       <div
@@ -1106,7 +1106,7 @@ export const CharacterTurntableStage: React.FC<CharacterTurntableStageProps> = (
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            'radial-gradient(ellipse 68% 60% at 50% 62%, rgba(239, 68, 68, 0.25), rgba(20, 2, 6, 0.96) 72%)',
+            'radial-gradient(ellipse 68% 60% at 50% 62%, rgba(16, 185, 129, 0.25), rgba(5, 17, 10, 0.96) 72%)',
         }}
       />
       <div ref={mountRef} className="pointer-events-none relative z-10 h-full w-full select-none" />

@@ -92,6 +92,9 @@ import {
   NationalAnthemBar,
   useNationalAnthem,
 } from './components/NationalAnthemBar';
+import { NatureAmbienceToggle } from './components/NatureAmbienceToggle';
+import { BotanicalSanctuarySection } from './components/BotanicalSanctuarySection';
+import { BotanicalFactTicker } from './components/BotanicalFactTicker';
 import {
   buildCountryLines,
   buildPanelLines,
@@ -268,8 +271,8 @@ export default function App() {
     []
   );
 
-  // Full-screen intro video overlay shown on every app load until ended/skipped/failed
-  const [showIntroPreview, setShowIntroPreview] = useState<boolean>(true);
+  // Intro video overlay disabled by default (keeps overlay node compatibility)
+  const [showIntroPreview, setShowIntroPreview] = useState<boolean>(false);
 
   // Cinematic Entry Sequence & Firebase / Local Session State
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
@@ -1483,16 +1486,16 @@ export default function App() {
       <div className="ambient-canvas" aria-hidden="true" />
 
       {/* Dedicated Full-Screen Page Sticky Header (← Back + Page Title + Menu ☰) */}
-      <header className="sticky top-0 z-30 shrink-0 border-b border-red-200/80 bg-white/90 backdrop-blur-xl dark:border-red-500/20 dark:bg-[#140308]/88 dark:shadow-[0_4px_24px_-8px_rgba(239,68,68,0.28)]">
+      <header className="sticky top-0 z-30 shrink-0 border-b border-emerald-200/80 bg-white/90 backdrop-blur-xl dark:border-emerald-500/20 dark:bg-[#05140c]/88 dark:shadow-[0_4px_24px_-8px_rgba(16,185,129,0.22)]">
         <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-3 px-3.5 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={goBack}
               aria-label="Go back to previous page"
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-red-200/90 bg-white/90 px-3 text-xs font-semibold text-slate-800 transition-colors hover:border-red-400 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:border-red-500/25 dark:bg-red-950/45 dark:text-rose-100 dark:hover:border-red-400/50 dark:hover:bg-red-900/50 dark:hover:text-white"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-emerald-200/90 bg-white/90 px-3 text-xs font-semibold text-slate-800 transition-colors hover:border-emerald-500 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-emerald-500/25 dark:bg-emerald-950/45 dark:text-emerald-100 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-900/50 dark:hover:text-white"
             >
-              <ArrowLeft className="h-4 w-4 text-red-600 dark:text-red-400" aria-hidden="true" />
+              <ArrowLeft className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
               <span>Back</span>
             </button>
 
@@ -1500,20 +1503,22 @@ export default function App() {
               <p className="truncate text-sm font-bold tracking-tight text-slate-950 sm:text-base dark:text-white">
                 {pageTitle}
               </p>
-              <p className="hidden truncate text-[11px] font-medium text-slate-500 sm:block dark:text-rose-200/70">
+              <p className="hidden truncate text-[11px] font-medium text-slate-500 sm:block dark:text-emerald-200/75">
                 {pageSubtitle}
               </p>
             </div>
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
+            <NatureAmbienceToggle />
+
             <button
               type="button"
               onClick={() => navigate({ page: 'home' })}
               aria-label="Return to Home Globe & Clocks"
-              className="hidden h-10 items-center gap-1.5 rounded-xl border border-red-200/90 bg-white/90 px-3 text-xs font-semibold text-slate-800 transition-colors hover:border-red-400 hover:text-red-700 sm:inline-flex dark:border-red-500/25 dark:bg-red-950/45 dark:text-rose-100 dark:hover:border-red-400/50 dark:hover:bg-red-900/50 dark:hover:text-white"
+              className="hidden h-10 items-center gap-1.5 rounded-xl border border-emerald-200/90 bg-white/90 px-3 text-xs font-semibold text-slate-800 transition-colors hover:border-emerald-500 hover:text-emerald-700 sm:inline-flex dark:border-emerald-500/25 dark:bg-emerald-950/45 dark:text-emerald-100 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-900/50 dark:hover:text-white"
             >
-              <Globe2 className="h-4 w-4 text-red-600 dark:text-red-400" aria-hidden="true" />
+              <Globe2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
               <span>Home</span>
             </button>
 
@@ -1522,9 +1527,9 @@ export default function App() {
               onClick={() => setMenuOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
-              className="relative inline-flex h-10 items-center gap-2 rounded-xl border border-red-200/90 bg-white/90 px-3.5 text-xs font-semibold text-slate-800 transition-colors hover:border-red-400 hover:bg-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:border-red-500/30 dark:bg-red-950/50 dark:text-rose-50 dark:hover:border-red-400/55 dark:hover:bg-red-900/55"
+              className="relative inline-flex h-10 items-center gap-2 rounded-xl border border-emerald-200/90 bg-white/90 px-3.5 text-xs font-semibold text-slate-800 transition-colors hover:border-emerald-500 hover:bg-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-50 dark:hover:border-emerald-400/55 dark:hover:bg-emerald-900/55"
             >
-              <Menu className="h-4 w-4 text-red-600 dark:text-red-400" aria-hidden="true" />
+              <Menu className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
               <span>Menu</span>
             </button>
           </div>
@@ -1537,12 +1542,12 @@ export default function App() {
       </main>
 
       {/* Clean Copyright Footer */}
-      <footer className="relative z-10 shrink-0 border-t border-red-200/70 pt-7 pb-28 sm:pb-24 dark:border-red-500/20 dark:bg-[#120206]/75">
-        <div className="mx-auto flex max-w-[1380px] flex-col items-center justify-between gap-2 px-3.5 text-center text-xs text-slate-600 sm:flex-row sm:px-6 sm:text-left lg:px-8 dark:text-rose-200/75">
-          <p className="font-medium text-slate-800 dark:text-rose-50">
+      <footer className="relative z-10 shrink-0 border-t border-emerald-200/70 pt-7 pb-28 sm:pb-24 dark:border-emerald-500/20 dark:bg-[#05110a]/75">
+        <div className="mx-auto flex max-w-[1380px] flex-col items-center justify-between gap-2 px-3.5 text-center text-xs text-slate-600 sm:flex-row sm:px-6 sm:text-left lg:px-8 dark:text-emerald-200/75">
+          <p className="font-medium text-slate-800 dark:text-emerald-50">
             © 2026 Vidusha Nawood · Neon World Clock. All rights reserved.
           </p>
-          <p className="tabular-clock text-slate-500 dark:text-rose-300/65">
+          <p className="tabular-clock text-slate-500 dark:text-emerald-300/65">
             {COUNTRIES.length} regions · Meridian Multi-Page Edition
           </p>
         </div>
@@ -1921,7 +1926,7 @@ export default function App() {
         <div className="ambient-canvas" aria-hidden="true" />
 
         {/* Clean Minimal Sticky Home Header (Brand + Center Local Clock + Search + Menu ☰) */}
-        <header className="sticky top-0 z-30 border-b border-red-200/80 bg-white/85 backdrop-blur-xl dark:border-red-500/25 dark:bg-[#140308]/88 dark:shadow-[0_4px_28px_-8px_rgba(239,68,68,0.32)]">
+        <header className="sticky top-0 z-30 border-b border-emerald-200/80 bg-white/85 backdrop-blur-xl dark:border-emerald-500/25 dark:bg-[#05140c]/88 dark:shadow-[0_4px_28px_-8px_rgba(16,185,129,0.24)]">
           <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-3 px-3.5 sm:px-6 lg:px-8">
             <a
               href="#/"
@@ -1930,11 +1935,11 @@ export default function App() {
                 navigate({ page: 'home' });
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="flex min-w-0 items-center gap-2.5 whitespace-nowrap rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+              className="flex min-w-0 items-center gap-2.5 whitespace-nowrap rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
             >
               <span
                 onClick={handleSecretGlobeTap}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white shadow-[0_0_16px_rgba(220,38,38,0.45)] dark:bg-red-500/20 dark:text-red-400 dark:ring-1 dark:ring-red-500/50 dark:shadow-[0_0_18px_rgba(239,68,68,0.35)]"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-[0_0_16px_rgba(16,185,129,0.4)] dark:bg-emerald-500/20 dark:text-emerald-400 dark:ring-1 dark:ring-emerald-500/50 dark:shadow-[0_0_18px_rgba(16,185,129,0.28)]"
               >
                 <Globe2 className="h-4.5 w-4.5" aria-hidden="true" />
               </span>
@@ -1942,38 +1947,40 @@ export default function App() {
                 <span className="block truncate text-base font-bold tracking-tight text-slate-950 sm:text-lg dark:text-white">
                   Neon World Clock
                 </span>
-                <span className="hidden text-[11px] font-medium text-slate-500 sm:block dark:text-rose-200/75">
+                <span className="hidden text-[11px] font-medium text-slate-500 sm:block dark:text-emerald-200/75">
                   Meridian · {COUNTRIES.length} Regions
                 </span>
               </div>
             </a>
 
             {/* Quiet Live Local Clock on Tablet & Desktop */}
-            <div className="hidden items-center gap-2 text-xs text-slate-500 md:flex dark:text-rose-200/75 whitespace-nowrap">
+            <div className="hidden items-center gap-2 text-xs text-slate-500 md:flex dark:text-emerald-200/75 whitespace-nowrap">
               <span>Local</span>
-              <span aria-hidden="true" className="text-slate-300 dark:text-red-500/45">
+              <span aria-hidden="true" className="text-slate-300 dark:text-emerald-500/45">
                 ·
               </span>
               <span className="tabular-clock font-semibold text-slate-900 dark:text-white">
                 {liveLocalClock.hours}:{liveLocalClock.minutes}:{liveLocalClock.seconds}
                 {!is24Hour && liveLocalClock.dayPeriod ? ` ${liveLocalClock.dayPeriod}` : ''}
               </span>
-              <span aria-hidden="true" className="text-slate-300 dark:text-red-500/45">
+              <span aria-hidden="true" className="text-slate-300 dark:text-emerald-500/45">
                 ·
               </span>
               <span className="tabular-clock">{liveLocalClock.utcOffset}</span>
             </div>
 
-            {/* Top-Level Right Actions: Search + Menu (☰) */}
+            {/* Top-Level Right Actions: Nature Ambience + Search + Menu (☰) */}
             <div className="flex shrink-0 items-center gap-2">
+              <NatureAmbienceToggle />
+
               <button
                 type="button"
                 onClick={handleQuickSearchFocus}
                 aria-label="Search countries"
                 title="Search 215 countries & capitals"
-                className="inline-flex h-10 items-center gap-2 rounded-xl border border-red-200/90 bg-white/90 px-3 text-xs font-semibold text-slate-800 transition-colors hover:border-red-400 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:border-red-500/25 dark:bg-red-950/45 dark:text-rose-100 dark:hover:border-red-400/50 dark:hover:bg-red-900/50 dark:hover:text-white"
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-emerald-200/90 bg-white/90 px-3 text-xs font-semibold text-slate-800 transition-colors hover:border-emerald-500 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-emerald-500/25 dark:bg-emerald-950/45 dark:text-emerald-100 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-900/50 dark:hover:text-white"
               >
-                <Search className="h-4 w-4 text-red-600 dark:text-red-400" aria-hidden="true" />
+                <Search className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                 <span className="hidden sm:inline">Search</span>
               </button>
 
@@ -1982,13 +1989,13 @@ export default function App() {
                 onClick={() => setMenuOpen(true)}
                 aria-label="Open navigation and controls menu"
                 aria-expanded={menuOpen}
-                className={`relative inline-flex h-10 items-center gap-2 rounded-xl border px-3.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+                className={`relative inline-flex h-10 items-center gap-2 rounded-xl border px-3.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                   compareConfig.active || activeAlarmsCount > 0
-                    ? 'border-red-400/60 bg-red-500/20 text-red-800 dark:text-rose-100 dark:shadow-[0_0_16px_rgba(239,68,68,0.3)]'
-                    : 'border-red-200/90 bg-white/90 text-slate-800 hover:border-red-400 hover:bg-white dark:border-red-500/30 dark:bg-red-950/50 dark:text-rose-50 dark:hover:border-red-400/55 dark:hover:bg-red-900/55'
+                    ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-800 dark:text-emerald-100 dark:shadow-[0_0_16px_rgba(16,185,129,0.28)]'
+                    : 'border-emerald-200/90 bg-white/90 text-slate-800 hover:border-emerald-500 hover:bg-white dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-50 dark:hover:border-emerald-400/55 dark:hover:bg-emerald-900/55'
                 }`}
               >
-                <Menu className="h-4 w-4 text-red-600 dark:text-red-400" aria-hidden="true" />
+                <Menu className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                 <span>Menu</span>
                 {(activeAlarmsCount > 0 || compareConfig.active) && (
                   <span aria-hidden="true" className="h-2 w-2 rounded-full bg-amber-400" />
@@ -2006,41 +2013,41 @@ export default function App() {
               <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white dark:drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)] [text-wrap:balance]">
                 World Clock &amp; Global Intelligence
               </h1>
-              <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600 sm:text-sm dark:text-rose-100/80 dark:drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]">
+              <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600 sm:text-sm dark:text-emerald-100/80 dark:drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]">
                 <span>{COUNTRIES.length} countries</span>
-                <span aria-hidden="true" className="text-slate-300 dark:text-red-500/55">
+                <span aria-hidden="true" className="text-slate-300 dark:text-emerald-500/55">
                   ·
                 </span>
                 <span>Live IANA time &amp; weather</span>
-                <span aria-hidden="true" className="text-slate-300 dark:text-red-500/55">
+                <span aria-hidden="true" className="text-slate-300 dark:text-emerald-500/55">
                   ·
                 </span>
                 <span>
                   LKR &amp; USD {fxState.isLive ? 'live rates' : 'reference rates'}
                 </span>
-                <span aria-hidden="true" className="text-slate-300 dark:text-red-500/55">
+                <span aria-hidden="true" className="text-slate-300 dark:text-emerald-500/55">
                   ·
                 </span>
                 <span>{pinnedIsos.length} pinned</span>
               </p>
             </div>
 
-            <div className="flex items-center justify-between gap-4 border-t border-red-200/70 pt-3 lg:flex-col lg:items-end lg:gap-0.5 lg:border-t-0 lg:pt-0 dark:border-red-500/20">
+            <div className="flex items-center justify-between gap-4 border-t border-emerald-200/70 pt-3 lg:flex-col lg:items-end lg:gap-0.5 lg:border-t-0 lg:pt-0 dark:border-emerald-500/20">
               <div className="flex items-baseline gap-1.5">
-                <span className="tabular-clock text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl dark:text-white dark:drop-shadow-[0_2px_12px_rgba(239,68,68,0.35)]">
+                <span className="tabular-clock text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl dark:text-white dark:drop-shadow-[0_2px_12px_rgba(16,185,129,0.3)]">
                   {liveLocalClock.hours}:{liveLocalClock.minutes}
-                  <span className="text-base font-medium text-slate-400 dark:text-rose-200/70">
+                  <span className="text-base font-medium text-slate-400 dark:text-emerald-200/70">
                     :{liveLocalClock.seconds}
                   </span>
                 </span>
                 {!is24Hour && liveLocalClock.dayPeriod && (
-                  <span className="tabular-clock text-xs font-semibold text-red-600 dark:text-red-400">
+                  <span className="tabular-clock text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                     {liveLocalClock.dayPeriod}
                   </span>
                 )}
               </div>
 
-              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-rose-200/75">
+              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-emerald-200/75">
                 <span className="hidden sm:inline">{liveLocalClock.fullDate} ·</span>
                 <span className="tabular-clock truncate">{localTz}</span>
               </div>
@@ -2081,18 +2088,21 @@ export default function App() {
             }}
           />
 
+          {/* Botanical Sanctuary: Plant of the Day, Virtual Sprout Meter & Plant Care Checklist */}
+          <BotanicalSanctuarySection />
+
           {/* Active Compare Time Inline Scrubber Bar */}
           {compareConfig.active && (
             <section
               aria-label="Active time comparison controls"
-              className="mb-6 rounded-2xl border border-red-200/90 bg-rose-50/85 p-4 backdrop-blur-xl dark:border-red-500/35 dark:bg-[#24060d]/75 dark:shadow-[0_12px_32px_-12px_rgba(239,68,68,0.35)]"
+              className="mb-6 rounded-2xl border border-emerald-200/90 bg-emerald-50/85 p-4 backdrop-blur-xl dark:border-emerald-500/35 dark:bg-[#081d12]/80 dark:shadow-[0_12px_32px_-12px_rgba(16,185,129,0.28)]"
             >
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-red-700 dark:text-red-400">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                     <CalendarClock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>Comparing Time</span>
-                    <span aria-hidden="true" className="text-red-400/60">
+                    <span aria-hidden="true" className="text-emerald-400/60">
                       ·
                     </span>
                     <span className="truncate">{compareConfig.refLabel}</span>
@@ -2102,7 +2112,7 @@ export default function App() {
                       {referenceClock.hours}:{referenceClock.minutes}
                       {!is24Hour && referenceClock.dayPeriod ? ` ${referenceClock.dayPeriod}` : ''}
                     </span>
-                    <span className="text-slate-500 dark:text-rose-200/75">
+                    <span className="text-slate-500 dark:text-emerald-200/75">
                       {referenceClock.fullDate} ({referenceClock.utcOffset})
                     </span>
                   </div>
@@ -2113,7 +2123,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleInlineShift(-1)}
-                      className="rounded-lg border border-red-200 bg-white/80 px-2 py-1 text-xs font-semibold text-slate-700 transition-colors hover:bg-white dark:border-red-500/30 dark:bg-[#160409]/80 dark:text-rose-100 dark:hover:bg-red-950"
+                      className="rounded-lg border border-emerald-200 bg-white/80 px-2 py-1 text-xs font-semibold text-slate-700 transition-colors hover:bg-white dark:border-emerald-500/30 dark:bg-[#06150d]/80 dark:text-emerald-100 dark:hover:bg-emerald-950"
                     >
                       -1h
                     </button>
@@ -2125,12 +2135,12 @@ export default function App() {
                       value={compareSliderMinutes}
                       onChange={(e) => handleInlineSlider(Number(e.target.value))}
                       aria-label="Adjust comparison time"
-                      className="time-slider flex-1 bg-red-200/80 dark:bg-red-950/90"
+                      className="time-slider flex-1 bg-emerald-200/80 dark:bg-emerald-950/90"
                     />
                     <button
                       type="button"
                       onClick={() => handleInlineShift(1)}
-                      className="rounded-lg border border-red-200 bg-white/80 px-2 py-1 text-xs font-semibold text-slate-700 transition-colors hover:bg-white dark:border-red-500/30 dark:bg-[#160409]/80 dark:text-rose-100 dark:hover:bg-red-950"
+                      className="rounded-lg border border-emerald-200 bg-white/80 px-2 py-1 text-xs font-semibold text-slate-700 transition-colors hover:bg-white dark:border-emerald-500/30 dark:bg-[#06150d]/80 dark:text-emerald-100 dark:hover:bg-emerald-950"
                     >
                       +1h
                     </button>
@@ -2141,14 +2151,14 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => navigate({ page: 'tools', tab: 'compare' })}
-                    className="rounded-xl border border-red-300/80 bg-white/80 px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-white whitespace-nowrap dark:border-red-500/30 dark:bg-[#160409]/80 dark:text-rose-100 dark:hover:bg-red-950"
+                    className="rounded-xl border border-emerald-300/80 bg-white/80 px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-white whitespace-nowrap dark:border-emerald-500/30 dark:bg-[#06150d]/80 dark:text-emerald-100 dark:hover:bg-emerald-950"
                   >
                     Change Zone / Date
                   </button>
                   <button
                     type="button"
                     onClick={handleResetLive}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-3.5 py-2 text-xs font-semibold text-white shadow-[0_0_16px_rgba(239,68,68,0.45)] transition-colors hover:bg-red-500 whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-[0_0_16px_rgba(16,185,129,0.4)] transition-colors hover:bg-emerald-500 whitespace-nowrap"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     Return to Live
@@ -2163,7 +2173,7 @@ export default function App() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <div className="relative flex-1">
                 <Search
-                  className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-rose-300/60"
+                  className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-emerald-300/60"
                   aria-hidden="true"
                 />
                 <input
@@ -2173,7 +2183,7 @@ export default function App() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search country, capital, currency (LKR, USD, JPY), or timezone..."
                   aria-label="Search countries, capitals, currencies, or timezones"
-                  className="h-12 w-full rounded-2xl border border-red-200/80 bg-white/85 pr-11 pl-11 text-sm text-slate-900 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)] backdrop-blur-xl placeholder:text-slate-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/25 dark:border-red-500/25 dark:bg-[#180409]/82 dark:text-white dark:shadow-[0_6px_24px_-10px_rgba(239,68,68,0.22)] dark:placeholder:text-rose-200/45 dark:focus:border-red-400"
+                  className="h-12 w-full rounded-2xl border border-emerald-200/80 bg-white/85 pr-11 pl-11 text-sm text-slate-900 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)] backdrop-blur-xl placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 dark:border-emerald-500/25 dark:bg-[#071a10]/82 dark:text-white dark:shadow-[0_6px_24px_-10px_rgba(16,185,129,0.2)] dark:placeholder:text-emerald-200/45 dark:focus:border-emerald-400"
                 />
                 {searchQuery ? (
                   <button
@@ -2183,14 +2193,14 @@ export default function App() {
                       searchInputRef.current?.focus();
                     }}
                     aria-label="Clear search"
-                    className="absolute top-1/2 right-3 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-rose-200/70 dark:hover:bg-red-500/20 dark:hover:text-white"
+                    className="absolute top-1/2 right-3 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-emerald-200/70 dark:hover:bg-emerald-500/20 dark:hover:text-white"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
                 ) : (
                   <kbd
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-1/2 right-3.5 hidden -translate-y-1/2 rounded-md border border-red-200 bg-rose-50 px-1.5 py-0.5 font-mono text-[11px] text-red-500 sm:inline-block dark:border-red-500/30 dark:bg-red-950/70 dark:text-rose-300/80"
+                    className="pointer-events-none absolute top-1/2 right-3.5 hidden -translate-y-1/2 rounded-md border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 font-mono text-[11px] text-emerald-600 sm:inline-block dark:border-emerald-500/30 dark:bg-emerald-950/70 dark:text-emerald-300/80"
                   >
                     /
                   </kbd>
@@ -2199,14 +2209,14 @@ export default function App() {
 
               <div className="relative shrink-0">
                 <ArrowUpDown
-                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-rose-300/70"
+                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-emerald-300/70"
                   aria-hidden="true"
                 />
                 <select
                   value={sortMode}
                   onChange={(e) => setSortMode(e.target.value as SortMode)}
                   aria-label="Sort countries"
-                  className="h-12 w-full appearance-none rounded-2xl border border-red-200/80 bg-white/85 pr-9 pl-10 text-sm font-medium text-slate-700 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)] backdrop-blur-xl focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/25 sm:w-auto dark:border-red-500/25 dark:bg-[#180409]/82 dark:text-rose-50 dark:shadow-none dark:focus:border-red-400"
+                  className="h-12 w-full appearance-none rounded-2xl border border-emerald-200/80 bg-white/85 pr-9 pl-10 text-sm font-medium text-slate-700 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)] backdrop-blur-xl focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 sm:w-auto dark:border-emerald-500/25 dark:bg-[#071a10]/82 dark:text-emerald-50 dark:shadow-none dark:focus:border-emerald-400"
                 >
                   <option value="name">Sort: A – Z</option>
                   <option value="offset-asc">UTC: West to East</option>
@@ -2237,10 +2247,10 @@ export default function App() {
                         `Switched world clock view to ${tab}, showing ${count} regions.`
                       );
                     }}
-                    className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+                    className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                       isActive
-                        ? 'bg-red-600 text-white shadow-[0_0_18px_-3px_rgba(239,68,68,0.65)] dark:bg-red-600 dark:text-white dark:ring-1 dark:ring-red-400/60'
-                        : 'border border-red-200/80 bg-white/75 text-slate-700 hover:border-red-300 hover:bg-white hover:text-slate-900 dark:border-red-500/20 dark:bg-[#180409]/72 dark:text-rose-100/85 dark:hover:border-red-400/45 dark:hover:bg-red-950/75 dark:hover:text-white'
+                        ? 'bg-emerald-600 text-white shadow-[0_0_18px_-3px_rgba(16,185,129,0.55)] dark:bg-emerald-600 dark:text-white dark:ring-1 dark:ring-emerald-400/60'
+                        : 'border border-emerald-200/80 bg-white/75 text-slate-700 hover:border-emerald-300 hover:bg-white hover:text-slate-900 dark:border-emerald-500/20 dark:bg-[#071a10]/72 dark:text-emerald-100/85 dark:hover:border-emerald-400/45 dark:hover:bg-emerald-950/75 dark:hover:text-white'
                     }`}
                   >
                     {tab === 'Favorites' && (
@@ -2256,8 +2266,8 @@ export default function App() {
                     <span
                       className={`tabular-clock text-[11px] font-medium ${
                         isActive
-                          ? 'text-rose-100'
-                          : 'text-slate-400 dark:text-rose-200/55'
+                          ? 'text-emerald-100'
+                          : 'text-slate-400 dark:text-emerald-200/55'
                       }`}
                     >
                       {count}
@@ -2270,8 +2280,8 @@ export default function App() {
 
           {/* Country Clocks Grid */}
           {totalMatched === 0 ? (
-            <section className="flex flex-col items-center justify-center rounded-2xl border border-red-200/80 bg-white/80 px-6 py-16 text-center backdrop-blur-xl dark:border-red-500/25 dark:bg-[#180409]/80">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 text-red-500 dark:bg-red-500/15 dark:text-red-400">
+            <section className="flex flex-col items-center justify-center rounded-2xl border border-emerald-200/80 bg-white/80 px-6 py-16 text-center backdrop-blur-xl dark:border-emerald-500/25 dark:bg-[#071a10]/80">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
                 {activeTab === 'Favorites' && !searchQuery ? (
                   <Star className="h-5 w-5" aria-hidden="true" />
                 ) : (
@@ -2283,7 +2293,7 @@ export default function App() {
                   ? 'No pinned countries yet'
                   : 'No matching countries found'}
               </h2>
-              <p className="mt-1.5 max-w-sm text-sm text-slate-500 dark:text-rose-200/75">
+              <p className="mt-1.5 max-w-sm text-sm text-slate-500 dark:text-emerald-200/75">
                 {activeTab === 'Favorites' && !searchQuery
                   ? 'Click the star icon on any country card to pin your go-to timezones to the top of the screen.'
                   : `No country, capital, currency, or timezone matched "${searchQuery}".`}
@@ -2294,7 +2304,7 @@ export default function App() {
                   setSearchQuery('');
                   setActiveTab('All');
                 }}
-                className="mt-5 rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white shadow-[0_0_16px_rgba(239,68,68,0.45)] transition-colors hover:bg-red-500"
+                className="mt-5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-[0_0_16px_rgba(16,185,129,0.4)] transition-colors hover:bg-emerald-500"
               >
                 {activeTab === 'Favorites' && !searchQuery
                   ? `Browse All ${COUNTRIES.length} Countries`
@@ -2314,15 +2324,15 @@ export default function App() {
                       />
                       <h2
                         id="pinned-heading"
-                        className="text-sm font-semibold tracking-tight text-slate-800 dark:text-rose-50 dark:drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]"
+                        className="text-sm font-semibold tracking-tight text-slate-800 dark:text-emerald-50 dark:drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]"
                       >
                         Pinned Favorites
                       </h2>
-                      <span className="tabular-clock text-xs text-slate-400 dark:text-rose-200/70">
+                      <span className="tabular-clock text-xs text-slate-400 dark:text-emerald-200/70">
                         · {pinnedVisible.length}
                       </span>
                     </div>
-                    <span className="hidden text-xs text-slate-400 sm:inline dark:text-rose-200/65">
+                    <span className="hidden text-xs text-slate-400 sm:inline dark:text-emerald-200/65">
                       Click any card to open its dedicated full-screen country page
                     </span>
                   </div>
@@ -2359,14 +2369,14 @@ export default function App() {
                   aria-labelledby="world-clocks-heading"
                   className={
                     pinnedVisible.length > 0
-                      ? 'border-t border-red-200/70 pt-8 dark:border-red-500/20'
+                      ? 'border-t border-emerald-200/70 pt-8 dark:border-emerald-500/20'
                       : ''
                   }
                 >
                   <div className="mb-4 flex items-center justify-between gap-4">
                     <h2
                       id="world-clocks-heading"
-                      className="text-sm font-semibold tracking-tight text-slate-800 dark:text-rose-50 dark:drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]"
+                      className="text-sm font-semibold tracking-tight text-slate-800 dark:text-emerald-50 dark:drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]"
                     >
                       {activeTab === 'All'
                         ? pinnedVisible.length > 0
@@ -2375,7 +2385,7 @@ export default function App() {
                         : activeTab === 'Favorites'
                           ? 'Pinned Favorites'
                           : activeTab}
-                      <span className="tabular-clock ml-1.5 font-normal text-slate-400 dark:text-rose-200/70">
+                      <span className="tabular-clock ml-1.5 font-normal text-slate-400 dark:text-emerald-200/70">
                         · {regularVisible.length}
                       </span>
                     </h2>
@@ -2415,7 +2425,7 @@ export default function App() {
                             Math.min(prev + HOME_GRID_BATCH_SIZE, regularVisible.length)
                           )
                         }
-                        className="inline-flex h-10 items-center justify-center rounded-xl border border-red-200 bg-white px-5 text-xs font-semibold text-slate-700 transition-colors hover:border-red-400 hover:text-red-600 dark:border-red-500/30 dark:bg-[#1b050b]/85 dark:text-rose-100 dark:hover:border-red-400/60 dark:hover:bg-red-950/90 dark:hover:text-white tabular-nums"
+                        className="inline-flex h-10 items-center justify-center rounded-xl border border-emerald-200 bg-white px-5 text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-500 hover:text-emerald-600 dark:border-emerald-500/30 dark:bg-[#071a10]/85 dark:text-emerald-100 dark:hover:border-emerald-400/60 dark:hover:bg-emerald-950/90 dark:hover:text-white tabular-nums"
                       >
                         Show more countries (
                         {(regularVisible.length - homeVisibleCount).toLocaleString()} remaining)
@@ -2429,12 +2439,13 @@ export default function App() {
         </main>
 
         {/* Home Copyright Footer */}
-        <footer className="relative z-10 shrink-0 border-t border-red-200/70 pt-8 pb-28 sm:pb-24 dark:border-red-500/20 dark:bg-[#120206]/70">
-          <div className="mx-auto flex max-w-[1380px] flex-col items-center justify-between gap-2 px-3.5 text-center text-xs text-slate-600 sm:flex-row sm:px-6 sm:text-left lg:px-8 dark:text-rose-200/75">
-            <p className="font-medium text-slate-800 dark:text-rose-50">
+        <footer className="relative z-10 shrink-0 border-t border-emerald-200/70 pt-6 pb-28 sm:pb-24 dark:border-emerald-500/20 dark:bg-[#05110a]/70">
+          <BotanicalFactTicker />
+          <div className="mx-auto flex max-w-[1380px] flex-col items-center justify-between gap-2 px-3.5 text-center text-xs text-slate-600 sm:flex-row sm:px-6 sm:text-left lg:px-8 dark:text-emerald-200/75">
+            <p className="font-medium text-slate-800 dark:text-emerald-50">
               © 2026 Vidusha Nawood · Neon World Clock. All rights reserved.
             </p>
-            <p className="tabular-clock text-slate-500 dark:text-rose-300/65">
+            <p className="tabular-clock text-slate-500 dark:text-emerald-300/65">
               {COUNTRIES.length} countries indexed · Live IANA time, Crypto, Cables &amp; Satellites
             </p>
           </div>
@@ -2452,27 +2463,27 @@ export default function App() {
       aria-label="Page Navigation and Controls Menu"
     >
       <div
-        className="fixed inset-0 bg-[#0d0104]/75 backdrop-blur-xs"
+        className="fixed inset-0 bg-[#020a05]/75 backdrop-blur-xs"
         onClick={() => setMenuOpen(false)}
         aria-hidden="true"
       />
-      <nav className="relative z-10 flex h-[100dvh] w-full max-w-sm flex-col border-l border-red-500/30 bg-[#150308]/95 text-slate-100 shadow-[0_0_50px_-10px_rgba(239,68,68,0.4)] backdrop-blur-xl">
+      <nav className="relative z-10 flex h-[100dvh] w-full max-w-sm flex-col border-l border-emerald-500/30 bg-[#05140c]/95 text-slate-100 shadow-[0_0_50px_-10px_rgba(16,185,129,0.35)] backdrop-blur-xl">
         {/* Drawer Header */}
-        <div className="flex shrink-0 items-center justify-between border-b border-red-500/20 px-5 py-4">
+        <div className="flex shrink-0 items-center justify-between border-b border-emerald-500/20 px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-red-500/20 text-red-400 ring-1 ring-red-500/45 shadow-[0_0_14px_rgba(239,68,68,0.35)]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400 ring-1 ring-emerald-500/45 shadow-[0_0_14px_rgba(16,185,129,0.28)]">
               <Globe2 className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
               <p className="text-sm font-bold text-white">Navigation Menu</p>
-              <p className="text-[11px] text-rose-200/70">Every option opens its own full page</p>
+              <p className="text-[11px] text-emerald-200/70">Every option opens its own full page</p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => setMenuOpen(false)}
             aria-label="Close navigation menu"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-red-500/25 bg-red-950/50 text-rose-200 hover:bg-red-900/60 hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-950/50 text-emerald-200 hover:bg-emerald-900/60 hover:text-white"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -2484,19 +2495,19 @@ export default function App() {
           <div
             className={`rounded-2xl border p-3.5 ${
               isProUser
-                ? 'border-red-400/50 bg-gradient-to-r from-red-600/20 via-[#1d050b] to-rose-500/20'
-                : 'border-red-500/35 bg-[#1d050b]/90'
+                ? 'border-emerald-400/50 bg-gradient-to-r from-emerald-600/20 via-[#081d12] to-teal-500/20'
+                : 'border-emerald-500/35 bg-[#081d12]/90'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Crown className={`h-4 w-4 ${isProUser ? 'text-amber-300' : 'text-red-400'}`} aria-hidden="true" />
+                <Crown className={`h-4 w-4 ${isProUser ? 'text-amber-300' : 'text-emerald-400'}`} aria-hidden="true" />
                 <span className="text-xs font-extrabold text-white">
                   {isProUser ? 'Neon Pro Active' : 'Free Plan'}
                 </span>
               </div>
               {isProUser ? (
-                <span className="rounded-md border border-red-400/45 bg-red-500/20 px-2 py-0.5 text-[10px] font-bold text-rose-100">
+                <span className="rounded-md border border-emerald-400/45 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-100">
                   {getDaysRemaining(userProfile?.proExpiresAt ?? guestSub.proExpiresAt)}d left
                 </span>
               ) : (
@@ -2506,13 +2517,13 @@ export default function App() {
                     setMenuOpen(false);
                     openUpgradeModal();
                   }}
-                  className="rounded-lg bg-gradient-to-r from-red-600 to-rose-500 px-2.5 py-1 text-[11px] font-extrabold text-white shadow-[0_0_16px_rgba(239,68,68,0.45)] transition hover:brightness-110"
+                  className="rounded-lg bg-gradient-to-r from-emerald-600 to-teal-500 px-2.5 py-1 text-[11px] font-extrabold text-white shadow-[0_0_16px_rgba(16,185,129,0.4)] transition hover:brightness-110"
                 >
                   Upgrade
                 </button>
               )}
             </div>
-            <p className="mt-1 text-[11px] text-rose-200/75">
+            <p className="mt-1 text-[11px] text-emerald-200/75">
               {isProUser
                 ? 'All 215 countries, Live TV, Radio, Entertainment & Movies unlocked.'
                 : 'Unlock all 215 countries, Live TV, Radio, Entertainment & Movies.'}
@@ -2524,7 +2535,7 @@ export default function App() {
                   setMenuOpen(false);
                   setActiveReceiptModal(lastReceipt);
                 }}
-                className="mt-2 text-[11px] font-semibold text-red-300 underline underline-offset-2 hover:text-rose-200"
+                className="mt-2 text-[11px] font-semibold text-emerald-300 underline underline-offset-2 hover:text-emerald-100"
               >
                 View Latest Pro Receipt
               </button>
@@ -2533,7 +2544,7 @@ export default function App() {
 
           {/* 1. Dedicated Full-Screen Pages */}
           <div className="space-y-1.5">
-            <p className="px-1 text-[11px] font-semibold uppercase tracking-wider text-red-400">
+            <p className="px-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
               Full-Screen Pages
             </p>
 
@@ -2542,14 +2553,14 @@ export default function App() {
               onClick={() => handleMenuNavigate({ page: 'home' })}
               className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
                 route.page === 'home'
-                  ? 'border-red-400/60 bg-red-500/22 text-white shadow-[0_0_16px_-6px_rgba(239,68,68,0.5)]'
-                  : 'border-red-500/15 bg-red-950/25 text-rose-100 hover:border-red-400/40 hover:bg-red-950/55'
+                  ? 'border-emerald-400/60 bg-emerald-500/22 text-white shadow-[0_0_16px_-6px_rgba(16,185,129,0.45)]'
+                  : 'border-emerald-500/15 bg-emerald-950/25 text-emerald-100 hover:border-emerald-400/40 hover:bg-emerald-950/55'
               }`}
             >
-              <Globe2 className="h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
+              <Globe2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
               <div className="min-w-0">
                 <p>Home · Globe &amp; Clocks</p>
-                <p className="text-[11px] font-normal text-rose-200/65">
+                <p className="text-[11px] font-normal text-emerald-200/65">
                   3D Earth &amp; {COUNTRIES.length} live countries
                 </p>
               </div>
@@ -2560,8 +2571,8 @@ export default function App() {
               onClick={() => handleOpenCountryPage(focusedCountry)}
               className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
                 route.page === 'country'
-                  ? 'border-red-400/60 bg-red-500/22 text-white shadow-[0_0_16px_-6px_rgba(239,68,68,0.5)]'
-                  : 'border-red-500/15 bg-red-950/25 text-rose-100 hover:border-red-400/40 hover:bg-red-950/55'
+                  ? 'border-emerald-400/60 bg-emerald-500/22 text-white shadow-[0_0_16px_-6px_rgba(16,185,129,0.45)]'
+                  : 'border-emerald-500/15 bg-emerald-950/25 text-emerald-100 hover:border-emerald-400/40 hover:bg-emerald-950/55'
               }`}
             >
               <img
@@ -2574,12 +2585,12 @@ export default function App() {
               />
               <div className="min-w-0 flex-1">
                 <p className="truncate">{focusedCountry.name} Page</p>
-                <p className="text-[11px] font-normal text-slate-400">
+                <p className="text-[11px] font-normal text-emerald-200/65">
                   3D characters, anthem, trade &amp; overview
                 </p>
               </div>
               {isCountryLocked(focusedCountry.iso) && (
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-red-400/50 bg-red-500/20 px-1.5 py-0.5 text-[10px] font-bold uppercase text-rose-100">
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-emerald-400/50 bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold uppercase text-emerald-100">
                   Pro
                 </span>
               )}
@@ -2590,14 +2601,14 @@ export default function App() {
               onClick={() => handleMenuNavigate({ page: 'live-tv', code: focusedCountry.iso })}
               className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
                 route.page === 'live-tv'
-                  ? 'border-red-400/65 bg-red-600/24 text-white'
-                  : 'border-red-500/15 bg-red-950/25 text-rose-100 hover:border-red-400/40 hover:bg-red-950/55'
+                  ? 'border-emerald-400/65 bg-emerald-600/24 text-white'
+                  : 'border-emerald-500/15 bg-emerald-950/25 text-emerald-100 hover:border-emerald-400/40 hover:bg-emerald-950/55'
               }`}
             >
-              <Tv className="h-4 w-4 shrink-0 text-rose-400" aria-hidden="true" />
+              <Tv className="h-4 w-4 shrink-0 text-teal-300" aria-hidden="true" />
               <div className="min-w-0">
                 <p>Live TV</p>
-                <p className="truncate text-[11px] font-normal text-rose-200/65">
+                <p className="truncate text-[11px] font-normal text-emerald-200/65">
                   {focusedCountry.name} &amp; {COUNTRIES.length} global live channels
                 </p>
               </div>
@@ -2609,13 +2620,13 @@ export default function App() {
               className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
                 route.page === 'live-radio'
                   ? 'border-emerald-400/50 bg-emerald-500/18 text-white'
-                  : 'border-red-500/15 bg-red-950/25 text-rose-100 hover:border-emerald-400/35 hover:bg-red-950/55'
+                  : 'border-emerald-500/15 bg-emerald-950/25 text-emerald-100 hover:border-emerald-400/35 hover:bg-emerald-950/55'
               }`}
             >
               <Radio className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
               <div className="min-w-0">
                 <p>Live Radio</p>
-                <p className="truncate text-[11px] font-normal text-rose-200/65">
+                <p className="truncate text-[11px] font-normal text-emerald-200/65">
                   {focusedCountry.name} &amp; worldwide online radio stations
                 </p>
               </div>
@@ -2629,14 +2640,14 @@ export default function App() {
               }}
               className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
                 route.page === 'entertainment-live'
-                  ? 'border-rose-400/60 bg-rose-600/24 text-white'
-                  : 'border-red-500/15 bg-red-950/25 text-rose-100 hover:border-rose-400/40 hover:bg-red-950/55'
+                  ? 'border-emerald-400/60 bg-emerald-600/24 text-white'
+                  : 'border-emerald-500/15 bg-emerald-950/25 text-emerald-100 hover:border-emerald-400/40 hover:bg-emerald-950/55'
               }`}
             >
-              <Clapperboard className="h-4 w-4 shrink-0 text-rose-400" aria-hidden="true" />
+              <Clapperboard className="h-4 w-4 shrink-0 text-lime-300" aria-hidden="true" />
               <div className="min-w-0">
                 <p>Entertainment Live</p>
-                <p className="truncate text-[11px] font-normal text-rose-200/65">
+                <p className="truncate text-[11px] font-normal text-emerald-200/65">
                   10,000+ channels · Movies, Cartoons, Sports, News &amp; Music
                 </p>
               </div>
@@ -2650,14 +2661,14 @@ export default function App() {
               }}
               className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
                 route.page === 'movies' || route.page === 'movie-detail'
-                  ? 'border-red-400/65 bg-red-600/24 text-white'
-                  : 'border-red-500/15 bg-red-950/25 text-rose-100 hover:border-red-400/45 hover:bg-red-950/55'
+                  ? 'border-emerald-400/65 bg-emerald-600/24 text-white'
+                  : 'border-emerald-500/15 bg-emerald-950/25 text-emerald-100 hover:border-emerald-400/45 hover:bg-emerald-950/55'
               }`}
             >
-              <Film className="h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
+              <Film className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
               <div className="min-w-0">
                 <p>Movies</p>
-                <p className="truncate text-[11px] font-normal text-rose-200/65">
+                <p className="truncate text-[11px] font-normal text-emerald-200/65">
                   Ad-free open cinema, TMDB search, native player &amp; My List
                 </p>
               </div>
@@ -2671,14 +2682,14 @@ export default function App() {
               }}
               className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
                 route.page === 'cartoons'
-                  ? 'border-rose-400/60 bg-rose-600/24 text-white'
-                  : 'border-red-500/15 bg-red-950/25 text-rose-100 hover:border-rose-400/40 hover:bg-red-950/55'
+                  ? 'border-teal-400/60 bg-teal-600/24 text-white'
+                  : 'border-emerald-500/15 bg-emerald-950/25 text-emerald-100 hover:border-teal-400/40 hover:bg-emerald-950/55'
               }`}
             >
-              <Video className="h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
+              <Video className="h-4 w-4 shrink-0 text-teal-300" aria-hidden="true" />
               <div className="min-w-0">
                 <p>Cartoons</p>
-                <p className="truncate text-[11px] font-normal text-rose-200/65">
+                <p className="truncate text-[11px] font-normal text-emerald-200/65">
                   50,000+ animated movies, classic cartoons &amp; YouTube channels
                 </p>
               </div>
@@ -2694,13 +2705,13 @@ export default function App() {
                 className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
                   route.page === 'books'
                     ? 'border-emerald-400/60 bg-emerald-500/20 text-white'
-                    : 'border-red-500/15 bg-red-950/25 text-rose-100 hover:border-emerald-400/40 hover:bg-red-950/55'
+                    : 'border-emerald-500/15 bg-emerald-950/25 text-emerald-100 hover:border-emerald-400/40 hover:bg-emerald-950/55'
                 }`}
               >
                 <BookOpen className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
                 <div className="min-w-0">
                   <p>Books</p>
-                  <p className="truncate text-[11px] font-normal text-rose-200/65">
+                  <p className="truncate text-[11px] font-normal text-emerald-200/65">
                     Open digital library · Multilingual search, reader &amp; PDF/EPUB
                   </p>
                 </div>
@@ -2730,7 +2741,7 @@ export default function App() {
                       className={`truncate rounded-lg border px-2.5 py-1.5 text-left text-[11px] font-medium transition-colors ${
                         isActiveCat
                           ? 'border-emerald-400/55 bg-emerald-500/20 text-white'
-                          : 'border-red-500/15 bg-red-950/20 text-rose-100/80 hover:border-emerald-400/35 hover:text-white'
+                          : 'border-emerald-500/15 bg-emerald-950/20 text-emerald-100/80 hover:border-emerald-400/35 hover:text-white'
                       }`}
                     >
                       {cat.label}
@@ -2748,15 +2759,15 @@ export default function App() {
               }}
               className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
                 route.page === 'presentation'
-                  ? 'border-red-400/65 bg-red-600/24 text-white'
-                  : 'border-red-500/15 bg-red-950/25 text-rose-100 hover:border-red-400/45 hover:bg-red-950/55'
+                  ? 'border-emerald-400/65 bg-emerald-600/24 text-white'
+                  : 'border-emerald-500/15 bg-emerald-950/25 text-emerald-100 hover:border-emerald-400/45 hover:bg-emerald-950/55'
               }`}
             >
-              <Presentation className="h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
+              <Presentation className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
               <div className="min-w-0">
                 <p>Presentation Deck</p>
-                <p className="truncate text-[11px] font-normal text-rose-200/65">
-                  Interactive 12-slide cyberpunk feature showcase &amp; live demos
+                <p className="truncate text-[11px] font-normal text-emerald-200/65">
+                  Interactive 12-slide botanical feature showcase &amp; live demos
                 </p>
               </div>
             </button>
@@ -2767,13 +2778,13 @@ export default function App() {
               className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
                 route.page === 'football'
                   ? 'border-amber-400/45 bg-amber-500/18 text-white'
-                  : 'border-red-500/15 bg-red-950/25 text-rose-100 hover:border-amber-400/35 hover:bg-red-950/55'
+                  : 'border-emerald-500/15 bg-emerald-950/25 text-emerald-100 hover:border-amber-400/35 hover:bg-emerald-950/55'
               }`}
             >
               <Trophy className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
               <div className="min-w-0">
                 <p>National Football</p>
-                <p className="truncate text-[11px] font-normal text-rose-200/65">
+                <p className="truncate text-[11px] font-normal text-emerald-200/65">
                   {focusedCountry.name} squad, positions &amp; player photos
                 </p>
               </div>
@@ -2784,14 +2795,14 @@ export default function App() {
               onClick={() => handleMenuNavigate({ page: 'crypto' })}
               className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
                 route.page === 'crypto'
-                  ? 'border-red-400/65 bg-red-600/24 text-white'
-                  : 'border-red-500/15 bg-red-950/25 text-rose-100 hover:border-red-400/45 hover:bg-red-950/55'
+                  ? 'border-emerald-400/65 bg-emerald-600/24 text-white'
+                  : 'border-emerald-500/15 bg-emerald-950/25 text-emerald-100 hover:border-emerald-400/45 hover:bg-emerald-950/55'
               }`}
             >
               <Coins className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
               <div className="min-w-0">
                 <p>Crypto Live</p>
-                <p className="text-[11px] font-normal text-rose-200/65">
+                <p className="text-[11px] font-normal text-emerald-200/65">
                   Real-time USD &amp; LKR prices &amp; market cap
                 </p>
               </div>
@@ -2802,14 +2813,14 @@ export default function App() {
               onClick={() => handleMenuNavigate({ page: 'cables', code: focusedCountry.iso })}
               className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
                 route.page === 'cables'
-                  ? 'border-red-400/65 bg-red-600/24 text-white'
-                  : 'border-red-500/15 bg-red-950/25 text-rose-100 hover:border-red-400/45 hover:bg-red-950/55'
+                  ? 'border-emerald-400/65 bg-emerald-600/24 text-white'
+                  : 'border-emerald-500/15 bg-emerald-950/25 text-emerald-100 hover:border-emerald-400/45 hover:bg-emerald-950/55'
               }`}
             >
-              <Cable className="h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
+              <Cable className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
               <div className="min-w-0">
                 <p>Submarine Cables &amp; ISPs</p>
-                <p className="text-[11px] font-normal text-rose-200/65">
+                <p className="text-[11px] font-normal text-emerald-200/65">
                   Global fiber corridors &amp; country ISPs
                 </p>
               </div>
@@ -2821,13 +2832,13 @@ export default function App() {
               className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
                 route.page === 'satellites'
                   ? 'border-emerald-400/45 bg-emerald-500/18 text-white'
-                  : 'border-red-500/15 bg-red-950/25 text-rose-100 hover:border-emerald-400/35 hover:bg-red-950/55'
+                  : 'border-emerald-500/15 bg-emerald-950/25 text-emerald-100 hover:border-emerald-400/35 hover:bg-emerald-950/55'
               }`}
             >
               <Orbit className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
               <div className="min-w-0">
                 <p>Live Satellites &amp; ISS</p>
-                <p className="text-[11px] font-normal text-rose-200/65">
+                <p className="text-[11px] font-normal text-emerald-200/65">
                   Orbital constellation &amp; ISS live telemetry
                 </p>
               </div>
@@ -2839,13 +2850,13 @@ export default function App() {
               className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
                 route.page === 'alarms'
                   ? 'border-amber-400/45 bg-amber-500/18 text-white'
-                  : 'border-red-500/15 bg-red-950/25 text-rose-100 hover:border-amber-400/35 hover:bg-red-950/55'
+                  : 'border-emerald-500/15 bg-emerald-950/25 text-emerald-100 hover:border-amber-400/35 hover:bg-emerald-950/55'
               }`}
             >
               <Bell className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
               <div className="min-w-0">
                 <p>World Alarms{activeAlarmsCount > 0 ? ` (${activeAlarmsCount})` : ''}</p>
-                <p className="text-[11px] font-normal text-rose-200/65">
+                <p className="text-[11px] font-normal text-emerald-200/65">
                   Timezone alerts &amp; hourly chime
                 </p>
               </div>
@@ -2856,14 +2867,14 @@ export default function App() {
               onClick={() => handleMenuNavigate({ page: 'tools', tab: 'settings' })}
               className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
                 route.page === 'tools'
-                  ? 'border-red-400/65 bg-red-600/24 text-white'
-                  : 'border-red-500/15 bg-red-950/25 text-rose-100 hover:border-red-400/45 hover:bg-red-950/55'
+                  ? 'border-emerald-400/65 bg-emerald-600/24 text-white'
+                  : 'border-emerald-500/15 bg-emerald-950/25 text-emerald-100 hover:border-emerald-400/45 hover:bg-emerald-950/55'
               }`}
             >
-              <SlidersHorizontal className="h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
+              <SlidersHorizontal className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
               <div className="min-w-0">
                 <p>Tools, Jet Lag &amp; Settings</p>
-                <p className="text-[11px] font-normal text-rose-200/65">
+                <p className="text-[11px] font-normal text-emerald-200/65">
                   Jet lag planner, compare zones &amp; units
                 </p>
               </div>
@@ -2871,42 +2882,42 @@ export default function App() {
           </div>
 
           {/* 2. Quick Display Toggles */}
-          <div className="space-y-2.5 rounded-2xl border border-red-500/20 bg-[#1d050b]/80 p-3.5">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-rose-300/75">
+          <div className="space-y-2.5 rounded-2xl border border-emerald-500/20 bg-[#081d12]/80 p-3.5">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-300/75">
               Quick Display Controls
             </p>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => setClockView((v) => (v === 'digital' ? 'analog' : 'digital'))}
-                className="flex items-center justify-between rounded-xl border border-red-500/20 bg-[#140308] px-3 py-2 text-xs font-semibold text-rose-100 hover:border-red-400/45 hover:bg-red-950/60"
+                className="flex items-center justify-between rounded-xl border border-emerald-500/20 bg-[#05140c] px-3 py-2 text-xs font-semibold text-emerald-100 hover:border-emerald-400/45 hover:bg-emerald-950/60"
               >
-                <span className="text-rose-200/70">Clock</span>
-                <span className="text-red-400">{clockView === 'digital' ? 'Digital' : 'Analog'}</span>
+                <span className="text-emerald-200/70">Clock</span>
+                <span className="text-emerald-400">{clockView === 'digital' ? 'Digital' : 'Analog'}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setIs24Hour((v) => !v)}
-                className="flex items-center justify-between rounded-xl border border-red-500/20 bg-[#140308] px-3 py-2 text-xs font-semibold text-rose-100 hover:border-red-400/45 hover:bg-red-950/60"
+                className="flex items-center justify-between rounded-xl border border-emerald-500/20 bg-[#05140c] px-3 py-2 text-xs font-semibold text-emerald-100 hover:border-emerald-400/45 hover:bg-emerald-950/60"
               >
-                <span className="text-rose-200/70">Format</span>
-                <span className="text-red-400">{is24Hour ? '24H' : '12H'}</span>
+                <span className="text-emerald-200/70">Format</span>
+                <span className="text-emerald-400">{is24Hour ? '24H' : '12H'}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setTempUnit((u) => (u === 'C' ? 'F' : 'C'))}
-                className="flex items-center justify-between rounded-xl border border-red-500/20 bg-[#140308] px-3 py-2 text-xs font-semibold text-rose-100 hover:border-red-400/45 hover:bg-red-950/60"
+                className="flex items-center justify-between rounded-xl border border-emerald-500/20 bg-[#05140c] px-3 py-2 text-xs font-semibold text-emerald-100 hover:border-emerald-400/45 hover:bg-emerald-950/60"
               >
-                <span className="text-rose-200/70">Temp</span>
-                <span className="text-red-400">°{tempUnit}</span>
+                <span className="text-emerald-200/70">Temp</span>
+                <span className="text-emerald-400">°{tempUnit}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setIsDark((d) => !d)}
-                className="flex items-center justify-between rounded-xl border border-red-500/20 bg-[#140308] px-3 py-2 text-xs font-semibold text-rose-100 hover:border-red-400/45 hover:bg-red-950/60"
+                className="flex items-center justify-between rounded-xl border border-emerald-500/20 bg-[#05140c] px-3 py-2 text-xs font-semibold text-emerald-100 hover:border-emerald-400/45 hover:bg-emerald-950/60"
               >
-                <span className="text-rose-200/70">Theme</span>
-                <span className="inline-flex items-center gap-1 text-red-400">
+                <span className="text-emerald-200/70">Theme</span>
+                <span className="inline-flex items-center gap-1 text-emerald-400">
                   {isDark ? <Moon className="h-3 w-3" /> : <Sun className="h-3 w-3 text-amber-300" />}
                   {isDark ? 'Dark' : 'Light'}
                 </span>
@@ -2916,25 +2927,25 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleMenuNavigate({ page: 'tools', tab: 'jetlag' })}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-red-500/20 bg-red-950/35 py-2 text-xs font-semibold text-rose-100 hover:border-red-400/45 hover:bg-red-950/70"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/20 bg-emerald-950/35 py-2 text-xs font-semibold text-emerald-100 hover:border-emerald-400/45 hover:bg-emerald-950/70"
               >
-                <Plane className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
+                <Plane className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                 <span>Jet Lag</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleMenuNavigate({ page: 'tools', tab: 'compare' })}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-red-500/20 bg-red-950/35 py-2 text-xs font-semibold text-rose-100 hover:border-red-400/45 hover:bg-red-950/70"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/20 bg-emerald-950/35 py-2 text-xs font-semibold text-emerald-100 hover:border-emerald-400/45 hover:bg-emerald-950/70"
               >
-                <CalendarClock className="h-3.5 w-3.5 text-rose-400" aria-hidden="true" />
+                <CalendarClock className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                 <span>Compare</span>
               </button>
             </div>
           </div>
 
           {/* 3. vidushanawood Account & Dashboard */}
-          <div className="space-y-2 border-t border-red-500/20 pt-4">
-            <p className="px-1 text-[11px] font-semibold uppercase tracking-wider text-red-400">
+          <div className="space-y-2 border-t border-emerald-500/20 pt-4">
+            <p className="px-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
               vidushanawood Account
             </p>
 
@@ -2944,13 +2955,13 @@ export default function App() {
               className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
                 route.page === 'dashboard'
                   ? 'border-emerald-400/45 bg-emerald-500/15 text-white'
-                  : 'border-red-500/15 bg-red-950/25 text-rose-100 hover:border-emerald-400/35 hover:bg-red-950/55'
+                  : 'border-emerald-500/15 bg-emerald-950/25 text-emerald-100 hover:border-emerald-400/35 hover:bg-emerald-950/55'
               }`}
             >
               <LayoutDashboard className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
               <div className="min-w-0 flex-1">
                 <p>Account &amp; Dashboard</p>
-                <p className="truncate text-[11px] font-normal text-rose-200/65">
+                <p className="truncate text-[11px] font-normal text-emerald-200/65">
                   {authSession ? authSession.email : 'Manage profile, pins & alerts'}
                 </p>
               </div>
@@ -2962,8 +2973,8 @@ export default function App() {
                 onClick={() => handleMenuNavigate({ page: 'account' })}
                 className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors ${
                   route.page === 'account'
-                    ? 'border-red-400/70 bg-red-500/30 text-white'
-                    : 'border-red-500/40 bg-red-600/20 text-rose-100 hover:bg-red-600/35 hover:text-white'
+                    ? 'border-emerald-400/70 bg-emerald-500/30 text-white'
+                    : 'border-emerald-500/40 bg-emerald-600/20 text-emerald-100 hover:bg-emerald-600/35 hover:text-white'
                 }`}
               >
                 <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
@@ -2974,7 +2985,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-rose-400/35 bg-rose-500/12 px-3 text-xs font-semibold text-rose-200 transition-colors hover:bg-rose-500/22 hover:text-white"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-amber-400/35 bg-amber-500/12 px-3 text-xs font-semibold text-amber-200 transition-colors hover:bg-amber-500/22 hover:text-white"
                 >
                   <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Sign Out</span>
@@ -2983,7 +2994,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleMenuNavigate({ page: 'dashboard' })}
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-red-500/20 bg-red-950/35 px-3 text-xs font-semibold text-rose-100 hover:bg-red-900/45"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-emerald-500/20 bg-emerald-950/35 px-3 text-xs font-semibold text-emerald-100 hover:bg-emerald-900/45"
                 >
                   <UserCheck className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                   <span>Profile</span>
@@ -2993,7 +3004,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="shrink-0 border-t border-red-500/20 px-5 py-3 text-center text-[11px] text-rose-200/55">
+        <div className="shrink-0 border-t border-emerald-500/20 px-5 py-3 text-center text-[11px] text-emerald-200/55">
           © 2026 Vidusha Nawood · Neon World Clock
         </div>
       </nav>
@@ -3044,7 +3055,7 @@ export default function App() {
               role="alertdialog"
               aria-live="assertive"
               aria-labelledby="ringing-alarm-title"
-              className="fixed top-20 right-5 z-50 w-[min(360px,calc(100vw-2.5rem))] overflow-hidden rounded-2xl border border-amber-300/90 bg-white/95 p-4 shadow-2xl backdrop-blur-2xl dark:border-red-400/55 dark:bg-[#19050a]/95"
+              className="fixed top-20 right-5 z-50 w-[min(360px,calc(100vw-2.5rem))] overflow-hidden rounded-2xl border border-amber-300/90 bg-white/95 p-4 shadow-2xl backdrop-blur-2xl dark:border-emerald-400/55 dark:bg-[#071a10]/95"
             >
               <div className="flex items-start gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-300">
@@ -3057,7 +3068,7 @@ export default function App() {
                   >
                     {ringingAlarm.alarm.label}
                   </p>
-                  <div className="mt-1 flex items-center gap-2 text-xs text-slate-600 dark:text-rose-100/80">
+                  <div className="mt-1 flex items-center gap-2 text-xs text-slate-600 dark:text-emerald-100/80">
                     <img
                       src={`https://flagcdn.com/w40/${ringingAlarm.country.iso}.png`}
                       alt=""
@@ -3068,7 +3079,7 @@ export default function App() {
                     />
                     <span className="truncate">{ringingAlarm.country.name}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="tabular-clock font-semibold text-red-600 dark:text-red-400">
+                    <span className="tabular-clock font-semibold text-emerald-600 dark:text-emerald-400">
                       {ringingAlarm.firedTimeLabel}
                     </span>
                   </div>
@@ -3076,14 +3087,14 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleSnoozeAlarm}
-                      className="rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-rose-50 dark:border-red-500/30 dark:text-rose-100 dark:hover:bg-red-900/50"
+                      className="rounded-lg border border-emerald-200 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-emerald-50 dark:border-emerald-500/30 dark:text-emerald-100 dark:hover:bg-emerald-900/50"
                     >
                       Snooze 5m
                     </button>
                     <button
                       type="button"
                       onClick={() => setRingingAlarm(null)}
-                      className="rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-red-500 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
+                      className="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-500 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
                     >
                       Dismiss
                     </button>
@@ -3099,7 +3110,7 @@ export default function App() {
               key={toast.id}
               role="status"
               aria-live="polite"
-              className="fixed right-5 bottom-5 z-50 flex items-center gap-2.5 rounded-xl border border-rose-200/90 bg-white/95 px-4 py-3 text-sm shadow-xl backdrop-blur-xl dark:border-red-500/40 dark:bg-[#19050a]/95"
+              className="fixed right-5 bottom-5 z-50 flex items-center gap-2.5 rounded-xl border border-emerald-200/90 bg-white/95 px-4 py-3 text-sm shadow-xl backdrop-blur-xl dark:border-emerald-500/40 dark:bg-[#071a10]/95"
             >
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
                 <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -3107,7 +3118,7 @@ export default function App() {
               <div className="leading-tight">
                 <p className="font-semibold text-slate-900 dark:text-white">{toast.title}</p>
                 {toast.detail && (
-                  <p className="mt-0.5 text-xs text-slate-500 dark:text-rose-200/75">{toast.detail}</p>
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-emerald-200/75">{toast.detail}</p>
                 )}
               </div>
             </div>

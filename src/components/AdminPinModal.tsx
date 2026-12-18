@@ -46,31 +46,31 @@ export const AdminPinModal: React.FC<AdminPinModalProps> = ({ isOpen, onClose, o
 
   return (
     <div
-      className="fixed inset-0 z-[120] flex items-center justify-center bg-[#0d0104]/85 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-[120] flex items-center justify-center bg-[#030d07]/85 p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-label="Admin PIN Verification"
     >
       <div
-        className={`relative w-full max-w-sm rounded-3xl border border-red-400/35 bg-[#160308]/95 p-6 shadow-[0_0_50px_rgba(239,68,68,0.28)] transition-transform ${
-          shaking ? 'animate-pulse -translate-x-2 border-rose-500/80 shadow-[0_0_45px_rgba(244,63,94,0.45)]' : ''
+        className={`relative w-full max-w-sm rounded-3xl border border-emerald-400/35 bg-[#06160d]/95 p-6 shadow-[0_0_50px_rgba(16,185,129,0.28)] transition-transform ${
+          shaking ? 'animate-pulse -translate-x-2 border-amber-500/80 shadow-[0_0_45px_rgba(245,158,11,0.45)]' : ''
         }`}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close PIN modal"
-          className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-xl border border-red-400/20 bg-[#120307]/85 text-rose-200/70 transition hover:border-red-400/45 hover:text-white"
+          className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-400/20 bg-[#05140c]/85 text-emerald-200/70 transition hover:border-emerald-400/45 hover:text-white"
         >
           <X className="h-4 w-4" />
         </button>
 
         <div className="flex flex-col items-center text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-red-400/40 bg-red-500/18 text-red-300 shadow-[0_0_24px_rgba(239,68,68,0.38)]">
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-400/40 bg-emerald-500/18 text-emerald-300 shadow-[0_0_24px_rgba(16,185,129,0.38)]">
             <Lock className="h-5 w-5" />
           </div>
           <h2 className="text-lg font-bold tracking-tight text-white">Restricted Console</h2>
-          <p className="mt-1 text-xs text-rose-200/70">Enter 4-digit Admin PIN to continue</p>
+          <p className="mt-1 text-xs text-emerald-200/70">Enter 4-digit Admin PIN to continue</p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
@@ -86,11 +86,11 @@ export const AdminPinModal: React.FC<AdminPinModalProps> = ({ isOpen, onClose, o
               if (error) setError(null);
             }}
             placeholder="••••"
-            className="w-full rounded-2xl border border-red-400/35 bg-[#120307]/90 px-4 py-3.5 text-center font-mono text-2xl tracking-[0.55em] text-red-200 placeholder:text-rose-300/30 focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-400/30"
+            className="w-full rounded-2xl border border-emerald-400/35 bg-[#05140c]/90 px-4 py-3.5 text-center font-mono text-2xl tracking-[0.55em] text-emerald-200 placeholder:text-emerald-300/30 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/30"
           />
 
           {error && (
-            <div className="flex items-center justify-center gap-2 rounded-xl border border-rose-500/45 bg-rose-500/12 px-3 py-2 text-xs font-medium text-rose-200">
+            <div className="flex items-center justify-center gap-2 rounded-xl border border-amber-500/45 bg-amber-500/12 px-3 py-2 text-xs font-medium text-amber-200">
               <ShieldAlert className="h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -100,13 +100,13 @@ export const AdminPinModal: React.FC<AdminPinModalProps> = ({ isOpen, onClose, o
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 rounded-xl border border-red-400/20 bg-[#120307]/85 px-4 py-2.5 text-xs font-semibold text-rose-200 transition hover:border-red-400/40 hover:text-white"
+              className="flex-1 rounded-xl border border-emerald-400/20 bg-[#05140c]/85 px-4 py-2.5 text-xs font-semibold text-emerald-200 transition hover:border-emerald-400/40 hover:text-white"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="flex-1 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 px-4 py-2.5 text-xs font-bold text-white shadow-[0_0_20px_rgba(239,68,68,0.45)] transition hover:brightness-110"
+              className="flex-1 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 px-4 py-2.5 text-xs font-bold text-white shadow-[0_0_20px_rgba(16,185,129,0.45)] transition hover:brightness-110"
             >
               Verify PIN
             </button>

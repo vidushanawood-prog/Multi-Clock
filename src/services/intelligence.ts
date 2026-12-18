@@ -378,6 +378,80 @@ export async function fetchWeatherBatch(
   return Object.fromEntries(memoryWeatherCache.entries());
 }
 
+const coordinateWeatherCache = new Map<string, WeatherEntry>();
+
+/**
+ * Fetches live Open-Meteo weather for any arbitrary geographic coordinate
+ * (e.g., Global Forest / Green Zone pins) with deterministic climate fallback.
+ */
+export async function fetchCoordinateWeather(
+  lat: number,
+  lng: number,
+  isDayHint = true
+): Promise<WeatherEntry> {
+  const key = `${lat.toFixed(2)},${lng.toFixed(2)}`;
+  const now = Date.now();
+  const cached = coordinateWeatherCache.get(key);
+  if (cached && now - cached.fetchedAt < WEATHER_TTL_MS) {
+    return cached;
+  }
+
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lng.toFixed(2)}&current=temperature_2m,weather_code,wind_speed_10m,is_day&timezone=auto`;
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 7000);
+    const res = await fetch(url, { signal: controller.signal });
+    window.clearTimeout(timeoutId);
+
+    if (!res.ok) throw new Error(`Open-Meteo HTTP ${res.status}`);
+    const data = (await res.json()) as {
+      current?: {
+        temperature_2m?: number;
+        weather_code?: number;
+        wind_speed_10m?: number;
+        is_day?: number;
+      };
+    };
+
+    const current = data?.current;
+    if (current && typeof current.temperature_2m === 'number') {
+      const isDay = current.is_day !== 0;
+      const code = typeof current.weather_code === 'number' ? current.weather_code : 0;
+      const { label, icon } = interpretWmoCode(code, isDay);
+      const entry: WeatherEntry = {
+        tempC: current.temperature_2m,
+        windKmh: typeof current.wind_speed_10m === 'number' ? Math.round(current.wind_speed_10m) : 0,
+        weatherCode: code,
+        label,
+        icon,
+        isDay,
+        fetchedAt: Date.now(),
+        isFallback: false,
+      };
+      coordinateWeatherCache.set(key, entry);
+      return entry;
+    }
+  } catch {
+    // Graceful latitude fallback
+  }
+
+  const absLat = Math.abs(lat);
+  const baseTemp =
+    absLat < 15 ? 27 : absLat < 30 ? 22 : absLat < 45 ? 14 : absLat < 60 ? 7 : 1;
+  const fallback: WeatherEntry = {
+    tempC: Math.round(baseTemp + (isDayHint ? 2 : -2)),
+    windKmh: 9,
+    weatherCode: isDayHint ? 1 : 0,
+    label: isDayHint ? 'Partly Cloudy' : 'Clear',
+    icon: isDayHint ? 'partly-cloudy' : 'clear-night',
+    isDay: isDayHint,
+    fetchedAt: Date.now() - WEATHER_TTL_MS + 5 * 60 * 1000,
+    isFallback: true,
+  };
+  coordinateWeatherCache.set(key, fallback);
+  return fallback;
+}
+
 /**
  * Loads live exchange rates (base USD) with 6-hour localStorage caching
  * and complete built-in fallback rates.

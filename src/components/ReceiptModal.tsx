@@ -24,18 +24,18 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ receipt, onClose }) 
 
   return (
     <div
-      className="fixed inset-0 z-[125] flex items-center justify-center bg-[#0d0104]/85 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-[125] flex items-center justify-center bg-[#030d07]/85 p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-label="Pro Plan Activation Receipt"
     >
-      <div className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-red-400/35 bg-[#160308] shadow-[0_0_60px_rgba(239,68,68,0.28)]">
-        <div className="border-b border-red-500/20 bg-gradient-to-r from-red-500/18 via-[#19050a] to-emerald-500/15 px-6 py-5">
+      <div className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-emerald-400/35 bg-[#06160d] shadow-[0_0_60px_rgba(16,185,129,0.28)]">
+        <div className="border-b border-emerald-500/20 bg-gradient-to-r from-emerald-500/18 via-[#071a10] to-teal-500/15 px-6 py-5">
           <button
             type="button"
             onClick={onClose}
             aria-label="Close receipt"
-            className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-xl border border-red-400/20 bg-[#120307] text-rose-200 hover:text-white"
+            className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-400/20 bg-[#05140c] text-emerald-200 hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -45,7 +45,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ receipt, onClose }) 
               <Receipt className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-widest text-red-300">
+              <div className="text-[11px] font-bold uppercase tracking-widest text-emerald-300">
                 Digital Activation Receipt
               </div>
               <h2 className="text-base font-extrabold text-white">{receipt.subject}</h2>
@@ -64,30 +64,30 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ receipt, onClose }) 
             </span>
           </div>
 
-          <div className="divide-y divide-red-500/15 rounded-2xl border border-red-500/20 bg-[#120307]/85 px-4 text-xs">
+          <div className="divide-y divide-emerald-500/15 rounded-2xl border border-emerald-500/20 bg-[#05140c]/85 px-4 text-xs">
             <div className="flex items-center justify-between py-2.5">
-              <span className="text-rose-200/70">User Email</span>
+              <span className="text-emerald-200/70">User Email</span>
               <span className="font-mono font-medium text-white">{receipt.userEmail}</span>
             </div>
             <div className="flex items-center justify-between py-2.5">
-              <span className="text-rose-200/70">Plan Name</span>
-              <span className="font-bold text-red-300">{receipt.planName}</span>
+              <span className="text-emerald-200/70">Plan Name</span>
+              <span className="font-bold text-emerald-300">{receipt.planName}</span>
             </div>
             <div className="flex items-center justify-between py-2.5">
-              <span className="text-rose-200/70">Amount Paid</span>
+              <span className="text-emerald-200/70">Amount Paid</span>
               <span className="font-bold text-emerald-300">{receipt.amountPaid}</span>
             </div>
             <div className="flex items-center justify-between py-2.5">
-              <span className="text-rose-200/70">Activation Date</span>
-              <span className="text-rose-100">{receipt.activationDate}</span>
+              <span className="text-emerald-200/70">Activation Date</span>
+              <span className="text-emerald-100">{receipt.activationDate}</span>
             </div>
             <div className="flex items-center justify-between py-2.5">
-              <span className="text-rose-200/70">Expiry Date (+30 Days)</span>
+              <span className="text-emerald-200/70">Expiry Date (+30 Days)</span>
               <span className="font-semibold text-amber-300">{receipt.expiryDate}</span>
             </div>
             <div className="flex items-center justify-between py-2.5">
-              <span className="text-rose-200/70">Transaction ID</span>
-              <span className="font-mono font-bold text-rose-300">{receipt.transactionId}</span>
+              <span className="text-emerald-200/70">Transaction ID</span>
+              <span className="font-mono font-bold text-teal-300">{receipt.transactionId}</span>
             </div>
           </div>
 
@@ -95,7 +95,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ receipt, onClose }) 
             <button
               type="button"
               onClick={() => downloadReceiptHtml(receipt)}
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 px-4 py-2.5 text-xs font-extrabold text-white shadow-[0_0_20px_rgba(239,68,68,0.4)] transition hover:brightness-110"
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 px-4 py-2.5 text-xs font-extrabold text-white shadow-[0_0_20px_rgba(16,185,129,0.4)] transition hover:brightness-110"
             >
               <Download className="h-4 w-4" />
               Download Receipt
@@ -103,7 +103,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ receipt, onClose }) 
             <button
               type="button"
               onClick={() => void handleCopy()}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-red-400/25 bg-[#1c040a] px-4 py-2.5 text-xs font-semibold text-rose-100 transition hover:border-red-400/50 hover:text-white"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-400/25 bg-[#081d12] px-4 py-2.5 text-xs font-semibold text-emerald-100 transition hover:border-emerald-400/50 hover:text-white"
             >
               {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
               {copied ? 'Copied' : 'Copy'}
